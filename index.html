@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-TIL сабақ алаңы</title>
+<meta name="description" content="AI-TIL: жасанды интеллект көмегімен қазақ тілінде сөйлем құрауды үйрететін сабақ алаңы">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#FFF8EC; --paper:#FFFFFF; --ink:#1F2A44; --text:#2B3550; --muted:#69728C; --line:#EFE3CC;
+  --sun:#FFC83D; --sun-soft:#FFF1C7; --sky:#2F8FEA; --sky-soft:#E2F0FF; --mint:#1FA866; --mint-soft:#DCF5E8;
+  --coral:#F2604E; --coral-soft:#FFE3DE; --grape:#7C5CE6; --grape-soft:#ECE6FF;
+  --f:"Nunito",ui-rounded,"Segoe UI",Arial,sans-serif;
+  --r-l:28px; --r-m:18px; --r-s:12px;
+  --stage-fs:clamp(20px,2.2vw,32px);
+  --shadow:0 2px 0 rgba(31,42,68,.06),0 10px 30px -12px rgba(31,42,68,.18);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#14213A; --paper:#1C2C4A; --ink:#F4F1E8; --text:#E3E6EE; --muted:#A5AEC4; --line:#2C3E62;
+  --sun-soft:#3D3620; --sky-soft:#1D3557; --mint-soft:#173D2D; --coral-soft:#43221F; --grape-soft:#2E2656; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f);font-size:17px;line-height:1.5;font-weight:700}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2,h3{color:var(--ink);line-height:1.15;margin:0;text-wrap:balance}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-size:26px;font-weight:900;letter-spacing:.3px;display:block;line-height:1}
+.brand span{font-size:14px;color:var(--muted);font-weight:800}
+.nav{display:flex;gap:6px;flex-wrap:wrap;background:var(--bg);padding:5px;border-radius:999px}
+.nav a{color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:900;font-size:16px;display:flex;gap:6px;align-items:center}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.nav a.small{font-size:14px;padding:8px 12px;color:var(--muted)}
+.nav a.small[aria-current="page"]{color:var(--paper)}
+
+/* lesson flow (the method) */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.step-g{position:relative;border:0;border-radius:var(--r-m);padding:12px 14px 12px 14px;text-align:left;cursor:pointer;display:grid;gap:2px;min-width:0;background:var(--paper);box-shadow:var(--shadow);border-top:6px solid var(--c)}
+.step-g .st{font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--c)}
+.step-g b{font-size:17px;color:var(--ink);line-height:1.2}
+.step-g small{color:var(--muted);font-size:13.5px;line-height:1.25;font-weight:700}
+.step-g .n{position:absolute;right:10px;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--cs);color:var(--c);font-weight:900;font-size:14px}
+.step-g[aria-pressed="true"]{background:var(--c);}
+.step-g[aria-pressed="true"] b,.step-g[aria-pressed="true"] small,.step-g[aria-pressed="true"] .st{color:#fff}
+.step-g[aria-pressed="true"] .n{background:#fff}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow-label{display:flex;gap:10px;align-items:baseline;margin-top:18px;flex-wrap:wrap}
+.flow-label h2{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+
+/* pickers */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-weight:900;color:var(--muted);font-size:15px;margin-right:2px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer;font-size:15.5px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.mine{border-style:dashed}
+.levels{display:flex;gap:6px;background:var(--paper);padding:5px;border-radius:999px;box-shadow:var(--shadow)}
+.lv{border:0;background:transparent;border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:15px;color:var(--muted)}
+.lv i{font-style:normal;color:var(--sun);letter-spacing:-2px}
+.lv[aria-pressed="true"]{background:var(--sun-soft);color:var(--ink)}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:18px}
+.focus{display:inline-flex;gap:8px;align-items:center;background:var(--coral-soft);color:var(--ink);border-radius:999px;padding:6px 8px 6px 14px;font-weight:900;font-size:15px}
+.focus button{border:0;background:var(--paper);border-radius:999px;width:28px;height:28px;cursor:pointer;font-weight:900}
+
+/* lesson grid */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;padding-block:14px 40px;align-items:start}
+@media (max-width:1000px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--paper);border-radius:var(--r-l);padding:clamp(16px,3vw,36px);min-height:480px;font-size:var(--stage-fs);display:grid;gap:18px;align-content:start;position:relative;overflow:hidden;box-shadow:var(--shadow);border-top:10px solid var(--c,var(--sky))}
+.stage-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+.stage-head h2{font-size:clamp(24px,2.5vw,36px);font-weight:900;margin-right:auto}
+.tag{font-size:13px;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--cs);color:var(--c);text-transform:uppercase;letter-spacing:.4px}
+.count{font-weight:900;font-variant-numeric:tabular-nums}
+.task{font-size:.62em;color:var(--muted);font-weight:800;margin-top:-6px}
+
+.bub{position:relative;border-radius:var(--r-l);padding:.55em .9em;max-width:min(100%,30em);font-weight:900;line-height:1.3}
+.bub::after{content:"";position:absolute;bottom:-14px;width:28px;height:18px;background:inherit;clip-path:polygon(0 0,100% 0,15% 100%)}
+.bub.ai{background:var(--sky-soft);color:var(--ink);justify-self:start}
+.bub.ai::after{left:34px}
+.bub.kid{background:var(--sky);color:#fff;justify-self:end}
+.bub.kid::after{right:34px;clip-path:polygon(0 0,100% 0,85% 100%)}
+.bub.sun{background:var(--sun-soft);color:var(--ink)}
+.who{font-size:15px;color:var(--muted);font-weight:900;margin-bottom:-10px}
+.who.r{justify-self:end}
+
+.btn{border:0;border-radius:999px;padding:10px 20px;font-weight:900;cursor:pointer;background:var(--ink);color:var(--paper);font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.alt{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sun{background:var(--sun);color:#1F2A44}
+.btn.big{font-size:20px;padding:14px 26px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:16px}
+
+/* error finder */
+.sents{display:grid;gap:12px}
+.sent{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:3px solid var(--line);background:var(--paper);border-radius:var(--r-m);padding:.45em .7em;cursor:pointer;font-weight:900;font-size:inherit;line-height:1.3}
+.sent:hover{border-color:var(--sky)}
+.sent .mark{flex:none;width:1.4em;height:1.4em;border-radius:50%;display:grid;place-items:center;font-size:.7em;background:var(--bg);color:var(--muted)}
+.sent.found{border-color:var(--coral);background:var(--coral-soft);cursor:default}
+.sent.found .mark{background:var(--coral);color:#fff}
+.sent.fine{border-color:var(--mint);cursor:default}
+.sent.fine .mark{background:var(--mint);color:#fff}
+.sent .bad{text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:3px}
+.fix{display:block;color:var(--mint);margin-top:4px}
+.why{display:block;font-size:.6em;color:var(--text);font-weight:700;margin-top:2px}
+.etype{display:inline-block;font-size:.5em;background:var(--paper);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;color:var(--coral)}
+
+/* text lab */
+.story{background:var(--grape-soft);border-radius:var(--r-l);padding:.8em 1em;font-weight:700;line-height:1.5}
+.story h3{font-size:1em;font-weight:900;margin-bottom:.3em}
+.qs{display:grid;gap:10px;font-size:.78em}
+.q{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:2px dashed var(--line);padding-bottom:10px}
+.q b{flex:1 1 14em}
+.q .ans{color:var(--mint);font-weight:900}
+.feels{display:flex;gap:10px;flex-wrap:wrap}
+.feel{border:3px solid var(--line);background:var(--paper);border-radius:var(--r-m);padding:.3em .6em;cursor:pointer;font-weight:900;font-size:.78em;display:grid;justify-items:center;min-width:5.5em}
+.feel span{font-size:1.8em;line-height:1.1}
+.feel.right{border-color:var(--mint);background:var(--mint-soft)}
+.feel.wrong{border-color:var(--coral);background:var(--coral-soft)}
+
+/* story builder */
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.word{background:var(--sun-soft);border-radius:var(--r-l);padding:.6em .4em;text-align:center;font-weight:900;color:var(--ink)}
+.word span{display:block;font-size:2.2em;line-height:1.2}
+.word.empty{background:var(--bg);color:var(--muted)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:.62em}
+.plan div{background:var(--bg);border-radius:var(--r-m);padding:10px 12px}
+.plan b{display:block;color:var(--ink)}
+
+/* quiz */
+.teams{display:flex;gap:10px;flex-wrap:wrap;font-size:16px}
+.team{border-radius:var(--r-m);background:var(--bg);padding:8px 14px;font-weight:900;display:flex;gap:10px;align-items:baseline}
+.team b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.team.turn{background:var(--sun);color:#1F2A44}
+.team.turn b{color:#1F2A44}
+.kind{font-size:15px;font-weight:900;color:var(--muted)}
+.turnline{font-size:18px;font-weight:900;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--line);background:var(--paper);border-radius:var(--r-m);padding:.4em .8em;text-align:left;cursor:pointer;font-weight:900;font-size:.88em}
+.opt:hover:not(:disabled){border-color:var(--sky)}
+.opt.right{border-color:var(--mint);background:var(--mint-soft)}
+.opt.wrong{border-color:var(--coral);background:var(--coral-soft)}
+.opt:disabled{cursor:default;color:var(--text)}
+
+/* rail */
+.rail{display:grid;gap:14px}
+.tool{background:var(--paper);border-radius:var(--r-l);padding:16px;display:grid;gap:10px;box-shadow:var(--shadow)}
+.tool h3{font-size:18px;font-weight:900}
+.clock{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink);text-align:center;line-height:1}
+.clock.done{color:var(--coral)}
+.mins{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.mins .chip{padding:4px 12px;font-size:14px}
+.picked{min-height:64px;display:grid;place-items:center;background:var(--bg);border-radius:var(--r-m);font-size:26px;font-weight:900;color:var(--ink);text-align:center;padding:6px}
+.picked.spin{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);font-weight:700}
+.note a{color:var(--sky);font-weight:900}
+label.inline{display:flex;gap:8px;align-items:center;font-size:15px}
+
+.cheer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.cheer div{background:var(--sun);color:#1F2A44;font-weight:900;font-size:clamp(28px,4vw,52px);padding:.3em .9em;border-radius:999px;animation:pop 1.3s ease-out forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.08);opacity:1}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.sent.nudge{animation:nudge .35s}
+@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* teacher */
+.teacher{display:grid;gap:22px;padding-block:22px 48px}
+.panel{background:var(--paper);border-radius:var(--r-l);padding:clamp(16px,2.4vw,28px);display:grid;gap:14px;min-width:0;box-shadow:var(--shadow)}
+.panel>h2{font-size:24px;font-weight:900;display:flex;gap:10px;align-items:center}
+.panel>h2 .num{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:17px;flex:none}
+.panel>p{margin:0;max-width:75ch;font-weight:700}
+.hero{background:var(--ink);color:#fff}
+.hero h2,.hero p{color:#fff}
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.method{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.method div{background:rgba(255,255,255,.08);border-radius:var(--r-m);padding:14px;display:grid;gap:4px}
+.method b{color:var(--sun);font-size:18px}
+.method span{color:#fff;font-weight:700;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-weight:900;color:var(--ink);font-size:15px}
+.field small{color:var(--muted);font-size:13px}
+input[type=text],input[type=number],input[type=url],textarea,select{width:100%;border:2px solid var(--line);border-radius:var(--r-s);background:var(--paper);padding:8px 10px;font-weight:700}
+textarea{min-height:92px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.checks label{display:flex;gap:6px;align-items:center;background:var(--bg);border-radius:999px;padding:6px 12px;font-size:15px;cursor:pointer}
+.out{background:var(--bg);border-radius:var(--r-m);padding:12px 14px;white-space:pre-wrap;font-weight:700;min-height:60px;max-height:260px;overflow:auto;font-size:14.5px}
+.warn{background:var(--sun-soft);border-radius:var(--r-m);padding:10px 14px;font-weight:800;color:var(--ink)}
+.err{background:var(--coral-soft);border-radius:var(--r-m);padding:10px 14px;font-weight:800;color:var(--ink)}
+.okmsg{background:var(--mint-soft);border-radius:var(--r-m);padding:10px 14px;font-weight:800;color:var(--ink)}
+.prev{display:grid;gap:8px;font-size:15px}
+.prev details{background:var(--bg);border-radius:var(--r-m);padding:8px 12px}
+.prev summary{cursor:pointer;font-weight:900;color:var(--ink)}
+.prev ul{margin:6px 0 4px;padding-left:20px;font-weight:700}
+.stepsrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px}
+.stepsrow span{background:var(--sky-soft);border-radius:999px;padding:4px 12px;font-weight:900;color:var(--ink)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border-bottom:2px solid var(--bg);padding:8px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink);font-weight:900}
+td input[type=number]{width:80px;text-align:center}
+.chart{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;font-size:15px}
+.hgames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hg{border:0;border-radius:var(--r-m);background:var(--paper);box-shadow:var(--shadow);padding:12px 14px;text-align:left;cursor:pointer;display:grid;gap:2px;border-left:6px solid var(--c)}
+.hg b{font-size:17px;color:var(--ink)}
+.hg small{font-size:13.5px;color:var(--muted)}
+.hg[aria-pressed="true"]{background:var(--c)}
+.hg[aria-pressed="true"] b,.hg[aria-pressed="true"] small{color:#fff}
+.slots{min-height:2.4em;border:3px dashed var(--line);border-radius:var(--r-m);padding:.3em;display:flex;flex-wrap:wrap;gap:.3em;align-items:center}
+.slots.ok{border-color:var(--mint);background:var(--mint-soft);border-style:solid}
+.slots.no{border-color:var(--coral);background:var(--coral-soft)}
+.pool{display:flex;flex-wrap:wrap;gap:.35em}
+.wb{border:0;border-radius:12px;padding:.25em .6em;font-weight:900;font-size:inherit;cursor:pointer;background:var(--sun-soft);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.wb.in{background:var(--sky);color:#fff}
+.wb:disabled{opacity:.25;cursor:default}
+.wb.in:disabled{opacity:1}
+#homeTopics{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+#homeTopics .chip{flex:none}
+.ordered{display:grid;gap:8px}
+.ordered div{background:var(--mint-soft);border-radius:var(--r-m);padding:.3em .7em;font-weight:900}
+body.kid .nav{display:none}
+body.kid #kidNote{display:none}
+@media (max-width:640px){.crow{grid-template-columns:1fr}}
+.cbars{display:grid;gap:4px}
+.cbar{height:22px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-weight:900;font-size:13px;min-width:26px}
+.cbar.a{background:#AEB7CC}
+.cbar.b{background:var(--sky)}
+.legend{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.recs{display:grid;gap:10px}
+.rec{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--bg);border-radius:var(--r-m);padding:10px 14px}
+.rec b{margin-right:auto;color:var(--ink)}
+.qr{display:grid;place-items:center;background:#fff;border-radius:var(--r-m);padding:16px;justify-self:start}
+.mine-list{display:grid;gap:8px}
+.mine-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg);border-radius:var(--r-m);padding:8px 12px}
+.mine-row b{margin-right:auto}
+.safe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.safe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.safe div{background:var(--mint-soft);border-radius:var(--r-m);padding:12px 14px;font-size:15px}
+
+/* home */
+.home{max-width:760px;margin:0 auto;padding-block:20px 48px;display:grid;gap:16px}
+.home .hello{background:var(--paper);border-radius:var(--r-l);padding:18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.home .hello h2{font-size:24px;margin-right:auto}
+.stars{font-size:22px;font-weight:900;color:var(--ink);background:var(--sun-soft);border-radius:999px;padding:6px 14px}
+.parents{background:var(--sky-soft);border-radius:var(--r-l);padding:14px 18px;font-size:15px}
+.home .stage{min-height:360px;font-size:clamp(19px,4.5vw,26px)}
+.foot{padding-block:24px;color:var(--muted);font-size:14px;border-top:2px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:640px){.top{position:static}.brand span{display:none}.nav a{padding:7px 10px;font-size:14px}.stage{min-height:300px}}
+@media print{.top,.rail,.flow,.bar{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#sabaq" aria-label="AI-TIL басты бет">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#1F2A44"/><g fill="none" stroke="#FFC83D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(20 18) scale(.8)"><g id="h"><path d="M100 150 L100 112 C100 78 78 54 52 56 C30 58 22 80 34 94 C44 106 62 100 62 88 C62 79 52 75 46 81"/><path d="M100 150 C100 168 84 182 66 178 C52 175 50 160 60 154 C68 150 76 156 72 163"/></g><use href="#h" transform="translate(200,0) scale(-1,1)"/><path d="M100 112 L100 62"/><path d="M100 22 L114 40 L100 58 L86 40 Z"/></g></svg>
+      <div><b>AI-TIL</b><span id="brandSub">сабақ алаңы · 3-сынып</span></div>
+    </a>
+    <nav class="nav" aria-label="Бөлімдер">
+      <a href="#sabaq" data-mode="sabaq">🏫 Сабақта</a>
+      <a href="#mugalim" data-mode="mugalim">🧑‍🏫 Мұғалімге</a>
+      <a href="#uyde" data-mode="uyde" class="small">🏠 Үйде</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Сабақта ===== -->
+  <section id="play" class="wrap">
+    <div class="bar">
+      <div class="row" id="topics" role="group" aria-label="Тақырып"></div>
+    </div>
+    <div class="flow-label"><h2>Сабақтың барысы</h2><span class="note" id="topicInfo"></span></div>
+    <div class="flow" id="flow" role="group" aria-label="Сабақ кезеңі және ойын"></div>
+    <div class="bar">
+      <div class="levels" id="levels" role="group" aria-label="Деңгей"></div>
+      <div class="row" id="focusBox"></div>
+    </div>
+    <div class="lesson">
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <aside class="rail" id="rail">
+        <div class="tool">
+          <h3>⏱ Таймер</h3>
+          <div class="clock" id="clock">02:00</div>
+          <div class="mins" id="mins"></div>
+          <div class="actions" style="justify-content:center"><button class="btn" id="tStart">Бастау</button><button class="btn alt" id="tReset">Қайта</button></div>
+        </div>
+        <div class="tool">
+          <h3>🎯 Кімнен сұраймыз?</h3>
+          <div class="picked" id="picked">?</div>
+          <button class="btn sun" id="pick">Оқушыны таңдау</button>
+          <label class="inline"><input type="checkbox" id="noRepeat" checked> Бір оқушы екі рет шықпасын</label>
+          <p class="note" id="pickNote"></p>
+        </div>
+        <button class="btn alt" id="fullBtn">⛶ Толық экран</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Үйде ===== -->
+  <section id="homeView" class="wrap" hidden>
+    <div class="home">
+      <div class="hello"><h2>🏠 Үйде жаттығамыз</h2><span class="stars" id="stars">⭐ 0</span></div>
+      <div class="warn" id="kidNote"></div>
+      <div class="row" id="homeTopics"></div>
+      <div class="hgames" id="homeGames"></div>
+      <div class="stage" id="homeStage" aria-live="polite"></div>
+      <div class="parents"><b>Ата-анаға:</b> баламен бірге күніне 10 минут жаттығыңыз. Тапсырманы дауыстап оқып, жауабын толық сөйлеммен айтуын сұраңыз. Бұл тапсырмалар аралық бағалаудағы диктант, мазмұндама және шығармаға дайындайды. Дұрыс жауап сайын жұлдызша қосылады.</div>
+    </div>
+  </section>
+
+  <!-- ===== Мұғалімге ===== -->
+  <section id="teacherView" class="wrap teacher" hidden>
+    <div class="panel hero">
+      <h2>AI-TIL әдісі: мұғалім + ЖИ + ойын</h2>
+      <p>ЖИ-мен тек мұғалім жұмыс істейді. Оқушылар тапсырманы интерактивті тақтада ойын ретінде орындайды, оларға телефон да, аккаунт та керек емес.</p>
+      <div class="method">
+        <div><b>1. Промпт</b><span>Мұғалім тақырыпты таңдап, дайын промптты ЖИ-ге береді.</span></div>
+        <div><b>2. ЖИ ұсынады</b><span>ЖИ үш деңгейлі тапсырмаларды дайындайды.</span></div>
+        <div><b>3. Мұғалім тексереді</b><span>Әр сөйлемді оқып, қатесін түзетеді.</span></div>
+        <div><b>4. Тақтада ойын</b><span>Оқушылар топпен, жұппен, ауызша орындайды.</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="genPanel">
+      <h2><span class="num">1</span>ЖИ-мен жаңа тақырып жасау</h2>
+      <p>Тақырыпты жазыңыз, промптты көшіріп, кез келген ЖИ-ге қойыңыз (ChatGPT, Gemini, Claude). Жауабын төмендегі терезеге қойсаңыз, ол бірден 5 ойынға айналады.</p>
+      <div class="grid2">
+        <div class="field"><label for="gName">Тақырып атауы</label><input type="text" id="gName" placeholder="Мысалы: Сөйлемнің тұрлаулы мүшелері"></div>
+        <div class="field"><label for="gGrade">Сынып</label><select id="gGrade"><option value="2">2-сынып</option><option value="3" selected>3-сынып</option><option value="4">4-сынып</option></select></div>
+      </div>
+      <div class="field"><label for="gRule">Тақырыптың ережесі немесе мазмұны (міндетті емес)</label><small>Оқулықтағы ережені осында көшіріп қойсаңыз, ЖИ дәлірек жазады.</small><textarea id="gRule" style="min-height:70px"></textarea></div>
+      <div class="field"><label>Қай қателерге назар аударамыз?</label><div class="checks" id="gTypes"></div></div>
+      <div class="stepsrow"><span>① Промптты көшіру</span>→<span>② ЖИ-ге қою</span>→<span>③ Жауапты осында қою</span>→<span>④ Тексеріп, сабаққа қосу</span></div>
+      <div class="out" id="gOut"></div>
+      <div class="actions"><button class="btn sun" id="gCopy">① Промптты көшіру</button>
+        <a class="btn alt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a class="btn alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+        <a class="btn alt" href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+        <button class="btn" id="gHere" hidden>Осы жерде жасау</button><button class="btn alt" id="gStop" hidden>Тоқтату</button>
+        <span class="note" id="gMsg"></span></div>
+      <div class="field"><label for="gAns">③ ЖИ жауабын осында қойыңыз</label><textarea id="gAns" style="min-height:120px" placeholder="ЖИ берген жауаптың бәрін көшіріп, осында қойыңыз"></textarea></div>
+      <div class="actions"><button class="btn" id="gCheck">Тексеру</button><span class="note" id="gCheckMsg"></span></div>
+      <div id="gPrev" class="prev" hidden></div>
+    </div>
+
+    <div class="panel" id="errPanel">
+      <h2><span class="num">2</span>Қате талдау</h2>
+      <p>БЖБ, ТЖБ немесе аралық бағалаудан кейін әр қатені неше оқушы жібергенін жазыңыз. Сайт диаграмма сызып, қай ойынды қай деңгейде беру керегін ұсынады.</p>
+      <div class="grid2">
+        <div class="field"><label for="eA">Бірінші жұмыс</label><input type="text" id="eA" placeholder="Мысалы: ТЖБ, 2-сынып, 4-тоқсан"></div>
+        <div class="field"><label for="eB">Екінші жұмыс</label><input type="text" id="eB" placeholder="Мысалы: Аралық бағалау, диктант"></div>
+      </div>
+      <div class="row"><label class="lbl" for="eN">Сыныптағы оқушы саны:</label><input type="number" id="eN" min="1" max="40" style="width:90px"></div>
+      <div class="tbl" id="eTable"></div>
+      <div class="legend" id="eLegend"></div>
+      <div class="chart" id="eChart"></div>
+      <h3>Ұсыныс: келесі сабақтарда</h3>
+      <div class="recs" id="eRecs"></div>
+    </div>
+
+    <div class="panel" id="printPanel">
+      <h2><span class="num">📄</span>Басып шығаратын материалдар</h2>
+      <p>Интерактивті тақтасы немесе интернеті жоқ сыныпқа арналған карточкалар (9 бет): сөйлем құрастыр, сөйлемді ұзарт, қате іздеуші, сөздік диктант, мазмұндама және шығарма баспалдағы, «Мен өзімді тексеремін» парағы. Әр бетте өз тақырыбыңызға жасауға арналған дайын промпт бар.</p>
+      <div class="actions"><a class="btn sun" href="AI-TIL-kartochkalar.pdf" download>⬇ Карточкаларды жүктеу (PDF)</a><span class="note">Сайт интернетте ашылғанда жұмыс істейді.</span></div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h2><span class="num">3</span>Менің тақырыптарым</h2>
+        <div class="mine-list" id="mineList"></div>
+        <div class="field"><label for="shareCode">Әріптестің тақырып коды</label><small>Әріптесіңіз «Бөлісу» батырмасымен жіберген кодты осында қойыңыз.</small><textarea id="shareCode" placeholder="AITIL2: деп басталатын код"></textarea></div>
+        <div class="actions"><button class="btn" id="shareCopy">Кодты көшіру</button><button class="btn sun" id="shareImport">Тақырыпты қосу</button><span class="note" id="shareMsg"></span></div>
+      </div>
+      <div class="panel">
+        <h2><span class="num">4</span>Сынып тізімі</h2>
+        <p>«Кімнен сұраймыз?» құралына керек. Есімдер тек осы компьютерде сақталады, ЖИ-ге жіберілмейді.</p>
+        <div class="field"><label for="classList">Оқушылардың есімдері (әр жолға біреу)</label><textarea id="classList" placeholder="Айгүл&#10;Бекзат&#10;Дана"></textarea></div>
+        <div class="row"><span class="note">Немесе тек саны:</span><input type="number" id="classN" min="1" max="40" style="width:90px"><button class="btn alt" id="classNbtn">Нөмірлермен толтыру</button></div>
+        <div class="actions"><button class="btn" id="classSave">Сақтау</button><span class="note" id="classMsg"></span></div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h2><span class="num">5</span>Әріптестерге тарату</h2>
+        <p>Осы сайттың сілтемесін QR кодқа айналдырып, әдістемелік кеңесте көрсетіңіз. Әріптестер телефонмен сканерлеп ашады, тіркелу керек емес.</p>
+        <div class="field"><label for="qrLink">Сайттың сілтемесі</label><input type="url" id="qrLink" placeholder="https://…"></div>
+        <div class="actions"><button class="btn" id="qrGo">Мұғалімдерге QR</button><button class="btn sun" id="qrKid">Ата-аналарға QR</button><span class="note" id="qrMsg"></span></div>
+        <div class="qr" id="qrBox" hidden></div>
+      </div>
+      <div class="panel">
+        <h2><span class="num">6</span>Қауіпсіздік ережелері</h2>
+        <div class="safe" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div>ЖИ-мен тек мұғалім жұмыс істейді, оқушылардың аккаунты болмайды.</div>
+          <div>Оқушылардың аты-жөні, суреті, жеке деректері ЖИ-ге енгізілмейді.</div>
+          <div>ЖИ жауабын мұғалім сабаққа дейін тексереді.</div>
+          <div>ЖИ мұғалімді алмастырмайды, ол тек көмекші құрал.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot"><span>© Жампоз Нұрсұлтан Мейрманұлы, 2026. «AI-TIL: Жасанды интеллект – тілдің жаңа тынысы».</span><span>«Көгеріс негізгі орта мектебі» КММ, Сырым ауданы, БҚО</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const GRADE = 3;
+const SECTION = 'Сәулет өнері';
+const SUBJECTS = [{id:'kt',name:'Қазақ тілі',emoji:'📘',ab:'диктант'},{id:'eo',name:'Әдебиеттік оқу',emoji:'📗',ab:'мазмұндама, шығарма'}];
+/* lvl: 1 – жеңіл, 2 – орташа, 3 – күрделі.  type: bas | belgi | zhalgau | tartip | emle */
+const BUILTIN = [
+{ subject:'kt', id:'s51', lessons:'51', page:98, name:'Сөйлем мүшелері', emoji:'🧱',
+  rule:'Сөйлемдегі нақты сұраққа жауап беріп тұрған толық мағыналы сөздерді сөйлем мүшелері дейміз.',
+  talk:[{q:'Сенің ауылыңда қандай үйлер бар? Бір сөйлеммен айт.',lvl:1},{q:'Мектебің неше қабатты? Толық сөйлеммен жауап бер.',lvl:1},
+        {q:'«Біз музейге бардық» сөйлеміндегі әр сөзге сұрақ қой.',lvl:2},{q:'Үлкен ғимаратты көрдің бе? Ол туралы екі сөйлем айт.',lvl:2},
+        {q:'«Үй салынды» сөйлеміне бір-бір сөз қосып, сөйлемді ұзарт.',lvl:3},{q:'Неге сөйлемдегі сөздерге сұрақ қоямыз? Мысалмен түсіндір.',lvl:3}],
+  ok:[{s:'Ауылымызда жаңа мектеп салынды.',lvl:1},{s:'Атам киіз үй тікті.',lvl:1},{s:'Сәулетші үйдің суретін салды.',lvl:2},
+      {s:'Балалар музейге саяхатқа барды.',lvl:2},{s:'Астанадағы биік ғимараттар түнде жарқырайды.',lvl:3},{s:'Шеберлер ескі мешітті мұқият жөндеді.',lvl:3}],
+  bad:[{s:'сәулетші жаңа үй салды.',fix:'Сәулетші жаңа үй салды.',why:'Сөйлем бас әріппен басталады.',lvl:1,type:'bas'},
+       {s:'Қалада зәулім ғимарат бар',fix:'Қалада зәулім ғимарат бар.',why:'Хабарлы сөйлемнің соңына нүкте қойылады.',lvl:1,type:'belgi'},
+       {s:'Біз музейге бардым.',fix:'Біз музейге бардық.',why:'«Біз» деп айтсақ, «бардық» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Құрылысшылар үй салдық.',fix:'Құрылысшылар үй салды.',why:'Құрылысшылар туралы айтып тұрмыз, сондықтан «салды».',lvl:2,type:'zhalgau'},
+       {s:'Салды сәулетші әдемі үй.',fix:'Сәулетші әдемі үй салды.',why:'Алдымен «кім?», соңында «не істеді?» деген сөз тұрады.',lvl:3,type:'tartip'},
+       {s:'Қаламызда жаңа театір ашылды.',fix:'Қаламызда жаңа театр ашылды.',why:'Сөз «театр» деп жазылады.',lvl:3,type:'emle'}],
+  text:{title:'Жаңа мектеп',body:'Біздің ауылда жаңа мектеп салынды. Оны шебер құрылысшылар бір жылда тұрғызды. Мектептің терезелері үлкен әрі жарық. Ауласында спорт алаңы бар. Балалар жаңа мектепке қуана келді.',
+    qs:[{q:'Ауылда не салынды?',a:'Жаңа мектеп салынды.',lvl:1},{q:'Мектепті кімдер тұрғызды?',a:'Шебер құрылысшылар.',lvl:1},
+        {q:'Мәтіннің негізгі ойы қандай?',a:'Ауылда балаларға арналған жаңа, жарық мектеп салынды.',lvl:2},{q:'«Мектептің терезелері үлкен» сөйлеміндегі сөздерге сұрақ қой.',a:'Ненің? – мектептің; не? – терезелері; қандай? – үлкен.',lvl:2},
+        {q:'Сен мектептің қандай болғанын қалайсың? Екі сөйлеммен айт.',a:'Оқушының өз жауабы.',lvl:3},{q:'Мәтінге тағы бір сөйлем қосып, жалғастыр.',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Балалар жаңа мектепке қандай күймен келді?',a:'joy'}},
+  words:[{w:'мектеп',e:'🏫'},{w:'сәулетші',e:'👷'},{w:'кірпіш',e:'🧱'},{w:'терезе',e:'🪟'},{w:'кран',e:'🏗️'},{w:'баспалдақ',e:'🪜'},{w:'бақ',e:'🌳'},{w:'көпір',e:'🌉'},{w:'мұнара',e:'🗼'}],
+  quiz:[{kind:'Сөйлем мүшелері',q:'Сөйлем мүшелері дегеніміз не?',right:'Нақты сұраққа жауап беретін толық мағыналы сөздер',wrong:['Сөйлемдегі тыныс белгілері','Сөздегі әріптер'],lvl:1},
+        {kind:'Сөйлемді тап',q:'Қайсысы сөйлем?',right:'Сәулетші жаңа үй салды.',wrong:['жаңа, үй, салды','салды үй жаңа'],lvl:1},
+        {kind:'Сөйлем мүшелері',q:'«Балалар музейге барды.» Бұл сөйлемде неше сөйлем мүшесі бар?',right:'3',wrong:['2','4'],lvl:2},
+        {kind:'Сұрақ қой',q:'«Сәулетші үй салды.» «Сәулетші» сөзі қандай сұраққа жауап береді?',right:'кім?',wrong:['не істеді?','не?'],lvl:2},
+        {kind:'Сөздерді ретке келтір',q:'«салды», «көпір», «құрылысшылар»',right:'Құрылысшылар көпір салды.',wrong:['Көпір салды құрылысшылар.','Салды құрылысшылар көпір.'],lvl:3},
+        {kind:'Мақалды жалғастыр',q:'Өнерлінің қолы – ... .',right:'алтын',wrong:['күміс','темір'],lvl:3}]},
+
+{ subject:'kt', id:'s52', lessons:'52–53', page:100, name:'Бастауыш пен баяндауыш', emoji:'🧑‍🔧',
+  rule:'Бастауыш – кім? кімдер? не? нелер? деген сұрақтарға жауап береді. Баяндауыш – бастауыштың ісін білдіреді: не істеді? не қылды? қайтті?',
+  talk:[{q:'Кім үй салады? Толық сөйлеммен айт.',lvl:1},{q:'Сенің досың қазір не істеп жатыр? Сөйлеммен айт.',lvl:1},
+        {q:'«Құрылысшы» сөзіне баяндауыш тауып, сөйлем құра.',lvl:2},{q:'«салды» сөзіне бастауыш тауып, сөйлем құра.',lvl:2},
+        {q:'Бастауыш пен баяндауыш болмаса, сөйлем түсінікті бола ма? Неге?',lvl:3},{q:'Киіз үй туралы бір сөйлем құрап, бастауышы мен баяндауышын ата.',lvl:3}],
+  ok:[{s:'Құрылысшы кірпіш қалады.',lvl:1},{s:'Апам кесте тікті.',lvl:1},{s:'Біз киіз үйге кірдік.',lvl:2},
+      {s:'Дана әдемі сурет салды.',lvl:2},{s:'Ауылдың шеткі көшесінде жаңа үйлер салынып жатыр.',lvl:3},{s:'Сәулетшілер қаланың жаңа ауданын жобалады.',lvl:3}],
+  bad:[{s:'асан үйге кірді.',fix:'Асан үйге кірді.',why:'Сөйлем де, адамның аты да бас әріппен жазылады.',lvl:1,type:'bas'},
+       {s:'Құрылысшылар жұмысқа келді',fix:'Құрылысшылар жұмысқа келді.',why:'Хабарлы сөйлемнің соңына нүкте қойылады.',lvl:1,type:'belgi'},
+       {s:'Біз киіз үй тіктім.',fix:'Біз киіз үй тіктік.',why:'Бастауыш «біз» болса, баяндауыш «тіктік» болады.',lvl:2,type:'zhalgau'},
+       {s:'Сен сурет салдым.',fix:'Сен сурет салдың.',why:'Бастауыш «сен» болса, баяндауыш «салдың» болады.',lvl:2,type:'zhalgau'},
+       {s:'Мен мұражайға бардың.',fix:'Мен мұражайға бардым.',why:'Бастауыш «мен» болса, баяндауыш «бардым» болады.',lvl:2,type:'zhalgau'},
+       {s:'Кереге құрды атам.',fix:'Атам кереге құрды.',why:'Бастауыш алдында, баяндауыш сөйлемнің соңында тұрады.',lvl:3,type:'tartip'},
+       {s:'Құрлысшы үй салды.',fix:'Құрылысшы үй салды.',why:'Сөз «құрылыс» сөзінен шыққан: құрылыс + шы.',lvl:3,type:'emle'}],
+  text:{title:'Киіз үй тігу',body:'Жазда атам ауылда киіз үй тікті. Алдымен ол керегені жайып керді. Сосын әкем шаңырақты жоғары көтерді. Ағаларым уықтарды шаңыраққа шаншыды. Біз киіз үйдің ішіне сырмақ төседік. Кешке бәріміз киіз үйде шай іштік.',
+    qs:[{q:'Киіз үйді кім тікті?',a:'Атам тікті.',lvl:1},{q:'Шаңырақты кім көтерді?',a:'Әкем көтерді.',lvl:1},
+        {q:'«Атам киіз үй тікті.» Бастауышы мен баяндауышын тап.',a:'Бастауышы – атам (кім?), баяндауышы – тікті (не істеді?).',lvl:2},{q:'Мәтіннің негізгі ойы қандай?',a:'Отбасы бірігіп киіз үй тікті.',lvl:2},
+        {q:'Киіз үй тігуде кім не істеді? Ретімен айт.',a:'Атам керегені керді, әкем шаңырақты көтерді, ағалары уық шаншыды, балалар сырмақ төседі.',lvl:3},{q:'Сен киіз үйде болдың ба? Екі сөйлеммен айт.',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Кешке киіз үйде шай ішкенде отбасы қандай күйде болды?',a:'joy'}},
+  words:[{w:'киіз үй',e:'⛺'},{w:'атам',e:'👴'},{w:'шай',e:'🍵'},{w:'ою',e:'🌀'},{w:'сырмақ',e:'🧶'},{w:'жайлау',e:'⛰️'},{w:'ат',e:'🐎'},{w:'домбыра',e:'🪕'},{w:'той',e:'🎉'}],
+  quiz:[{kind:'Бастауыш',q:'Бастауыш қандай сұрақтарға жауап береді?',right:'кім? не?',wrong:['не істеді?','қайда?'],lvl:1},
+        {kind:'Баяндауыш',q:'Баяндауыш қандай сұраққа жауап береді?',right:'не істеді?',wrong:['кім?','қандай?'],lvl:1},
+        {kind:'Бастауышты тап',q:'«Дана сурет салды.» Бастауышты тап.',right:'Дана',wrong:['сурет','салды'],lvl:2},
+        {kind:'Қай сөйлем дұрыс?',q:'Дұрыс сөйлемді тап.',right:'Біз киіз үй тіктік.',wrong:['Біз киіз үй тіктім.','Біз киіз үй тікті.'],lvl:2},
+        {kind:'Баяндауышты тап',q:'«Ауылдан әкесі келді.» Баяндауышты тап.',right:'келді',wrong:['әкесі','ауылдан'],lvl:3},
+        {kind:'Сөйлемді толықтыр',q:'«... кірпіш қалады.» Бастауыш бола алатын сөзді тап.',right:'Құрылысшы',wrong:['Биік','Тез'],lvl:3}]},
+
+{ subject:'kt', id:'s54', lessons:'54', page:104, name:'Бастауыш пен баяндауыш арасындағы сызықша', emoji:'➖',
+  rule:'Бастауыш та, баяндауыш та заттың атауынан жасалса, бастауыштан кейін сызықша (–) қойылады: Әмір – күйші. Балқаш – көл.',
+  talk:[{q:'Әкең кім болып жұмыс істейді? «Әкем – ...» деп айт.',lvl:1},{q:'Досыңның аты кім? «Менің досым – ...» деп айт.',lvl:1},
+        {q:'«Астана – елорда» сөйлемінде неге сызықша қойылды?',lvl:2},{q:'Мамандық атауларымен сызықшасы бар бір сөйлем құра.',lvl:2},
+        {q:'«Асан – оқушы» мен «Асан оқиды» сөйлемдерінің айырмашылығы неде?',lvl:3},{q:'Өз ауылың туралы сызықшасы бар бір сөйлем құра.',lvl:3}],
+  ok:[{s:'Астана – Қазақстанның елордасы.',lvl:1},{s:'Менің атам – сәулетші.',lvl:1},{s:'Бәйтерек – Астананың белгісі.',lvl:2},
+      {s:'Әжем – тігінші.',lvl:2},{s:'Киіз үй – көшіп-қонуға ыңғайлы баспана.',lvl:3},{s:'Алматы – тау етегіндегі көркем қала.',lvl:3}],
+  bad:[{s:'Ағам құрылысшы.',fix:'Ағам – құрылысшы.',why:'Бастауыш та, баяндауыш та заттың атауы болса, арасына сызықша қойылады.',lvl:1,type:'belgi'},
+       {s:'Дана оқушы.',fix:'Дана – оқушы.',why:'«Дана» мен «оқушы» – екеуі де заттың атауы, сондықтан сызықша керек.',lvl:1,type:'belgi'},
+       {s:'Сәулетші – үй салды.',fix:'Сәулетші үй салды.',why:'Баяндауыш іс-әрекетті білдірсе («салды»), сызықша қойылмайды.',lvl:2,type:'belgi'},
+       {s:'алматы – әдемі қала.',fix:'Алматы – әдемі қала.',why:'Сөйлем де, қала атауы да бас әріппен жазылады.',lvl:2,type:'bas'},
+       {s:'Бәйтерек белгісі – Астананың.',fix:'Бәйтерек – Астананың белгісі.',why:'Сызықша бастауыштан кейін, баяндауыштың алдына қойылады.',lvl:3,type:'tartip'},
+       {s:'Біз – оқушымыз.',fix:'Біз оқушымыз.',why:'«Біз» сөзінен кейін баяндауышқа «-мыз» қосылса, сызықша қойылмайды.',lvl:3,type:'zhalgau'}],
+  text:{title:'Бәйтерек',body:'Астана – Қазақстанның елордасы. Қаланың ортасында Бәйтерек тұр. Бәйтерек – биік әрі әдемі ғимарат. Оның басында алтын түсті шар бар. Адамдар шардың ішіне көтеріліп, қаланы тамашалайды. Бәйтерек – Астананың белгісі.',
+    qs:[{q:'Қазақстанның елордасы қай қала?',a:'Астана.',lvl:1},{q:'Бәйтеректің басында не бар?',a:'Алтын түсті шар.',lvl:1},
+        {q:'Мәтіннен сызықшасы бар сөйлемдерді тап.',a:'Астана – Қазақстанның елордасы. Бәйтерек – биік әрі әдемі ғимарат. Бәйтерек – Астананың белгісі.',lvl:2},{q:'Неге бұл сөйлемдерде сызықша қойылған?',a:'Бастауыш та, баяндауыш та заттың атауынан жасалған.',lvl:2},
+        {q:'Өз ауылың немесе қалаң туралы сызықшасы бар екі сөйлем құра.',a:'Оқушының өз жауабы.',lvl:3},{q:'Бәйтеректің басынан не көруге болады деп ойлайсың?',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Адамдар биіктен қаланы көргенде қандай күйде болады?',a:'wow'}},
+  words:[{w:'Астана',e:'🏙️'},{w:'Бәйтерек',e:'🗼'},{w:'шар',e:'🟡'},{w:'елорда',e:'⭐'},{w:'ту',e:'🇰🇿'},{w:'көпір',e:'🌉'},{w:'саябақ',e:'🌳'},{w:'фонтан',e:'⛲'},{w:'жарық',e:'💡'}],
+  quiz:[{kind:'Сызықша',q:'Қай сөйлемде сызықша дұрыс қойылған?',right:'Атам – сәулетші.',wrong:['Атам сәулетші.','Атам – салды.'],lvl:1},
+        {kind:'Сызықша',q:'Сызықша қай мүшелердің арасына қойылады?',right:'Бастауыш пен баяндауыштың',wrong:['Екі баяндауыштың','Сөйлемнің соңына'],lvl:1},
+        {kind:'Сызықша',q:'Қай сөйлемге сызықша қою керек емес?',right:'Балалар ойнады.',wrong:['Әжем тігінші.','Бәйтерек Астананың белгісі.'],lvl:2},
+        {kind:'Қай сөйлем дұрыс?',q:'Дұрыс жазылған сөйлемді тап.',right:'Дана – оқушы.',wrong:['Дана оқушы.','Дана – оқиды.'],lvl:2},
+        {kind:'Қай сөйлем дұрыс?',q:'Дұрыс жазылған сөйлемді тап.',right:'Біз оқушымыз.',wrong:['Біз – оқушымыз.','Біз – оқушы.'],lvl:3},
+        {kind:'Мақалдағы сызықша',q:'«Мектеп – кеме, білім – теңіз.» Мақалда неше сызықша бар?',right:'2',wrong:['1','3'],lvl:3}]},
+
+{ subject:'kt', id:'s55', lessons:'55–57', page:106, name:'Тұрлаулы және тұрлаусыз мүшелер', emoji:'🏛️',
+  rule:'Бастауыш пен баяндауыш – сөйлемнің тұрлаулы мүшелері. Олардан басқа мүшелер – тұрлаусыз мүшелер. Оларға қандай? кімге? неге? қашан? қайда? деген сұрақтар қойылады.',
+  talk:[{q:'Сен мектепке қашан келесің? Толық жауап бер.',lvl:1},{q:'Сенің сыныбың қандай? Сипаттап айт.',lvl:1},
+        {q:'«Құс ұшты» сөйлеміне «қашан?», «қайда?» сұрақтарына жауап беретін сөздер қос.',lvl:2},{q:'«Ғимарат салынды» сөйлемін «қандай?» сұрағына жауап беретін сөзбен толықтыр.',lvl:2},
+        {q:'Тұрлаулы мүшелер мен тұрлаусыз мүшелердің айырмашылығы неде?',lvl:3},{q:'Қысқа сөйлем айтып, оны тұрлаусыз мүшелермен ұзарт.',lvl:3}],
+  ok:[{s:'Ақ қарлығаш биік ұшты.',lvl:1},{s:'Кеше біз музейге бардық.',lvl:1},{s:'Сәулетші жаңа ғимараттың жобасын жасады.',lvl:2},
+      {s:'Ауладағы балалар қуанып ойнады.',lvl:2},{s:'Ертеде шеберлер сазбалшықтан әдемі құмыралар жасаған.',lvl:3},{s:'Көктемде ауылымызда үш жаңа үй салынады.',lvl:3}],
+  bad:[{s:'кеше біз саябаққа бардық.',fix:'Кеше біз саябаққа бардық.',why:'Сөйлем бас әріппен басталады.',lvl:1,type:'bas'},
+       {s:'Ертең қонақтар келеді',fix:'Ертең қонақтар келеді.',why:'Хабарлы сөйлемнің соңына нүкте қойылады.',lvl:1,type:'belgi'},
+       {s:'Кеше біз ауылға барамыз.',fix:'Кеше біз ауылға бардық.',why:'«Кеше» – өткен уақыт, сондықтан «бардық» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Ертең мен музейге бардым.',fix:'Ертең мен музейге барамын.',why:'«Ертең» – келер уақыт, сондықтан «барамын» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Ұшты биік қарлығаш.',fix:'Қарлығаш биік ұшты.',why:'Бастауыш алдында, баяндауыш соңында тұрады.',lvl:3,type:'tartip'},
+       {s:'Үй жаңа ауылда салынды.',fix:'Ауылда жаңа үй салынды.',why:'«Қандай?» сұрағына жауап беретін сөз өзі сипаттайтын сөздің алдында тұрады.',lvl:3,type:'tartip'},
+       {s:'Шебер құмыраны сазбалшиқтан жасады.',fix:'Шебер құмыраны сазбалшықтан жасады.',why:'Сөз «сазбалшық» деп жазылады.',lvl:3,type:'emle'}],
+  text:{title:'Шебердің сабағы',body:'Ауылымызда Ерлан деген шебер тұрады. Ол ағаштан әдемі бұйымдар жасайды. Кеше шебер мектепке келді. Ол балаларға ою оюды үйретті. Оқушылар тақтайшаларға қошқармүйіз оюын салды. Шебер балалардың еңбегін жоғары бағалады.',
+    qs:[{q:'Шебер неден бұйым жасайды?',a:'Ағаштан.',lvl:1},{q:'Шебер мектепке қашан келді?',a:'Кеше.',lvl:1},
+        {q:'«Кеше шебер мектепке келді.» Тұрлаулы мүшелерін тап.',a:'Шебер (кім?) – бастауыш, келді (не істеді?) – баяндауыш.',lvl:2},{q:'Осы сөйлемнің тұрлаусыз мүшелері қайсы?',a:'Кеше (қашан?), мектепке (қайда?).',lvl:2},
+        {q:'Мәтіннің негізгі ойы қандай?',a:'Шебер өз өнерін балаларға үйретті.',lvl:3},{q:'Сен қандай өнерді үйренгің келеді? Неге?',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Шебер мақтағанда балалар қандай күйде болды?',a:'joy'}},
+  words:[{w:'шебер',e:'🧑‍🎨'},{w:'ағаш',e:'🌳'},{w:'ою',e:'🌀'},{w:'құмыра',e:'🏺'},{w:'кілем',e:'🧶'},{w:'балта',e:'🪓'},{w:'бояу',e:'🎨'},{w:'қолөнер',e:'✋'},{w:'сыйлық',e:'🎁'}],
+  quiz:[{kind:'Тұрлаулы мүшелер',q:'Тұрлаулы мүшелер қайсылар?',right:'Бастауыш пен баяндауыш',wrong:['Тек бастауыш','Сөйлемдегі барлық сөз'],lvl:1},
+        {kind:'Тұрлаусыз мүшелер',q:'Тұрлаусыз мүшелер қандай сұрақтарға жауап береді?',right:'қандай? қашан? қайда?',wrong:['кім? не?','не істеді?'],lvl:1},
+        {kind:'Сұраққа жауап',q:'«Кеше біз музейге бардық.» Қай сөз «қашан?» сұрағына жауап береді?',right:'кеше',wrong:['музейге','бардық'],lvl:2},
+        {kind:'Қай сөйлем дұрыс?',q:'Дұрыс сөйлемді тап.',right:'Кеше біз ауылға бардық.',wrong:['Кеше біз ауылға барамыз.','Кеше біз ауылға барамын.'],lvl:2},
+        {kind:'Тұрлаусыз мүшелер',q:'«Ақ қарлығаш биік ұшты.» Сөйлемде неше тұрлаусыз мүше бар?',right:'2',wrong:['1','3'],lvl:3},
+        {kind:'Сөйлемді толықтыр',q:'«... ғимарат салынды.» «Қандай?» сұрағына жауап беретін сөзді тап.',right:'Биік',wrong:['Кеше','Қалада'],lvl:3}]},
+
+{ subject:'kt', id:'s58', lessons:'58–59', page:112, name:'Сөйлем мүшелерінің байланысы', emoji:'🔗',
+  rule:'Сөйлем мүшелері бір-бірімен сұрақ арқылы байланысады: Кім тұрады? – Жазира тұрады. Қайда тұрады? – Ақтауда тұрады.',
+  talk:[{q:'Сен қайда тұрасың? Толық сөйлеммен айт.',lvl:1},{q:'Кіммен бірге тұрасың? Толық сөйлеммен айт.',lvl:1},
+        {q:'«Кішкентай Әли ауылда тұрады.» Сөздерді сұрақпен байланыстыр.',lvl:2},{q:'«Қандай Әли?» деген сұраққа жауап бер.',lvl:2},
+        {q:'Сөйлемдегі сөздер бір-бірімен қалай байланысады? Мысал келтір.',lvl:3},{q:'Өз сөйлеміңді құрап, оның мүшелерін сұрақпен байланыстыр.',lvl:3}],
+  ok:[{s:'Әли ауылда тұрады.',lvl:1},{s:'Біз мұражайды араладық.',lvl:1},{s:'Кішкентай Әли апасымен ауылда тұрады.',lvl:2},
+      {s:'Қысқы демалыста біз Алматыға бардық.',lvl:2},{s:'«Медеу» мұз айдыны биік таулардың арасында орналасқан.',lvl:3},{s:'Ескерткіш ашылғанда ауыл тұрғындары алаңға жиналды.',lvl:3}],
+  bad:[{s:'Біз алматыға бардық.',fix:'Біз Алматыға бардық.',why:'Қала атауы бас әріппен жазылады.',lvl:1,type:'bas'},
+       {s:'Сен қайда тұрасың',fix:'Сен қайда тұрасың?',why:'Сұраулы сөйлемнің соңына сұрау белгісі қойылады.',lvl:1,type:'belgi'},
+       {s:'Әли апасымен ауылда тұрамын.',fix:'Әли апасымен ауылда тұрады.',why:'«Кім тұрады? – Әли тұрады.» Бастауыш «Әли» болса, «тұрады» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Біз мұражайды араладыңдар.',fix:'Біз мұражайды араладық.',why:'Бастауыш «біз» болса, баяндауыш «араладық» болады.',lvl:2,type:'zhalgau'},
+       {s:'Тұрады ауылда кішкентай Әли.',fix:'Кішкентай Әли ауылда тұрады.',why:'Сөйлем «кім?» деген сөзден басталып, «не істейді?» деген сөзбен аяқталады.',lvl:3,type:'tartip'},
+       {s:'Әли апасына ауылда тұрады.',fix:'Әли апасымен ауылда тұрады.',why:'«Кіммен тұрады?» деп сұраймыз, сондықтан «апасымен» дейміз.',lvl:3,type:'zhalgau'}],
+  text:{title:'«Медеуде»',body:'Қыста Асан әкесімен Алматыға барды. Олар «Медеу» мұз айдынына келді. Мұз айдыны биік таулардың арасында орналасқан. Мұнда үлкендер де, балалар да коньки тебеді. Асан әкесінен коньки тебуді үйренді. Ол бұл күнді ұзақ есте сақтады.',
+    qs:[{q:'Асан қай қалаға барды?',a:'Алматыға.',lvl:1},{q:'Олар қайда келді?',a:'«Медеу» мұз айдынына.',lvl:1},
+        {q:'«Асан әкесімен Алматыға барды.» Сөздерді сұрақпен байланыстыр.',a:'Кім барды? – Асан барды. Кіммен барды? – әкесімен барды. Қайда барды? – Алматыға барды.',lvl:2},{q:'Мәтіннің негізгі ойы қандай?',a:'Асан «Медеуде» әкесінен коньки тебуді үйренді.',lvl:2},
+        {q:'Неге Асан бұл күнді ұзақ есте сақтады деп ойлайсың?',a:'Оқушының өз жауабы.',lvl:3},{q:'Қысқы демалыста қайда барғың келеді? Екі сөйлеммен айт.',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Асан коньки тебуді үйренгенде қандай күйде болды?',a:'joy'}},
+  words:[{w:'коньки',e:'⛸️'},{w:'тау',e:'🏔️'},{w:'мұз',e:'🧊'},{w:'қала',e:'🏙️'},{w:'әке',e:'👨'},{w:'қыс',e:'❄️'},{w:'шана',e:'🛷'},{w:'жол',e:'🛣️'},{w:'күн',e:'☀️'}],
+  quiz:[{kind:'Байланыс',q:'Сөйлем мүшелерінің байланысын қалай табамыз?',right:'Сұрақ қою арқылы',wrong:['Әріптерді санау арқылы','Сөздерді қатар жазу арқылы'],lvl:1},
+        {kind:'Сұраққа жауап',q:'«Әли ауылда тұрады.» «Қайда тұрады?» сұрағына жауап беретін сөз:',right:'ауылда',wrong:['Әли','тұрады'],lvl:1},
+        {kind:'Қай сөйлем дұрыс?',q:'Дұрыс сөйлемді тап.',right:'Әли апасымен ауылда тұрады.',wrong:['Әли апасына ауылда тұрады.','Әли апасымен ауылда тұрамын.'],lvl:2},
+        {kind:'Сұрақ қой',q:'«Кішкентай Әли.» «Кішкентай» сөзі қандай сұраққа жауап береді?',right:'қандай?',wrong:['кім?','қайда?'],lvl:2},
+        {kind:'Сөздерді ретке келтір',q:'«тұрады», «ауылда», «Әли», «кішкентай»',right:'Кішкентай Әли ауылда тұрады.',wrong:['Әли кішкентай тұрады ауылда.','Ауылда тұрады кішкентай Әли.'],lvl:3},
+        {kind:'Сұраққа жауап',q:'«Біз мұражайды араладық.» «Нені араладық?» сұрағына жауап беретін сөз:',right:'мұражайды',wrong:['біз','араладық'],lvl:3}]},
+
+{ subject:'kt', id:'s60', lessons:'60', page:116, name:'Жалаң және жайылма сөйлем', emoji:'🌱',
+  rule:'Тек бастауыш пен баяндауыштан құралған сөйлем – жалаң сөйлем: Жазира биледі. Тұрлаусыз мүшелері де бар сөйлем – жайылма сөйлем: Жазира әдемі биледі.',
+  talk:[{q:'Мысық не істеп жатыр? Екі сөзбен айт.',lvl:1},{q:'Құс не істеді? Екі сөзбен айт.',lvl:1},
+        {q:'«Балалар ойнады» сөйлемін жайылма сөйлемге айналдыр.',lvl:2},{q:'«Ғимарат салынды» сөйлеміне екі сөз қос.',lvl:2},
+        {q:'Жалаң сөйлем мен жайылма сөйлемнің айырмашылығын түсіндір.',lvl:3},{q:'Неге шығармада тек жалаң сөйлем жазу жеткіліксіз?',lvl:3}],
+  ok:[{s:'Құстар ұшты.',lvl:1},{s:'Қар жауды.',lvl:1},{s:'Ақ қар баяу жауды.',lvl:2},
+      {s:'Балалар аулада ойнады.',lvl:2},{s:'Ежелгі шеберлер кесенені тастан қалаған.',lvl:3},{s:'Сәулетші жаңа театрдың сызбасын мұқият сызды.',lvl:3}],
+  bad:[{s:'құстар ұшты.',fix:'Құстар ұшты.',why:'Сөйлем бас әріппен басталады.',lvl:1,type:'bas'},
+       {s:'Қар жауды',fix:'Қар жауды.',why:'Хабарлы сөйлемнің соңына нүкте қойылады.',lvl:1,type:'belgi'},
+       {s:'Балалар аулада ойнадық.',fix:'Балалар аулада ойнады.',why:'Балалар туралы айтып тұрмыз, сондықтан «ойнады».',lvl:2,type:'zhalgau'},
+       {s:'Сен әдемі би биледім.',fix:'Сен әдемі би биледің.',why:'Бастауыш «сен» болса, баяндауыш «биледің» болады.',lvl:2,type:'zhalgau'},
+       {s:'Жауды баяу ақ қар.',fix:'Ақ қар баяу жауды.',why:'Бастауыш алдында, баяндауыш сөйлемнің соңында тұрады.',lvl:3,type:'tartip'},
+       {s:'Ғимараттын терезелері үлкен.',fix:'Ғимараттың терезелері үлкен.',why:'«Ненің?» деген сұраққа «-тың» жазылады: ғимарат + тың.',lvl:3,type:'emle'}],
+  text:{title:'Көне кесене',body:'Түркістан қаласында көне кесене бар. Ол Қожа Ахмет Яссауиге арналып салынған. Кесененің күмбезі көк түсті. Оның қабырғалары әдемі өрнекпен безендірілген. Кесенені көруге алыс елдерден де адамдар келеді. Бұл – халқымыздың мақтанышы.',
+    qs:[{q:'Кесене қай қалада?',a:'Түркістан қаласында.',lvl:1},{q:'Кесененің күмбезі қандай түсті?',a:'Көк түсті.',lvl:1},
+        {q:'Мәтіннің негізгі ойы қандай?',a:'Түркістандағы көне кесене – халқымыздың мақтанышы.',lvl:2},{q:'«Адамдар келеді» деген жалаң сөйлемді жайылма сөйлемге айналдыр.',a:'Мысалы: «Алыс елдерден де адамдар келеді.»',lvl:2},
+        {q:'Сен көрген әдемі ғимарат туралы екі жайылма сөйлем құра.',a:'Оқушының өз жауабы.',lvl:3},{q:'Неге адамдар кесенені көруге алыстан келеді деп ойлайсың?',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Кесенені алғаш көргенде адамдар қандай күйде болады?',a:'wow'}},
+  words:[{w:'кесене',e:'🕌'},{w:'күмбез',e:'🔵'},{w:'өрнек',e:'🌀'},{w:'саяхат',e:'🧳'},{w:'көне',e:'🏺'},{w:'қала',e:'🏙️'},{w:'сәулетші',e:'👷'},{w:'тас',e:'🪨'},{w:'мақтаныш',e:'⭐'}],
+  quiz:[{kind:'Жалаң сөйлем',q:'Жалаң сөйлем неден тұрады?',right:'Тек бастауыш пен баяндауыштан',wrong:['Тек бастауыштан','Көп тұрлаусыз мүшеден'],lvl:1},
+        {kind:'Жалаң сөйлем',q:'Қайсысы жалаң сөйлем?',right:'Қар жауды.',wrong:['Ақ қар баяу жауды.','Кеше ақ қар жауды.'],lvl:1},
+        {kind:'Жайылма сөйлем',q:'Қайсысы жайылма сөйлем?',right:'Балалар аулада ойнады.',wrong:['Балалар ойнады.','Құстар ұшты.'],lvl:2},
+        {kind:'Қай сөйлем дұрыс?',q:'Дұрыс сөйлемді тап.',right:'Сен әдемі би биледің.',wrong:['Сен әдемі би биледім.','Сен әдемі би биледі.'],lvl:2},
+        {kind:'Жайылма сөйлем құра',q:'«Құстар ұшты» сөйлемін жайылма сөйлемге айналдырған нұсқа:',right:'Құстар жылы жаққа ұшты.',wrong:['Құстар ұшты, ұшты.','Ұшты құстар.'],lvl:3},
+        {kind:'Шығармаға дайындық',q:'Неге шығармада жайылма сөйлем көп қолданылады?',right:'Ой толық әрі әсерлі жеткізіледі',wrong:['Сөйлем қысқа болады','Тыныс белгі керек емес'],lvl:3}]}
+];
+
+/* Әдебиеттік оқу: «Сәулет өнері» бөлімі. Мәтіндер – оқулық тақырыбына жазылған өз мәтініміз. */
+BUILTIN.push(
+{ subject:'eo', id:'e39', lessons:'39', page:107, name:'Керемет күмбез', emoji:'🕌',
+  rule:'Мазмұндама жазу үшін: мәтінді оқы → жоспар құр → тірек сөздерді белгіле → өз сөзіңмен жаз.',
+  talk:[{q:'Күмбез деген не? Қайдан көрдің?',lvl:1},{q:'Сенің ауылыңда көне ғимарат бар ма?',lvl:1},
+        {q:'Ертедегі шеберлер кірпішті қалай жасаған деп ойлайсың?',lvl:2},{q:'Мәтіннің басында не айтылғанын бір сөйлеммен айт.',lvl:2},
+        {q:'Неге көне ғимараттарды сақтау керек? Ойыңды дәлелде.',lvl:3},{q:'Кесенені көрген саяхатшы ретінде досыңа хат жазсаң, не айтар едің?',lvl:3}],
+  ok:[{s:'Кесене күйдірілген кірпіштен қаланған.',lvl:1},{s:'Қабырғада әдемі өрнектер бар.',lvl:1},{s:'Шеберлер әр кірпішті ерекше ойып жасаған.',lvl:2},
+      {s:'Кесенені көруге саяхатшылар келеді.',lvl:2},{s:'Ғасырлар өтсе де, кесененің өрнектері әлі күнге сақталған.',lvl:3},{s:'Біз кесененің тарихын мұғаліміміздің әңгімесінен білдік.',lvl:3}],
+  bad:[{s:'кесене Тараз қаласының маңында тұр.',fix:'Кесене Тараз қаласының маңында тұр.',why:'Сөйлем бас әріппен басталады.',lvl:1,type:'bas'},
+       {s:'Қабырғада әдемі өрнектер бар',fix:'Қабырғада әдемі өрнектер бар.',why:'Хабарлы сөйлемнің соңына нүкте қойылады.',lvl:1,type:'belgi'},
+       {s:'Шеберлер кірпішті ойып жасадық.',fix:'Шеберлер кірпішті ойып жасады.',why:'Шеберлер туралы айтып тұрмыз, сондықтан «жасады».',lvl:2,type:'zhalgau'},
+       {s:'Біз кесенені көруге бардыңдар.',fix:'Біз кесенені көруге бардық.',why:'Бастауыш «біз» болса, «бардық» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Сақталған өрнектері кесененің әлі күнге.',fix:'Кесененің өрнектері әлі күнге сақталған.',why:'Алдымен не туралы айтамыз, соңында не болғанын айтамыз.',lvl:3,type:'tartip'}],
+  text:{title:'Ою-өрнекті кесене',body:'Тараз қаласының маңында Айша бибі кесенесі тұр. Ол өте ерте заманда салынған. Кесене күйдірілген кірпіштен қаланған. Шеберлер әр кірпішке әдемі өрнек ойып салған. Сондықтан кесененің қабырғасы кестелеген матаға ұқсайды. Бүгінде бұл кесенені көруге әр жерден адамдар келеді.',
+    plan:['Кесене қайда тұр?','Кесене қалай салынған?','Бүгінгі кесене'],
+    keys:['Тараз','Айша бибі','кірпіш','өрнек','шеберлер','саяхатшылар'],
+    qs:[{q:'Айша бибі кесенесі қай қаланың маңында тұр?',a:'Тараз қаласының маңында.',lvl:1},{q:'Кесене неден қаланған?',a:'Күйдірілген кірпіштен.',lvl:1},
+        {q:'Мәтіннің негізгі ойы қандай?',a:'Ертедегі шеберлер кірпіштен керемет өрнекті кесене салған, ол бүгінге дейін сақталған.',lvl:2},{q:'Неге қабырға кестелеген матаға ұқсайды?',a:'Әр кірпішке өрнек ойылған.',lvl:2},
+        {q:'Жоспар мен тірек сөздерге сүйеніп, мәтінді өз сөзіңмен мазмұнда.',a:'Оқушының өз жауабы.',lvl:3},{q:'Кесенені салған шеберлер туралы не ойлайсың?',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Кесенені алғаш көрген адам қандай күйде болады?',a:'wow'}},
+  words:[{w:'кесене',e:'🕌'},{w:'кірпіш',e:'🧱'},{w:'өрнек',e:'🌀'},{w:'шебер',e:'🧑‍🎨'},{w:'саяхат',e:'🧳'},{w:'көне',e:'🏺'},{w:'күмбез',e:'🔵'},{w:'тарих',e:'📜'},{w:'мұра',e:'⭐'}],
+  quiz:[{kind:'Мәтін бойынша',q:'Айша бибі кесенесі неден салынған?',right:'Күйдірілген кірпіштен',wrong:['Ағаштан','Темірден'],lvl:1},
+        {kind:'Мәтін бойынша',q:'Кесене қай қаланың маңында?',right:'Тараз',wrong:['Түркістан','Алматы'],lvl:1},
+        {kind:'Мазмұндама',q:'Мазмұндамаға дайындықта алдымен не істейміз?',right:'Мәтінді оқып, жоспар құрамыз',wrong:['Бірден жаза бастаймыз','Мәтінді жаттаймыз'],lvl:2},
+        {kind:'Негізгі ой',q:'Мәтіннің негізгі ойын тап.',right:'Ертедегі шеберлер керемет кесене салған',wrong:['Тараз – үлкен қала','Кірпіш қызыл болады'],lvl:2},
+        {kind:'Жоспар',q:'Жоспардың дұрыс ретін тап.',right:'Кесене қайда тұр? → Қалай салынған? → Бүгінгі кесене',wrong:['Бүгінгі кесене → Қайда тұр? → Қалай салынған?','Қалай салынған? → Бүгінгі кесене → Қайда тұр?'],lvl:3},
+        {kind:'Мақалды жалғастыр',q:'Өнерлінің қолы – ... .',right:'алтын',wrong:['күміс','темір'],lvl:3}]},
+
+{ subject:'eo', id:'e40', lessons:'40', page:110, name:'Мақтанышым – Астанам', emoji:'🏙️',
+  rule:'Сипаттау мәтінінде заттың қандай екені айтылады. Шығармада әр бөліктің өз ойы болады: басы, ортасы, соңы.',
+  talk:[{q:'Астана туралы не білесің? Бір сөйлеммен айт.',lvl:1},{q:'Астанаға барып көрдің бе?',lvl:1},
+        {q:'Хан шатыр неге ұқсайды деп ойлайсың?',lvl:2},{q:'Өз ауылыңның немесе қалаңның мақтанышы не?',lvl:2},
+        {q:'«Мақтанышым – Астанам» тақырыбына шығарманы қалай бастар едің?',lvl:3},{q:'Елорданың белгісі болатын жаңа ғимарат ойлап тап. Ол қандай болар еді?',lvl:3}],
+  ok:[{s:'Астана – Қазақстанның елордасы.',lvl:1},{s:'Хан шатыр алып киіз үйге ұқсайды.',lvl:1},{s:'Түнде қаланың шамдары жарқырайды.',lvl:2},
+      {s:'Біз демалыста Астанаға саяхат жасадық.',lvl:2},{s:'Есіл өзенінің екі жағалауында әдемі ғимараттар салынған.',lvl:3},{s:'Елордамыз жыл сайын көркейіп, жаңа келбетке енуде.',lvl:3}],
+  bad:[{s:'астана – әсем қала.',fix:'Астана – әсем қала.',why:'Сөйлем де, қала атауы да бас әріппен жазылады.',lvl:1,type:'bas'},
+       {s:'Хан шатыр киіз үйге ұқсайды',fix:'Хан шатыр киіз үйге ұқсайды.',why:'Хабарлы сөйлемнің соңына нүкте қойылады.',lvl:1,type:'belgi'},
+       {s:'Біз Астанаға саяхат жасадым.',fix:'Біз Астанаға саяхат жасадық.',why:'Бастауыш «біз» болса, «жасадық» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Қаланың шамдары түнде жарқырайсың.',fix:'Қаланың шамдары түнде жарқырайды.',why:'Шамдар туралы айтып тұрмыз, сондықтан «жарқырайды».',lvl:2,type:'zhalgau'},
+       {s:'Салынған жағалауында ғимараттар әдемі.',fix:'Жағалауында әдемі ғимараттар салынған.',why:'«Қандай?» сөзі өзі сипаттайтын сөздің алдында, «не болған?» сөзі соңында тұрады.',lvl:3,type:'tartip'}],
+  text:{title:'Хан шатыр',body:'Астанада Хан шатыр деген ғимарат бар. Ол алып киіз үйге ұқсайды. Оның шаңырағы аспанға қарай биік көтерілген. Ішінде дүкендер мен балаларға арналған ойын алаңдары бар. Кешке ғимараттың шамдары түрлі түске боялады. Хан шатыр – Астананың көрікті жерлерінің бірі.',
+    plan:['Хан шатыр қандай ғимарат?','Оның ішінде не бар?','Кешкі Хан шатыр'],
+    keys:['Астана','киіз үй','шаңырақ','ойын алаңы','шамдар','көрікті'],
+    qs:[{q:'Хан шатыр неге ұқсайды?',a:'Алып киіз үйге ұқсайды.',lvl:1},{q:'Ғимараттың ішінде не бар?',a:'Дүкендер мен ойын алаңдары.',lvl:1},
+        {q:'Бұл қай түрлі мәтін: сипаттау ма, әңгімелеу ме? Неге?',a:'Сипаттау мәтіні, себебі ғимараттың қандай екені айтылған.',lvl:2},{q:'Мәтіннің негізгі ойы қандай?',a:'Хан шатыр – киіз үйге ұқсайтын, Астананың көрікті ғимараты.',lvl:2},
+        {q:'Жоспар бойынша «Менің қалам (ауылым)» тақырыбына шағын шығарма құра.',a:'Оқушының өз жауабы.',lvl:3},{q:'Неге сәулетші ғимаратты киіз үйге ұқсатып салған деп ойлайсың?',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Кешкі Хан шатырды көрген бала қандай күйде болады?',a:'wow'}},
+  words:[{w:'елорда',e:'⭐'},{w:'шатыр',e:'⛺'},{w:'шам',e:'💡'},{w:'өзен',e:'🌊'},{w:'көпір',e:'🌉'},{w:'саябақ',e:'🌳'},{w:'саяхат',e:'🧳'},{w:'ту',e:'🇰🇿'},{w:'мақтаныш',e:'🏅'}],
+  quiz:[{kind:'Мәтін бойынша',q:'Хан шатыр неге ұқсайды?',right:'Алып киіз үйге',wrong:['Кемеге','Тауға'],lvl:1},
+        {kind:'Мәтін бойынша',q:'Хан шатыр қай қалада?',right:'Астанада',wrong:['Алматыда','Таразда'],lvl:1},
+        {kind:'Мәтін түрі',q:'Хан шатыр туралы мәтін – қай түрлі мәтін?',right:'Сипаттау',wrong:['Әңгімелеу','Пайымдау'],lvl:2},
+        {kind:'Шығарма',q:'Шығарма неше бөліктен тұрады?',right:'Үш: басы, ортасы, соңы',wrong:['Бір','Бес'],lvl:2},
+        {kind:'Шығарма',q:'Шығарманың басына қай сөйлем лайық?',right:'Менің сүйікті қалам – Астана.',wrong:['Сондықтан мен елордамды мақтан етемін.','Кешке шамдар жанды.'],lvl:3},
+        {kind:'Мақалды жалғастыр',q:'Отан – отбасынан ... .',right:'басталады',wrong:['бітеді','алыс'],lvl:3}]},
+
+{ subject:'eo', id:'e43', lessons:'43', page:118, name:'Әлем кереметтері', emoji:'🌍',
+  rule:'Мазмұндамада оқиғаның ретін сақтаймыз. Шығармада өз ойымызды дәлелдейміз.',
+  talk:[{q:'Әлемде қандай керемет ғимараттарды білесің?',lvl:1},{q:'Саяхатқа шықсаң, қай елге барар едің?',lvl:1},
+        {q:'Ертедегі адамдар үлкен құрылыстарды неге салған?',lvl:2},{q:'Мәтіндегі ең қызық дерек қайсы? Неге?',lvl:2},
+        {q:'Қазақстандағы қай ғимаратты әлем кереметтерінің қатарына қосар едің? Дәлелде.',lvl:3},{q:'Ұлы қорғанды салған адамдардың еңбегі туралы не ойлайсың?',lvl:3}],
+  ok:[{s:'Ұлы Қытай қорғаны өте ұзын.',lvl:1},{s:'Қорғанды ерте заманда салған.',lvl:1},{s:'Қорғанның бойында күзет мұнаралары бар.',lvl:2},
+      {s:'Оны көруге әлемнің түкпір-түкпірінен адамдар келеді.',lvl:2},{s:'Қорған тауларды, шөлдерді басып өтіп, мыңдаған шақырымға созылады.',lvl:3},{s:'Әлем кереметтері адамның шеберлігі мен еңбегін көрсетеді.',lvl:3}],
+  bad:[{s:'ұлы Қытай қорғаны өте ұзын.',fix:'Ұлы Қытай қорғаны өте ұзын.',why:'Сөйлем бас әріппен басталады.',lvl:1,type:'bas'},
+       {s:'Сен қай елге барғың келеді.',fix:'Сен қай елге барғың келеді?',why:'Сұраулы сөйлемнің соңына сұрау белгісі қойылады.',lvl:1,type:'belgi'},
+       {s:'Саяхатшылар қорғанды көруге келеміз.',fix:'Саяхатшылар қорғанды көруге келеді.',why:'Саяхатшылар туралы айтып тұрмыз, сондықтан «келеді».',lvl:2,type:'zhalgau'},
+       {s:'Мен суреттен қорғанды көрдік.',fix:'Мен суреттен қорғанды көрдім.',why:'Бастауыш «мен» болса, «көрдім» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Мұнаралары бар қорғанның бойында күзет.',fix:'Қорғанның бойында күзет мұнаралары бар.',why:'Алдымен «қайда?», сосын «не?», соңында «бар» тұрады.',lvl:3,type:'tartip'}],
+  text:{title:'Ұлы қорған',body:'Ұлы Қытай қорғаны – әлемдегі ең ұзын құрылыстардың бірі. Оны ерте заманда елді жаудан қорғау үшін салған. Қорған тауларды, шөлдерді басып өтеді. Оның бойында күзет мұнаралары бар. Құрылысқа көп адам ұзақ жылдар бойы еңбек еткен. Бүгінде оны көруге әлем елдерінен саяхатшылар келеді.',
+    plan:['Ұлы қорған деген не?','Ол не үшін және қалай салынған?','Бүгінгі қорған'],
+    keys:['әлемдегі ең ұзын','жаудан қорғау','тау, шөл','мұнаралар','еңбек','саяхатшылар'],
+    qs:[{q:'Ұлы қорғанды не үшін салған?',a:'Елді жаудан қорғау үшін.',lvl:1},{q:'Қорғанның бойында не бар?',a:'Күзет мұнаралары.',lvl:1},
+        {q:'Мәтіннің негізгі ойы қандай?',a:'Ұлы қорған – адамдардың ұзақ еңбегімен салынған әлем кереметі.',lvl:2},{q:'Мәтінді үш бөлікке бөл. Әр бөлікке ат қой.',a:'Ұлы қорған деген не? → Не үшін, қалай салынған? → Бүгінгі қорған.',lvl:2},
+        {q:'Жоспар мен тірек сөздерге сүйеніп, мәтінді өз сөзіңмен мазмұнда.',a:'Оқушының өз жауабы.',lvl:3},{q:'Сен қандай әлем кереметін көргің келеді? Неге?',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Ұлы қорғанды көрген саяхатшы қандай күйде болады?',a:'wow'}},
+  words:[{w:'қорған',e:'🧱'},{w:'мұнара',e:'🗼'},{w:'тау',e:'⛰️'},{w:'шөл',e:'🏜️'},{w:'саяхатшы',e:'🧳'},{w:'ел',e:'🌍'},{w:'еңбек',e:'💪'},{w:'карта',e:'🗺️'},{w:'ұшақ',e:'✈️'}],
+  quiz:[{kind:'Мәтін бойынша',q:'Ұлы қорғанды не үшін салған?',right:'Елді жаудан қорғау үшін',wrong:['Сауда жасау үшін','Ойын ойнау үшін'],lvl:1},
+        {kind:'Мәтін бойынша',q:'Қорғанның бойында не бар?',right:'Күзет мұнаралары',wrong:['Көпірлер','Бақтар'],lvl:1},
+        {kind:'Мазмұндама',q:'Мазмұндама жазғанда нені сақтаймыз?',right:'Оқиғаның ретін',wrong:['Сөйлемдердің ұзындығын','Әріптердің санын'],lvl:2},
+        {kind:'Негізгі ой',q:'Мәтіннің негізгі ойын тап.',right:'Ұлы қорған – адам еңбегімен салынған әлем кереметі',wrong:['Қытайда тау көп','Саяхатшылар ұшақпен ұшады'],lvl:2},
+        {kind:'Тірек сөздер',q:'Қайсысы мәтіннің тірек сөзі емес?',right:'теңіз',wrong:['мұнаралар','саяхатшылар'],lvl:3},
+        {kind:'Мақалды жалғастыр',q:'Еңбек түбі – ... .',right:'береке',wrong:['қуаныш','күлкі'],lvl:3}]},
+
+{ subject:'eo', id:'e46', lessons:'46', page:125, name:'Өнерлінің қолы – алтын', emoji:'🧵',
+  rule:'Әңгімелеу мәтінінде оқиға ретімен баяндалады. Шығармада кейіпкердің ісіне баға береміз.',
+  talk:[{q:'Сенің үйіңде кім қолөнермен айналысады?',lvl:1},{q:'Сен қандай нәрсе жасай аласың?',lvl:1},
+        {q:'«Өнерлінің қолы – алтын» мақалын қалай түсінесің?',lvl:2},{q:'Айымның орнында болсаң, кестені кімге сыйлар едің?',lvl:2},
+        {q:'Әжесі Айымға неге бірден көмектеспеді деп ойлайсың?',lvl:3},{q:'Өнер үйренудің қандай пайдасы бар? Екі дәлел келтір.',lvl:3}],
+  ok:[{s:'Әжем әдемі кесте тігеді.',lvl:1},{s:'Айым инеге жіп өткізді.',lvl:1},{s:'Қыз әжесінен кесте тігуді үйренді.',lvl:2},
+      {s:'Алғашқы гүлі қисық шықты.',lvl:2},{s:'Бір аптадан кейін Айым орамалға әдемі гүл тігіп шықты.',lvl:3},{s:'Әжесі немересінің еңбегін көріп, қатты қуанды.',lvl:3}],
+  bad:[{s:'айым кесте тікті.',fix:'Айым кесте тікті.',why:'Сөйлем де, адамның аты да бас әріппен жазылады.',lvl:1,type:'bas'},
+       {s:'Сен кесте тіге аласың ба.',fix:'Сен кесте тіге аласың ба?',why:'Сұраулы сөйлемнің соңына сұрау белгісі қойылады.',lvl:1,type:'belgi'},
+       {s:'Айым әжесінен кесте тігуді үйрендім.',fix:'Айым әжесінен кесте тігуді үйренді.',why:'Айым туралы айтып тұрмыз, сондықтан «үйренді».',lvl:2,type:'zhalgau'},
+       {s:'Біз әжемізге сыйлық жасадың.',fix:'Біз әжемізге сыйлық жасадық.',why:'Бастауыш «біз» болса, «жасадық» дейміз.',lvl:2,type:'zhalgau'},
+       {s:'Тікті орамалға гүл Айым.',fix:'Айым орамалға гүл тікті.',why:'Алдымен «кім?», соңында «не істеді?» тұрады.',lvl:3,type:'tartip'}],
+  text:{title:'Алғашқы кесте',body:'Айымның әжесі – шебер тігінші. Бір күні Айым да кесте тігуді үйренгісі келді. Әжесі оған ине мен түрлі түсті жіп берді. Алғашқы гүлі қисық шықты, бірақ Айым жалықпады. Бір аптадан кейін ол орамалға әдемі гүл тігіп шықты. Айым орамалды анасына сыйлады, анасы қатты қуанды.',
+    plan:['Айым кесте тігуді үйренгісі келді','Алғашқы қиындық','Еңбектің жемісі'],
+    keys:['әжесі','ине, жіп','қисық гүл','жалықпады','орамал','сыйлады'],
+    qs:[{q:'Айымның әжесі кім?',a:'Шебер тігінші.',lvl:1},{q:'Айым орамалды кімге сыйлады?',a:'Анасына.',lvl:1},
+        {q:'Мәтіннің негізгі ойы қандай?',a:'Жалықпай еңбек еткен адам өнерді үйренеді.',lvl:2},{q:'Мәтінге «Өнерлінің қолы – алтын» мақалы неге сай келеді?',a:'Айым еңбектеніп, әдемі кесте тігуді үйренді.',lvl:2},
+        {q:'Жоспар бойынша мәтінді өз сөзіңмен мазмұнда.',a:'Оқушының өз жауабы.',lvl:3},{q:'Айымның қандай қасиеті саған ұнады? Неге?',a:'Оқушының өз жауабы.',lvl:3}],
+    feel:{q:'Сыйлықты алғанда анасы қандай күйде болды?',a:'joy'}},
+  words:[{w:'ине',e:'🪡'},{w:'жіп',e:'🧵'},{w:'гүл',e:'🌸'},{w:'әже',e:'👵'},{w:'орамал',e:'🧣'},{w:'сыйлық',e:'🎁'},{w:'шебер',e:'🧑‍🎨'},{w:'еңбек',e:'💪'},{w:'қуаныш',e:'😊'}],
+  quiz:[{kind:'Мәтін бойынша',q:'Айымға кесте тігуді кім үйретті?',right:'Әжесі',wrong:['Мұғалімі','Досы'],lvl:1},
+        {kind:'Мәтін бойынша',q:'Айымның алғашқы гүлі қандай шықты?',right:'Қисық',wrong:['Өте әдемі','Үлкен'],lvl:1},
+        {kind:'Мәтін түрі',q:'Бұл қай түрлі мәтін?',right:'Әңгімелеу',wrong:['Сипаттау','Пайымдау'],lvl:2},
+        {kind:'Кейіпкер',q:'Айымның басты қасиеті қандай?',right:'Жалықпайды, еңбекқор',wrong:['Тез ренжиді','Ештеңеге қызықпайды'],lvl:2},
+        {kind:'Жоспар',q:'Жоспардың дұрыс ретін тап.',right:'Үйренгісі келді → Алғашқы қиындық → Еңбектің жемісі',wrong:['Еңбектің жемісі → Үйренгісі келді → Алғашқы қиындық','Алғашқы қиындық → Еңбектің жемісі → Үйренгісі келді'],lvl:3},
+        {kind:'Мақалды жалғастыр',q:'Өнер алды – қызыл ... .',right:'тіл',wrong:['гүл','алма'],lvl:3}]}
+);
+
+</script>
+<script>
+(function(){
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('aitil2.' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('aitil2.' + k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+};
+const FEELS = { joy:['😊','Қуанышты'], sad:['😢','Мұңды'], angry:['😠','Ашулы'], wow:['😮','Таңғалған'] };
+const LEVELS = [[1,'Жеңіл','★'],[2,'Орташа','★★'],[3,'Күрделі','★★★']];
+const GAMES = [
+  {id:'soyles', name:'«AI-Сөйлес»', stage:'Қызығушылықты ояту', hint:'сұраққа толық сөйлеммен жауап бер', c:'#2F8FEA', cs:'#E2F0FF'},
+  {id:'matin', name:'«Мәтін зертханасы»', stage:'Мәтінмен жұмыс', hint:'тыңда, түсін, мазмұнда', ab:'мазмұндамаға дайындық', c:'#7C5CE6', cs:'#ECE6FF'},
+  {id:'qate', name:'«Қате іздеуші»', stage:'Бекіту', hint:'қатесі бар сөйлемді тап', ab:'диктантқа дайындық', c:'#E2513F', cs:'#FFE3DE'},
+  {id:'syuzhet', name:'«Сюжет құрастырғыш»', stage:'Шығармашылық', hint:'сөздерден әңгіме құра', ab:'шығармаға дайындық', c:'#C98A00', cs:'#FFF1C7'},
+  {id:'kviz', name:'«Тіл шебері» квизі', stage:'Кері байланыс', hint:'топпен жарыс', c:'#1FA866', cs:'#DCF5E8'}
+];
+const ERR = [
+  {id:'bas', name:'Бас әріп', rec:{game:'qate', lvl:1}},
+  {id:'belgi', name:'Тыныс белгісі (нүкте, сұрау белгісі, сызықша)', rec:{game:'qate', lvl:1}},
+  {id:'zhalgau', name:'Сөздердің байланысы («Біз ... барады»)', rec:{game:'qate', lvl:2}},
+  {id:'tartip', name:'Сөз тәртібі', rec:{game:'qate', lvl:3}},
+  {id:'emle', name:'Сөзді дұрыс жазу (емле)', rec:{game:'qate', lvl:3}},
+  {id:'matin', name:'Сөйлемдерді байланыстырып мазмұндау', rec:{game:'matin', lvl:2, subject:'eo'}},
+  {id:'oy', name:'Шығармада ойын толық жеткізу', rec:{game:'syuzhet', lvl:3, subject:'eo'}}
+];
+const ERRNAME = Object.fromEntries(ERR.map(e => [e.id, e.name]));
+const SHORT = {bas:'бас әріп', belgi:'тыныс белгісі', zhalgau:'сөз байланысы', tartip:'сөз тәртібі', emle:'емле'};
+
+/* ---------- data normalisation ---------- */
+function norm(t){
+  const L = v => [1,2,3].includes(+v) ? +v : 2;
+  const o = {...t};
+  o.talk = (t.talk || []).map(x => typeof x === 'string' ? {q:x, lvl:2} : {q:x.q, lvl:L(x.lvl)}).filter(x => x.q);
+  o.ok = (t.ok || []).map(x => typeof x === 'string' ? {s:x, lvl:2} : {s:x.s, lvl:L(x.lvl)}).filter(x => x.s);
+  o.bad = (t.bad || []).filter(b => b && b.s && b.fix).map(b => ({s:b.s, fix:b.fix, why:b.why || '', lvl:L(b.lvl), type: ERRNAME[b.type] ? b.type : 'zhalgau'}));
+  const tx = t.text || {};
+  o.text = { title: tx.title || t.name || '', body: tx.body || '', plan: Array.isArray(tx.plan) ? tx.plan : [], keys: Array.isArray(tx.keys) ? tx.keys : [],
+    qs: (tx.qs || []).filter(q => q && q.q).map(q => ({q:q.q, a:q.a || '', lvl:L(q.lvl)})),
+    feel: { q: (tx.feel && tx.feel.q) || 'Кейіпкер қандай күйде болды?', a: (tx.feel && FEELS[tx.feel.a]) ? tx.feel.a : 'joy' } };
+  o.words = (t.words || []).filter(w => w && w.w).map(w => ({w:w.w, e:w.e || '⭐'}));
+  o.quiz = (t.quiz || []).filter(q => q && q.q && q.right && Array.isArray(q.wrong)).map(q => ({kind:q.kind || 'Сұрақ', q:q.q, right:q.right, wrong:q.wrong.filter(Boolean).slice(0,3), lvl:L(q.lvl)}));
+  o.subject = t.subject === 'eo' ? 'eo' : 'kt';
+  o.emoji = t.emoji || '⭐';
+  return o;
+}
+function byLvl(arr, L, n){
+  const ex = shuffle(arr.filter(x => x.lvl === L));
+  if (ex.length >= n) return ex.slice(0, n);
+  const rest = shuffle(arr.filter(x => x.lvl !== L)).sort((a, b) => Math.abs(a.lvl - L) - Math.abs(b.lvl - L));
+  return ex.concat(rest).slice(0, n);
+}
+
+let mine = store.get('topics', []).map(norm).map(t => ({...t, mine:true}));
+const builtins = BUILTIN.map(norm);
+const allTopics = () => builtins.concat(mine);
+let state = { mode:'sabaq', subject: store.get('subject', 'kt'), topic: store.get('topic', builtins[0].id), game:'qate', level:2, focus:null, g:{} };
+const topic = () => { const t = allTopics().find(x => x.id === state.topic && x.subject === state.subject); return t || allTopics().find(x => x.subject === state.subject) || builtins[0]; };
+const subjName = id => (SUBJECTS.find(s => s.id === id) || SUBJECTS[0]).name;
+
+/* ---------- routing ---------- */
+function route(){
+  const h = (location.hash || '#sabaq').slice(1);
+  state.mode = ['mugalim','uyde','bala'].includes(h) ? h : 'sabaq';
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.mode === (state.mode === 'bala' ? 'uyde' : state.mode) ? 'page' : 'false'));
+  $('#play').hidden = state.mode !== 'sabaq';
+  $('#teacherView').hidden = state.mode !== 'mugalim';
+  $('#homeView').hidden = !['uyde','bala'].includes(state.mode);
+  document.body.classList.toggle('kid', state.mode === 'bala');
+  if (state.mode === 'mugalim') renderTeacher();
+  else if (state.mode === 'uyde' || state.mode === 'bala') renderHome();
+  else { renderPickers(); startGame(); }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- lesson pickers ---------- */
+function topicChips(subject, cur, attr){
+  return allTopics().filter(t => t.subject === subject).map(t =>
+    `<button class="chip${t.mine ? ' mine' : ''}" ${attr}="${esc(t.id)}" aria-pressed="${t.id === cur}">${esc(t.emoji)} ${esc(t.name)}</button>`).join('');
+}
+function subjChips(attr){
+  return SUBJECTS.map(s => `<button class="chip" ${attr}="${s.id}" aria-pressed="${s.id === state.subject}">${s.emoji} ${s.name}</button>`).join('');
+}
+function renderPickers(){
+  const tp = $('#topics');
+  tp.innerHTML = subjChips('data-s') + '<span style="width:12px"></span>' + topicChips(state.subject, topic().id, 'data-t');
+  tp.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { state.subject = b.dataset.s; store.set('subject', state.subject); state.topic = topic().id; state.focus = null; renderPickers(); startGame(); });
+  tp.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { state.topic = b.dataset.t; store.set('topic', state.topic); renderPickers(); startGame(); });
+  const t = topic();
+  $('#topicInfo').textContent = t.page ? `${subjName(t.subject)} · «${SECTION}» бөлімі · ${t.lessons}-сабақ · оқулықтың ${t.page}-беті` : `${subjName(t.subject)} · өзіңіз қосқан тақырып`;
+  $('#flow').innerHTML = GAMES.map((g, i) => `<button class="step-g" style="--c:${g.c};--cs:${g.cs}" data-g="${g.id}" aria-pressed="${g.id === state.game}"><span class="n">${i + 1}</span><span class="st">${g.stage}</span><b>${g.name}</b><small>${g.ab ? g.ab : g.hint}</small></button>`).join('');
+  $$('#flow [data-g]').forEach(b => b.onclick = () => { state.game = b.dataset.g; if (state.game !== 'qate') state.focus = null; renderPickers(); startGame(); });
+  $('#levels').innerHTML = LEVELS.map(([n, name, st]) => `<button class="lv" data-l="${n}" aria-pressed="${n === state.level}"><i>${st}</i>${name}</button>`).join('');
+  $$('#levels [data-l]').forEach(b => b.onclick = () => { state.level = +b.dataset.l; renderPickers(); startGame(); });
+  $('#focusBox').innerHTML = state.focus && state.game === 'qate' ? `<span class="focus">Назарда: ${esc(ERRNAME[state.focus])}<button aria-label="Алып тастау" id="focusX">✕</button></span>` : '';
+  const fx = $('#focusX'); if (fx) fx.onclick = () => { state.focus = null; renderPickers(); startGame(); };
+}
+function gameMeta(){ return GAMES.find(g => g.id === state.game); }
+function head(stage, title, extra=''){
+  const g = gameMeta(); stage.style.setProperty('--c', g.c);
+  return `<div class="stage-head"><h2>${title}</h2><span class="tag" style="--c:${g.c};--cs:${g.cs}">${LEVELS[state.level - 1][2]} ${LEVELS[state.level - 1][1]}</span>${extra}</div>`;
+}
+function cheer(stage, text='Жарайсың!'){
+  const c = document.createElement('div'); c.className = 'cheer'; c.innerHTML = `<div>${esc(text)}</div>`;
+  stage.appendChild(c); setTimeout(() => c.remove(), 1400);
+}
+
+/* ---------- games ---------- */
+function startGame(){
+  const t = topic(), L = state.level, S = $('#stage'); state.g = {};
+  if (state.game === 'soyles') { const l = t.talk.filter(x => x.lvl === L); state.g = { list: shuffle(l.length ? l : t.talk), i: 0 }; drawSoyles(S); }
+  if (state.game === 'qate') newQate(S, t, L, state.focus, false);
+  if (state.game === 'matin') { state.g = { shown:{}, feel:null, plan:false, keys:false }; drawMatin(S); }
+  if (state.game === 'syuzhet') { state.g = { words:null }; drawSyuzhet(S); }
+  if (state.game === 'kviz') newKviz(S, t, L, false);
+}
+
+function drawSoyles(S){
+  const g = state.g, n = g.list.length;
+  if (!n) { S.innerHTML = head(S, '«AI-Сөйлес»') + '<p>Бұл тақырыпта сұрақ жоқ.</p>'; return; }
+  S.innerHTML = head(S, '«AI-Сөйлес»', `<span class="count">${g.i + 1} / ${n}</span>`) +
+    `<div class="who">ЖИ-көмекші сұрайды</div><div class="bub ai">${esc(g.list[g.i].q)}</div>
+     <div class="who r">Оқушылар</div><div class="bub kid">Толық сөйлеммен жауап бер</div>
+     <div class="actions"><button class="btn alt" id="sPrev" ${g.i === 0 ? 'disabled' : ''}>← Алдыңғы</button><button class="btn" id="sNext" ${g.i === n - 1 ? 'disabled' : ''}>Келесі сұрақ →</button></div>`;
+  $('#sPrev', S).onclick = () => { g.i--; drawSoyles(S); };
+  $('#sNext', S).onclick = () => { g.i++; drawSoyles(S); };
+}
+
+function newQate(S, t, L, focus, home){
+  let bad;
+  if (focus) { const f = t.bad.filter(b => b.type === focus); bad = shuffle(f.length ? f : t.bad).slice(0, 2); }
+  else bad = byLvl(t.bad, L, L === 3 ? 3 : 2);
+  const ok = byLvl(t.ok, L, Math.max(0, (L === 3 ? 6 : 5) - bad.length)).map(o => ({s:o.s, bad:false}));
+  const g = { items: shuffle(bad.map(b => ({...b, bad:true})).concat(ok)), found:0, total:bad.length, st:{}, home };
+  if (home) state.h = g; else state.g = g;
+  drawQate(S, g, t, L, focus);
+}
+function drawQate(S, g, t, L, focus){
+  if (!g.home) S.innerHTML = head(S, '«Қате іздеуші»', `<span class="count">Табылған қате: ${g.found} / ${g.total}</span>`);
+  else S.innerHTML = `<div class="stage-head"><h2>Қатені тап</h2><span class="count">${g.found} / ${g.total}</span></div>`;
+  S.innerHTML += `<div class="task">Сөйлемдерді оқы. Қайсысында қате бар? Басып көр.</div>
+     <div class="sents">${g.items.map((it, i) => {
+       const st = g.st[i];
+       if (st === 'found') return `<div class="sent found"><span class="mark">✕</span><span><span class="bad">${esc(it.s)}</span><span class="etype">${esc(SHORT[it.type] || '')}</span><span class="fix">${esc(it.fix)}</span><span class="why">${esc(it.why)}</span></span></div>`;
+       if (st === 'fine') return `<div class="sent fine"><span class="mark">✓</span><span>${esc(it.s)}<span class="why">Бұл сөйлем дұрыс.</span></span></div>`;
+       return `<button class="sent" data-i="${i}"><span class="mark">?</span><span>${esc(it.s)}</span></button>`;
+     }).join('')}</div>
+     <div class="actions"><button class="btn alt" id="qNew">↻ Жаңа сөйлемдер</button></div>`;
+  $$('.sent[data-i]', S).forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, it = g.items[i];
+    if (it.bad) { g.st[i] = 'found'; g.found++; if (g.home) addStar(); drawQate(S, g, t, L, focus); if (g.found === g.total) cheer(S, 'Барлық қатені таптың!'); }
+    else { g.st[i] = 'fine'; drawQate(S, g, t, L, focus); }
+  });
+  $('#qNew', S).onclick = () => newQate(S, t, L, focus, g.home);
+}
+
+function drawMatin(S){
+  const t = topic(), g = state.g, tx = t.text, L = state.level;
+  let qs = tx.qs.filter(q => q.lvl === L); if (!qs.length) qs = tx.qs;
+  const fe = tx.feel;
+  const extra = (tx.plan.length || tx.keys.length) ? `<div class="actions">${tx.plan.length ? `<button class="btn alt" id="mPlan">${g.plan ? 'Жоспарды жасыру' : '📋 Мазмұндама жоспары'}</button>` : ''}${tx.keys.length ? `<button class="btn alt" id="mKeys">${g.keys ? 'Тірек сөздерді жасыру' : '🔑 Тірек сөздер'}</button>` : ''}</div>
+     ${g.plan ? `<div class="plan">${tx.plan.map((p, i) => `<div><b>${['Басы','Ортасы','Соңы'][i] || (i + 1) + '-бөлім'}</b>${esc(p)}</div>`).join('')}</div>` : ''}
+     ${g.keys ? `<div class="row">${tx.keys.map(k => `<span class="chip" style="cursor:default">${esc(k)}</span>`).join('')}</div>` : ''}` : '';
+  S.innerHTML = head(S, '«Мәтін зертханасы»') +
+    `<div class="story"><h3>${esc(tx.title)}</h3>${esc(tx.body)}</div>${extra}
+     <div class="qs">${qs.map((q, i) => `<div class="q"><b>${esc(q.q)}</b>${g.shown[i] ? `<span class="ans">${esc(q.a)}</span>` : `<button class="btn alt" data-q="${i}">Жауабын көру</button>`}</div>`).join('')}
+       <div class="q" style="border:0"><b>${esc(fe.q)}</b></div>
+       <div class="feels">${Object.entries(FEELS).map(([k, [e, n]]) => {
+         let cls = ''; if (g.feel) { if (k === fe.a) cls = ' right'; else if (k === g.feel) cls = ' wrong'; }
+         return `<button class="feel${cls}" data-f="${k}" ${g.feel === fe.a ? 'disabled' : ''}><span>${e}</span>${n}</button>`; }).join('')}</div>
+     </div>`;
+  $$('[data-q]', S).forEach(b => b.onclick = () => { g.shown[b.dataset.q] = true; drawMatin(S); });
+  $$('[data-f]', S).forEach(b => b.onclick = () => { g.feel = b.dataset.f; drawMatin(S); if (g.feel === fe.a) cheer(S, 'Дұрыс!'); });
+  const mp = $('#mPlan', S); if (mp) mp.onclick = () => { g.plan = !g.plan; drawMatin(S); };
+  const mk = $('#mKeys', S); if (mk) mk.onclick = () => { g.keys = !g.keys; drawMatin(S); };
+}
+
+function drawSyuzhet(S){
+  const g = state.g, L = state.level, n = L + 1;
+  const task = ['Осы екі сөзбен 2 сөйлем құра.', 'Осы үш сөзбен 3–4 сөйлемнен тұратын шағын әңгіме құра.', 'Осы төрт сөзбен 5 сөйлемнен тұратын әңгіме жаз: басы, ортасы, соңы болсын. Бір сұраулы сөйлем қос.'][L - 1];
+  const cards = g.words ? g.words.map(w => `<div class="word"><span>${esc(w.e)}</span>${esc(w.w)}</div>`).join('')
+    : Array.from({length:n}, () => `<div class="word empty"><span>?</span>сөз</div>`).join('');
+  S.innerHTML = head(S, '«Сюжет құрастырғыш»') +
+    `<div class="who">ЖИ сөздер ұсынады</div><div class="words">${cards}</div>
+     <div class="bub sun" style="font-size:.72em">${task}</div>
+     ${L >= 2 ? `<div class="plan"><div><b>Басы</b>Кім? Қайда? Қашан?</div><div><b>Ортасы</b>Не болды?</div><div><b>Соңы</b>Немен аяқталды? Қандай ой?</div></div>` : ''}
+     <div class="actions"><button class="btn sun big" id="yRoll">${g.words ? '↻ Басқа сөздер' : 'Сөздерді алу'}</button><button class="btn alt" id="yTime">⏱ ${L + 2} минут</button></div>`;
+  $('#yRoll', S).onclick = () => { g.words = shuffle(topic().words).slice(0, n); drawSyuzhet(S); };
+  $('#yTime', S).onclick = () => { setTimer((L + 2) * 60); startTimer(); };
+}
+
+function newKviz(S, t, L, home){
+  const qs = byLvl(t.quiz, L, Math.min(home ? 5 : 6, t.quiz.length)).map(q => ({...q, opts: shuffle([q.right].concat(q.wrong))}));
+  const g = { qs, i:0, picked:null, teams: home ? [] : null, solo:0, turn:0, done:false, home };
+  if (home) state.h = g; else state.g = g;
+  drawKviz(S, g, t, L);
+}
+function drawKviz(S, g, t, L){
+  const title = g.home ? '5 сұрақ' : '«Тіл шебері» квизі';
+  const hd = extra => g.home ? `<div class="stage-head"><h2>${title}</h2>${extra || ''}</div>` : head(S, title, extra);
+  if (g.teams === null) {
+    S.innerHTML = hd() + `<div class="bub ai">Сыныпты топқа бөлейік. Неше топ болады?</div>
+       <div class="actions">${[2,3,4].map(n => `<button class="btn sun big" data-n="${n}">${n} топ</button>`).join('')}</div>`;
+    $$('[data-n]', S).forEach(b => b.onclick = () => { g.teams = Array.from({length:+b.dataset.n}, (_, i) => ({name:(i + 1) + '-топ', score:0})); drawKviz(S, g, t, L); });
+    return;
+  }
+  const bar = g.teams.length ? `<div class="teams">${g.teams.map((tm, i) => `<div class="team${i === g.turn && !g.done ? ' turn' : ''}">${tm.name} <b>${tm.score}</b></div>`).join('')}</div>` : '';
+  if (g.done) {
+    let msg;
+    if (g.teams.length) { const max = Math.max(...g.teams.map(x => x.score)); const w = g.teams.filter(x => x.score === max).map(x => x.name); msg = w.length > 1 ? `Тең түсті: ${w.join(', ')}!` : `${w[0]} жеңді!`; }
+    else msg = `${g.qs.length} сұрақтың ${g.solo}-іне дұрыс жауап бердің!`;
+    S.innerHTML = hd() + bar + `<div class="bub ai">${esc(msg)}</div><div class="actions"><button class="btn sun big" id="kAgain">↻ Қайта ойнау</button></div>`;
+    $('#kAgain', S).onclick = () => newKviz(S, t, L, g.home); cheer(S, g.teams.length ? 'Жарайсыңдар!' : 'Жарайсың!');
+    return;
+  }
+  const q = g.qs[g.i];
+  if (!q) { S.innerHTML = hd() + '<p>Бұл тақырыпта сұрақ жоқ.</p>'; return; }
+  const who = g.teams.length ? `<div class="turnline">Кезек: ${g.teams[g.turn].name}</div>` : '';
+  S.innerHTML = hd(`<span class="count">${g.i + 1} / ${g.qs.length}</span>`) + bar +
+    `<div class="kind">${esc(q.kind)}</div><div class="bub ai">${esc(q.q)}</div>${who}
+     <div class="opts">${q.opts.map((o, i) => {
+       let cls = ''; if (g.picked !== null) { if (o === q.right) cls = ' right'; else if (i === g.picked) cls = ' wrong'; }
+       return `<button class="opt${cls}" data-o="${i}" ${g.picked !== null ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>
+     ${g.picked !== null ? `<div class="actions"><button class="btn big" id="kNext">${g.i === g.qs.length - 1 ? 'Нәтижені көру' : 'Келесі сұрақ →'}</button></div>` : ''}`;
+  $$('[data-o]', S).forEach(b => b.onclick = () => {
+    g.picked = +b.dataset.o; const right = q.opts[g.picked] === q.right;
+    if (right) { if (g.teams.length) g.teams[g.turn].score++; else g.solo++; if (g.home) addStar(); }
+    drawKviz(S, g, t, L); if (right) cheer(S, 'Дұрыс!');
+  });
+  const nx = $('#kNext', S); if (nx) nx.onclick = () => {
+    g.picked = null; if (g.teams.length) g.turn = (g.turn + 1) % g.teams.length;
+    if (g.i === g.qs.length - 1) g.done = true; else g.i++;
+    drawKviz(S, g, t, L);
+  };
+}
+
+/* ---------- home (kids) ---------- */
+const HOME = [
+  {id:'build', e:'🧩', name:'Сөйлем құрастыр', hint:'сөздерді ретімен бас', c:'#2F8FEA'},
+  {id:'pick', e:'✅', name:'Дұрысын таңда', hint:'диктантқа дайындық', c:'#E2513F'},
+  {id:'plan', e:'📋', name:'Жоспарды ретте', hint:'мазмұндамаға дайындық', c:'#7C5CE6', need: t => t.text.plan.length >= 3},
+  {id:'quiz', e:'⭐', name:'5 сұрақ', hint:'тақырыпты тексер', c:'#1FA866'}
+];
+let homeGame = 'build';
+function addStar(){ const n = store.get('stars', 0) + 1; store.set('stars', n); $('#stars').textContent = '⭐ ' + n; }
+function kidLink(){ return /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href) ? location.href.split('#')[0] + '#bala' : ''; }
+function renderHome(){
+  document.body.classList.toggle('kid', state.mode === 'bala');
+  $('#stars').textContent = '⭐ ' + store.get('stars', 0);
+  const kl = kidLink();
+  $('#kidNote').innerHTML = kl ? `Бұл бет балаларға арналған. Ата-аналарға мына сілтемені жіберіңіз (онда «Мұғалімге» бөлімі көрінбейді): <b>${esc(kl)}</b> <button class="btn alt" id="kidCopy">Көшіру</button> <span class="note" id="kidMsg"></span>`
+    : 'Бұл бет балаларға арналған. Сайт интернетке қойылғанда, ата-аналарға арналған бөлек сілтеме (#bala) осында шығады.';
+  const kc = $('#kidCopy'); if (kc) kc.onclick = () => copy(kl, $('#kidMsg'));
+  const box = $('#homeTopics');
+  box.innerHTML = subjChips('data-hs') + topicChips(state.subject, topic().id, 'data-ht');
+  box.querySelectorAll('[data-hs]').forEach(b => b.onclick = () => { state.subject = b.dataset.hs; store.set('subject', state.subject); state.topic = topic().id; renderHome(); });
+  box.querySelectorAll('[data-ht]').forEach(b => b.onclick = () => { state.topic = b.dataset.ht; store.set('topic', state.topic); renderHome(); });
+  const t = topic();
+  const list = HOME.filter(h => !h.need || h.need(t));
+  if (!list.find(h => h.id === homeGame)) homeGame = 'build';
+  $('#homeGames').innerHTML = list.map(h => `<button class="hg" style="--c:${h.c}" data-hg="${h.id}" aria-pressed="${h.id === homeGame}"><b>${h.e} ${h.name}</b><small>${h.hint}</small></button>`).join('');
+  $$('#homeGames [data-hg]').forEach(b => b.onclick = () => { homeGame = b.dataset.hg; renderHome(); });
+  const S = $('#homeStage'); S.style.setProperty('--c', HOME.find(h => h.id === homeGame).c);
+  if (homeGame === 'build') newBuild(S, t);
+  if (homeGame === 'pick') newPick(S, t);
+  if (homeGame === 'plan') newPlan(S, t);
+  if (homeGame === 'quiz') newKviz(S, t, 1, true);
+}
+function hhead(title, extra=''){ return `<div class="stage-head"><h2>${title}</h2>${extra}</div>`; }
+function endScreen(S, title, msg, again){
+  S.innerHTML = hhead(title) + `<div class="bub ai">${esc(msg)}</div><div class="actions"><button class="btn sun big" id="hAgain">↻ Тағы ойнау</button></div>`;
+  $('#hAgain', S).onclick = again; cheer(S, 'Жарайсың!');
+}
+/* 1. build a sentence from shuffled words */
+function newBuild(S, t){
+  const seen = new Set(), src = [];
+  t.ok.map(o => o.s).concat(t.bad.map(b => b.fix)).forEach(s => { const n = s.split(' ').length; if (n >= 3 && n <= 8 && !seen.has(s)) { seen.add(s); src.push(s); } });
+  const g = { list: shuffle(src).slice(0, 5), i:0, right:0 };
+  if (!g.list.length) { S.innerHTML = hhead('Сөйлем құрастыр') + '<p>Бұл тақырыпта сөйлем жоқ.</p>'; return; }
+  nextBuild(S, t, g);
+}
+function nextBuild(S, t, g){
+  const s = g.list[g.i], toks = s.split(' ');
+  let order = shuffle(toks.map((w, i) => i)); let tries = 0;
+  while (order.every((v, i) => v === i) && tries++ < 10) order = shuffle(order);
+  g.toks = toks; g.order = order; g.picked = []; g.state = null; g.miss = false; drawBuild(S, t, g);
+}
+function drawBuild(S, t, g){
+  const done = g.picked.length === g.toks.length;
+  S.innerHTML = hhead('🧩 Сөйлем құрастыр', `<span class="count">${g.i + 1} / ${g.list.length}</span>`) +
+    `<div class="task">Сөздерді дұрыс ретімен бас. Қате бассаң, сөзді қайта басып алып таста.</div>
+     <div class="slots ${g.state === 'ok' ? 'ok' : g.state === 'no' ? 'no' : ''}">${g.picked.map((k, j) => `<button class="wb in" data-rm="${j}" ${g.state === 'ok' ? 'disabled' : ''}>${esc(g.toks[k])}</button>`).join('') || '<span class="note">Мұнда сөйлем құралады</span>'}</div>
+     <div class="pool">${g.order.map(k => `<button class="wb" data-k="${k}" ${g.picked.includes(k) || g.state === 'ok' ? 'disabled' : ''}>${esc(g.toks[k])}</button>`).join('')}</div>
+     ${g.state === 'no' ? '<div class="bub sun" style="font-size:.7em">Сөздердің орны дұрыс емес. Тағы ойланып көр!</div>' : ''}
+     ${g.state === 'ok' ? `<div class="actions"><button class="btn big" id="bNext">${g.i === g.list.length - 1 ? 'Нәтиже' : 'Келесі →'}</button></div>` : ''}`;
+  $$('[data-k]', S).forEach(b => b.onclick = () => {
+    g.picked.push(+b.dataset.k); g.state = null;
+    if (g.picked.length === g.toks.length) {
+      const built = g.picked.map(k => g.toks[k]).join(' ');
+      if (built === g.list[g.i]) { g.state = 'ok'; if (!g.miss) g.right++; addStar(); drawBuild(S, t, g); cheer(S, 'Дұрыс!'); return; }
+      g.state = 'no'; g.miss = true;
+    }
+    drawBuild(S, t, g);
+  });
+  $$('[data-rm]', S).forEach(b => b.onclick = () => { g.picked.splice(+b.dataset.rm, 1); g.state = null; drawBuild(S, t, g); });
+  const nx = $('#bNext', S); if (nx) nx.onclick = () => { if (g.i === g.list.length - 1) endScreen(S, '🧩 Сөйлем құрастыр', `${g.list.length} сөйлемнің ${g.right}-ін бірінші рет-ақ дұрыс құрастырдың!`, () => newBuild(S, t)); else { g.i++; nextBuild(S, t, g); } };
+}
+/* 2. pick the correctly written sentence */
+function newPick(S, t){
+  const g = { list: shuffle(t.bad).slice(0, 5).map(b => ({...b, opts: shuffle([b.fix, b.s])})), i:0, right:0, picked:null };
+  if (!g.list.length) { S.innerHTML = hhead('Дұрысын таңда') + '<p>Бұл тақырыпта тапсырма жоқ.</p>'; return; }
+  drawPick(S, t, g);
+}
+function drawPick(S, t, g){
+  const q = g.list[g.i];
+  S.innerHTML = hhead('✅ Дұрысын таңда', `<span class="count">${g.i + 1} / ${g.list.length}</span>`) +
+    `<div class="task">Қай сөйлем дұрыс жазылған?</div>
+     <div class="opts">${q.opts.map((o, i) => { let c = ''; if (g.picked !== null) { if (o === q.fix) c = ' right'; else if (i === g.picked) c = ' wrong'; } return `<button class="opt${c}" data-o="${i}" ${g.picked !== null ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>
+     ${g.picked !== null ? `<div class="bub ai" style="font-size:.72em">${esc(q.why)}</div><div class="actions"><button class="btn big" id="pNext">${g.i === g.list.length - 1 ? 'Нәтиже' : 'Келесі →'}</button></div>` : ''}`;
+  $$('[data-o]', S).forEach(b => b.onclick = () => { g.picked = +b.dataset.o; const ok = q.opts[g.picked] === q.fix; if (ok) { g.right++; addStar(); } drawPick(S, t, g); if (ok) cheer(S, 'Дұрыс!'); });
+  const nx = $('#pNext', S); if (nx) nx.onclick = () => { g.picked = null; if (g.i === g.list.length - 1) endScreen(S, '✅ Дұрысын таңда', `${g.list.length} сұрақтың ${g.right}-іне дұрыс жауап бердің!`, () => newPick(S, t)); else { g.i++; drawPick(S, t, g); } };
+}
+/* 3. put the retelling plan in order */
+function newPlan(S, t){ drawPlan(S, t, { order: shuffle(t.text.plan.map((p, i) => i)), got: [], wrong: null, told: false }); }
+function drawPlan(S, t, g){
+  const tx = t.text, done = g.got.length === tx.plan.length;
+  S.innerHTML = hhead('📋 Жоспарды ретте') +
+    `<div class="story" style="font-size:.85em"><h3>${esc(tx.title)}</h3>${esc(tx.body)}</div>
+     <div class="task">${done ? 'Жарайсың! Енді жоспар мен тірек сөздерге қарап, мәтінді ата-анаңа өз сөзіңмен айтып бер.' : 'Мәтінді оқы. Жоспардың бөліктерін дұрыс ретімен бас: алдымен басы, сосын ортасы, соңында соңы.'}</div>
+     <div class="ordered">${g.got.map((k, j) => `<div>${j + 1}. ${esc(tx.plan[k])}</div>`).join('')}</div>
+     ${done ? `<div class="row">${tx.keys.map(k => `<span class="chip" style="cursor:default">🔑 ${esc(k)}</span>`).join('')}</div>
+       <div class="actions">${g.told ? '<span class="stars">⭐ Тамаша!</span>' : '<button class="btn sun big" id="plTold">Айтып бердім!</button>'}<button class="btn alt" id="plAgain">↻ Қайта</button></div>`
+     : `<div class="opts">${g.order.filter(k => !g.got.includes(k)).map(k => `<button class="opt${g.wrong === k ? ' wrong' : ''}" data-p="${k}">${esc(tx.plan[k])}</button>`).join('')}</div>`}`;
+  $$('[data-p]', S).forEach(b => b.onclick = () => { const k = +b.dataset.p; if (k === g.got.length) { g.got.push(k); g.wrong = null; if (g.got.length === tx.plan.length) { addStar(); drawPlan(S, t, g); cheer(S, 'Дұрыс!'); return; } } else g.wrong = k; drawPlan(S, t, g); });
+  const tl = $('#plTold', S); if (tl) tl.onclick = () => { g.told = true; addStar(); drawPlan(S, t, g); cheer(S, 'Жарайсың!'); };
+  const ag = $('#plAgain', S); if (ag) ag.onclick = () => newPlan(S, t);
+}
+
+/* ---------- timer & picker ---------- */
+let tLeft = 120, tSet = 120, tId = null;
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+function paintClock(){ const c = $('#clock'); c.textContent = tLeft > 0 ? fmt(tLeft) : 'Уақыт бітті!'; c.classList.toggle('done', tLeft <= 0); c.style.fontSize = tLeft > 0 ? '' : '30px'; $('#tStart').textContent = tId ? 'Кідірту' : 'Бастау'; }
+function setTimer(s){ stopTimer(); tSet = tLeft = s; paintClock(); renderMins(); }
+function stopTimer(){ if (tId) { clearInterval(tId); tId = null; } }
+function startTimer(){ if (tLeft <= 0) tLeft = tSet; stopTimer(); tId = setInterval(() => { tLeft--; if (tLeft <= 0) stopTimer(); paintClock(); }, 1000); paintClock(); }
+function renderMins(){ $('#mins').innerHTML = [1,2,3,5].map(m => `<button class="chip" data-m="${m}" aria-pressed="${tSet === m * 60}">${m} мин</button>`).join(''); $$('#mins [data-m]').forEach(b => b.onclick = () => setTimer(+b.dataset.m * 60)); }
+$('#tStart').onclick = () => { if (tId) { stopTimer(); paintClock(); } else startTimer(); };
+$('#tReset').onclick = () => setTimer(tSet);
+$('#fullBtn').onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch(e){} };
+
+let pool = [];
+function classList(){ return store.get('class', typeof DEFAULT_CLASS !== 'undefined' ? DEFAULT_CLASS : []); }
+function paintPickNote(){
+  const n = classList().length;
+  $('#pickNote').innerHTML = n ? `Тізімде ${n} оқушы.` : 'Сынып тізімі жоқ. <a href="#mugalim">«Мұғалімге»</a> бөлімінде есімдерді не оқушы санын енгізіңіз.';
+  $('#pick').disabled = !n;
+}
+$('#pick').onclick = () => {
+  const all = classList(); if (!all.length) return;
+  if (!$('#noRepeat').checked || !pool.length) pool = shuffle(all);
+  const name = pool.pop(), el = $('#picked');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = name; return; }
+  let k = 0; el.classList.add('spin');
+  const id = setInterval(() => { el.textContent = all[Math.floor(Math.random() * all.length)]; if (++k > 12) { clearInterval(id); el.textContent = name; el.classList.remove('spin'); } }, 70);
+};
+
+/* ---------- teacher: generator ---------- */
+function copy(text, msgEl, srcEl){
+  const done = () => { msgEl.textContent = 'Көшірілді ✓'; };
+  const fallback = () => { if (srcEl) { const r = document.createRange(); r.selectNodeContents(srcEl); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } msgEl.textContent = 'Мәтін белгіленді, Ctrl+C басыңыз.'; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+}
+$('#gTypes').innerHTML = ERR.slice(0, 5).map(e => `<label><input type="checkbox" value="${e.id}" ${['zhalgau','tartip','belgi'].includes(e.id) ? 'checked' : ''}> ${esc(e.name)}</label>`).join('');
+if (!$('#gSubj')) {
+  const f = document.createElement('div'); f.className = 'field';
+  f.innerHTML = `<label for="gSubj">Пән</label><select id="gSubj">${SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>`;
+  $('#gGrade').closest('.grid2').appendChild(f);
+  $('#gGrade').closest('.grid2').style.gridTemplateColumns = '2fr 1fr 1fr';
+}
+const SCHEMA = '{"name":"тақырып","emoji":"бір эмодзи","talk":[{"q":"сұрақ","lvl":1}],"ok":[{"s":"дұрыс сөйлем","lvl":1}],"bad":[{"s":"қате сөйлем","fix":"дұрыс нұсқасы","why":"қысқа түсіндірме","lvl":1,"type":"bas"}],"text":{"title":"мәтін атауы","body":"5–6 сөйлемнен тұратын мәтін","plan":["жоспардың 1-тармағы","2-тармағы","3-тармағы"],"keys":["тірек сөз"],"qs":[{"q":"сұрақ","a":"қысқа жауап","lvl":1}],"feel":{"q":"кейіпкер қандай күйде болды?","a":"joy"}},"words":[{"w":"сөз","e":"эмодзи"}],"quiz":[{"kind":"тапсырма түрі","q":"сұрақ","right":"дұрыс жауап","wrong":["қате жауап","қате жауап"],"lvl":1}]}';
+function genPrompt(){
+  const name = $('#gName').value.trim() || '[тақырып атауы]', gr = $('#gGrade').value, sub = subjName($('#gSubj').value), rule = $('#gRule').value.trim();
+  const types = $$('#gTypes input:checked').map(i => `${ERRNAME[i.value]} (${i.value})`);
+  return `Сен ${gr}-сынып «${sub}» пәні мұғаліміне сабақ материалын дайындайсың. Тақырып: «${name}».` + (rule ? `\nТақырыптың ережесі немесе мазмұны: ${rule}` : '') + `
+Талаптар:
+- Барлық мәтін қазақ тілінде, емлесі дұрыс, ${gr}-сынып оқушысына түсінікті болсын.
+- Әр тапсырмаға деңгей жаз: "lvl": 1 – жеңіл, 2 – орташа, 3 – күрделі. Деңгейлерге шамамен тең бөл.
+- Қате сөйлемдерде мына қателер болсын: ${types.length ? types.join(', ') : 'сөздердің байланысы (zhalgau)'}. Әр қате сөйлемге "type" жаз: bas, belgi, zhalgau, tartip немесе emle.
+- Мәтін бойынша мазмұндама жоспарын (3 тармақ) және 5 тірек сөз жаз.
+- Мақалдар тек халыққа белгілі қазақ мақалдары болсын. Сенімді болмасаң, мақалдың орнына «Қай сөйлем дұрыс?» сұрағын жаз.
+- Нақты адамдардың жеке деректерін жазба.
+Тек бір JSON нысанын қайтар, басқа ештеңе жазба. Құрылымы:
+${SCHEMA}
+Сандар: talk – 6, ok – 6, bad – 6, text.qs – 6, words – 9, quiz – 6. "feel.a" мәні: joy, sad, angry немесе wow.`;
+}
+function paintPrompt(){ $('#gOut').textContent = genPrompt(); }
+['gName','gGrade','gRule','gSubj'].forEach(id => $('#' + id).addEventListener('input', paintPrompt));
+$('#gTypes').addEventListener('change', paintPrompt);
+$('#gCopy').onclick = () => { if (!$('#gName').value.trim()) { $('#gMsg').textContent = 'Алдымен тақырып атауын жазыңыз.'; $('#gName').focus(); return; } copy(genPrompt(), $('#gMsg'), $('#gOut')); };
+
+let pending = null;
+function parseAnswer(raw){
+  const a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+  if (a < 0 || b < a) throw new Error('JSON табылмады');
+  return JSON.parse(raw.slice(a, b + 1));
+}
+function preview(t, source){
+  const warns = [];
+  if (t.talk.length < 3) warns.push('«AI-Сөйлес» сұрақтары аз');
+  if (t.bad.length < 2 || t.ok.length < 3) warns.push('«Қате іздеуші» сөйлемдері аз');
+  if (!t.text.body) warns.push('мәтін жоқ');
+  if (t.words.length < 4) warns.push('«Сюжет құрастырғыш» сөздері аз');
+  if (t.quiz.length < 3) warns.push('квиз сұрақтары аз');
+  const box = $('#gPrev'); box.hidden = false;
+  box.innerHTML = `<div class="${warns.length ? 'warn' : 'okmsg'}">${warns.length ? 'Ескерту: ' + esc(warns.join('; ')) + '. Тақырыпты қосуға болады, бірақ кейбір ойын толық болмайды.' : '✓ Жауап дұрыс оқылды. Енді әр сөйлемді оқып шығыңыз: ЖИ қазақ тілінде қателесуі мүмкін.'}</div>
+   <p><b>${esc(t.emoji)} ${esc(t.name)}</b> · ${esc(subjName(t.subject))} · ${source}</p>
+   <details open><summary>«Қате іздеуші»: ${t.bad.length} қате, ${t.ok.length} дұрыс сөйлем</summary><ul>${t.bad.map(b => `<li>${esc(b.s)} → <b>${esc(b.fix)}</b> <span class="note">(${esc(SHORT[b.type])}, ${b.lvl}-деңгей)</span></li>`).join('')}${t.ok.map(o => `<li>${esc(o.s)}</li>`).join('')}</ul></details>
+   <details><summary>«Мәтін зертханасы»: ${esc(t.text.title)}</summary><p>${esc(t.text.body)}</p><ul>${t.text.qs.map(q => `<li>${esc(q.q)} – ${esc(q.a)}</li>`).join('')}</ul></details>
+   <details><summary>«AI-Сөйлес»: ${t.talk.length} сұрақ</summary><ul>${t.talk.map(q => `<li>${esc(q.q)}</li>`).join('')}</ul></details>
+   <details><summary>Квиз: ${t.quiz.length} сұрақ · Сөздер: ${t.words.length}</summary><ul>${t.quiz.map(q => `<li>${esc(q.q)} – <b>${esc(q.right)}</b></li>`).join('')}</ul><p>${t.words.map(w => esc(w.e + ' ' + w.w)).join(', ')}</p></details>
+   <p class="note">Қате тапсаңыз, жоғарыдағы жауаптың ішінде түзетіп, «Тексеру» батырмасын қайта басыңыз.</p>
+   <div class="actions"><button class="btn sun" id="gSave">④ Тексердім, сабаққа қосу</button><span class="note" id="gSaveMsg"></span></div>`;
+  $('#gSave').onclick = () => {
+    const id = 'my-' + Date.now(); const tt = {...t, id, mine:true};
+    mine.push(tt); saveMine();
+    state.subject = tt.subject; state.topic = id; store.set('subject', tt.subject); store.set('topic', id);
+    $('#gSaveMsg').innerHTML = `«${esc(tt.name)}» сабаққа қосылды. <a href="#sabaq">Сабақта ашу →</a>`;
+    renderMine();
+  };
+}
+$('#gCheck').onclick = () => {
+  const raw = $('#gAns').value.trim();
+  if (!raw) { $('#gCheckMsg').textContent = 'Алдымен ЖИ жауабын қойыңыз.'; return; }
+  try {
+    const o = parseAnswer(raw); o.subject = $('#gSubj').value; if (!o.name) o.name = $('#gName').value.trim() || 'Жаңа тақырып';
+    pending = norm(o); $('#gCheckMsg').textContent = ''; preview(pending, 'ЖИ жауабы');
+  } catch(e){ $('#gCheckMsg').textContent = 'Жауап оқылмады. ЖИ жауабын басынан аяғына дейін толық көшіріп қойыңыз (ол { белгісімен басталып, } белгісімен аяқталады).'; $('#gPrev').hidden = true; }
+};
+
+/* AI inside Claude (optional) */
+let sample = null, aiCtl = null;
+async function initAI(){
+  try { sample = window.claude && window.claude.use ? await window.claude.use('sample') : null; } catch(e){ sample = null; }
+  $('#gHere').hidden = !sample;
+}
+$('#gHere').onclick = async () => {
+  if (!$('#gName').value.trim()) { $('#gMsg').textContent = 'Алдымен тақырып атауын жазыңыз.'; return; }
+  aiCtl = new AbortController(); $('#gHere').disabled = true; $('#gStop').hidden = false; $('#gMsg').textContent = 'ЖИ тапсырмаларды дайындап жатыр…';
+  try { const r = await sample.json(genPrompt(), { signal: aiCtl.signal, cache: false }); $('#gAns').value = JSON.stringify(r, null, 1); $('#gMsg').textContent = 'Дайын. «Тексеру» батырмасын басыңыз.'; }
+  catch(e){ $('#gMsg').textContent = e && e.code === 'cancelled' ? 'Тоқтатылды.' : 'ЖИ жауап бермеді. Промптты көшіріп, басқа ЖИ-ге қойып көріңіз.'; }
+  finally { $('#gHere').disabled = false; $('#gStop').hidden = true; }
+};
+$('#gStop').onclick = () => aiCtl && aiCtl.abort();
+
+/* ---------- teacher: error analysis ---------- */
+function errData(){ return store.get('err', {a:'', b:'', n:'', A:{}, B:{}}); }
+function renderErr(){
+  const e = errData();
+  $('#eA').value = e.a; $('#eB').value = e.b; $('#eN').value = e.n;
+  const la = e.a || 'Бірінші жұмыс', lb = e.b || 'Екінші жұмыс';
+  $('#eTable').innerHTML = `<table><thead><tr><th>Қате түрі</th><th>${esc(la)}</th><th>${esc(lb)}</th></tr></thead><tbody>${ERR.map(x => `<tr><td>${esc(x.name)}</td><td><input type="number" min="0" max="40" data-k="A" data-t="${x.id}" value="${e.A[x.id] ?? ''}" aria-label="${esc(la)}: ${esc(x.name)}"></td><td><input type="number" min="0" max="40" data-k="B" data-t="${x.id}" value="${e.B[x.id] ?? ''}" aria-label="${esc(lb)}: ${esc(x.name)}"></td></tr>`).join('')}</tbody></table><p class="note">Әр ұяшыққа осы қатені жіберген оқушы санын жазыңыз.</p>`;
+  $$('#eTable input').forEach(inp => inp.oninput = () => { const d = errData(); const v = inp.value === '' ? undefined : Math.max(0, +inp.value); if (v === undefined) delete d[inp.dataset.k][inp.dataset.t]; else d[inp.dataset.k][inp.dataset.t] = v; store.set('err', d); paintErr(); });
+  paintErr();
+}
+function paintErr(){
+  const e = errData(); const la = e.a || 'Бірінші жұмыс', lb = e.b || 'Екінші жұмыс';
+  const n = +e.n || Math.max(1, ...ERR.map(x => Math.max(+e.A[x.id] || 0, +e.B[x.id] || 0)));
+  $('#eLegend').innerHTML = `<span><i style="background:#AEB7CC"></i>${esc(la)}</span><span><i style="background:var(--sky)"></i>${esc(lb)}</span>`;
+  const rows = ERR.filter(x => e.A[x.id] !== undefined || e.B[x.id] !== undefined);
+  $('#eChart').innerHTML = rows.length ? rows.map(x => {
+    const a = +e.A[x.id] || 0, b = +e.B[x.id] || 0;
+    const bar = (v, c) => `<div class="cbar ${c}" style="width:${Math.max(4, Math.min(100, v / n * 100))}%">${v}</div>`;
+    return `<div class="crow"><span>${esc(x.name)}</span><div class="cbars">${e.A[x.id] !== undefined ? bar(a, 'a') : ''}${e.B[x.id] !== undefined ? bar(b, 'b') : ''}</div></div>`;
+  }).join('') : '<p class="note">Кестеге сан жазсаңыз, диаграмма осында шығады.</p>';
+  const recs = ERR.map(x => ({x, v: e.B[x.id] !== undefined ? +e.B[x.id] : +e.A[x.id] || 0})).filter(r => r.v > 0).sort((p, q) => q.v - p.v);
+  $('#eRecs').innerHTML = recs.length ? recs.map(({x, v}) => {
+    const g = GAMES.find(gg => gg.id === x.rec.game);
+    return `<div class="rec"><b>${esc(x.name)}: ${v} оқушы</b><span>${g.name}, ${x.rec.lvl}-деңгей${x.rec.subject ? ' · ' + esc(subjName(x.rec.subject)) : ''}</span><button class="btn alt" data-rec="${x.id}">Ойынды ашу →</button></div>`;
+  }).join('') : '<p class="note">Сан енгізілгеннен кейін ұсыныс шығады.</p>';
+  $$('[data-rec]').forEach(b => b.onclick = () => {
+    const x = ERR.find(r => r.id === b.dataset.rec);
+    if (x.rec.subject) { state.subject = x.rec.subject; state.topic = topic().id; }
+    state.game = x.rec.game; state.level = x.rec.lvl; state.focus = x.rec.game === 'qate' ? x.id : null;
+    location.hash = '#sabaq';
+  });
+}
+['eA','eB','eN'].forEach(id => $('#' + id).addEventListener('input', () => { const d = errData(); d[{eA:'a', eB:'b', eN:'n'}[id]] = $('#' + id).value; store.set('err', d); renderErr(); $('#' + id).focus(); }));
+
+/* ---------- teacher: my topics & share ---------- */
+function saveMine(){ store.set('topics', mine.map(({mine:_m, ...r}) => r)); }
+function renderMine(){
+  const box = $('#mineList');
+  if (!mine.length) { box.innerHTML = '<p class="note">ЖИ-мен жасаған тақырыптарыңыз осында шығады. Олар осы браузерде сақталады.</p>'; return; }
+  box.innerHTML = mine.map(t => `<div class="mine-row"><b>${esc(t.emoji)} ${esc(t.name)} <span class="note">· ${esc(subjName(t.subject))}</span></b><button class="btn alt" data-op="${esc(t.id)}">Ашу</button><button class="btn alt" data-sh="${esc(t.id)}">Бөлісу</button><button class="btn alt" data-del="${esc(t.id)}">Өшіру</button></div>`).join('');
+  $$('[data-op]', box).forEach(b => b.onclick = () => { const t = mine.find(x => x.id === b.dataset.op); state.subject = t.subject; state.topic = t.id; location.hash = '#sabaq'; });
+  $$('[data-sh]', box).forEach(b => b.onclick = () => {
+    const t = mine.find(x => x.id === b.dataset.sh); const { id, mine:_m, ...rest } = t;
+    $('#shareCode').value = 'AITIL2:' + JSON.stringify(rest);
+    $('#shareMsg').textContent = `«${t.name}» коды дайын. «Кодты көшіру» батырмасын басып, әріптесіңізге WhatsApp не Telegram арқылы жіберіңіз.`;
+  });
+  $$('[data-del]', box).forEach(b => b.onclick = () => {
+    if (b.dataset.sure) { mine = mine.filter(t => t.id !== b.dataset.del); saveMine(); renderMine(); }
+    else { b.dataset.sure = '1'; b.textContent = 'Иә, өшіру'; b.classList.remove('alt'); }
+  });
+}
+$('#shareCopy').onclick = () => { const v = $('#shareCode').value.trim(); if (!v) { $('#shareMsg').textContent = 'Алдымен тізімнен «Бөлісу» батырмасын басыңыз.'; return; } copy(v, $('#shareMsg'), $('#shareCode')); };
+$('#shareImport').onclick = () => {
+  const v = $('#shareCode').value; const m = v.match(/AITIL[12]:/);
+  let tp = null; if (m) { try { tp = JSON.parse(v.slice(m.index + m[0].length).trim()); } catch(e){} }
+  if (!tp || !tp.name) { $('#shareMsg').textContent = 'Код толық емес. Әріптесіңізден кодты басынан аяғына дейін қайта көшіріп алыңыз.'; return; }
+  const t = {...norm(tp), id:'my-' + Date.now(), mine:true}; mine.push(t); saveMine(); renderMine();
+  $('#shareMsg').textContent = `«${t.name}» тақырыбы қосылды. Сабақта ашпас бұрын оқып шығыңыз.`;
+};
+
+/* ---------- class list & QR ---------- */
+function lines(v){ return v.split('\n').map(s => s.trim()).filter(Boolean); }
+$('#classNbtn').onclick = () => { const n = Math.max(1, Math.min(40, +$('#classN').value || 0)); if (!+$('#classN').value) { $('#classMsg').textContent = 'Оқушы санын жазыңыз.'; return; } $('#classList').value = Array.from({length:n}, (_, i) => (i + 1) + '-оқушы').join('\n'); };
+$('#classSave').onclick = () => { const l = lines($('#classList').value); const ok = store.set('class', l); pool = []; $('#classMsg').textContent = ok ? `${l.length} оқушы сақталды.` : 'Бұл браузер сақтауға рұқсат бермеді.'; paintPickNote(); };
+function makeQR(kid){
+  let v = $('#qrLink').value.trim(); const box = $('#qrBox');
+  if (!/^https?:\/\//.test(v)) { $('#qrMsg').textContent = 'Сілтеме https:// деп басталуы керек.'; return; }
+  v = v.split('#')[0] + (kid ? '#bala' : '');
+  if (typeof QRCode === 'undefined') { $('#qrMsg').textContent = 'QR кітапханасы жүктелмеді. Интернетті тексеріңіз.'; return; }
+  box.innerHTML = ''; box.hidden = false; new QRCode(box, { text: v, width: 240, height: 240, colorDark: '#1F2A44', colorLight: '#FFFFFF' });
+  $('#qrMsg').textContent = kid ? 'Бұл QR балаларға арналған бетті ашады («Мұғалімге» бөлімі көрінбейді). Оны ата-аналар чатына жіберіңіз.' : 'QR кодты экранға шығарып, әріптестеріңізге көрсетіңіз.';
+}
+$('#qrGo').onclick = () => makeQR(false);
+$('#qrKid').onclick = () => makeQR(true);
+
+function renderTeacher(){
+  renderMine(); renderErr(); paintPrompt();
+  $('#classList').value = classList().join('\n');
+  if (!$('#qrLink').value && /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href)) $('#qrLink').value = location.href.split('#')[0];
+}
+
+/* ---------- boot ---------- */
+$('#brandSub').textContent = `сабақ алаңы · ${GRADE}-сынып`;
+setTimer(120); paintPickNote(); route(); initAI();
+})();
+
+</script>
+</body>
+</html>
