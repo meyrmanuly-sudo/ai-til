@@ -485,6 +485,7 @@ body.kid #kidNote{display:none}
       <div class="cols">
         <div class="panel" id="resView">
           <div class="actions"><button class="btn" id="resLoad">↻ Нәтижелерді жүктеу</button><select id="resTopic" style="width:auto"></select><span class="note" id="resMsg"></span></div>
+          <div class="actions"><button class="btn alt" id="resClear">🗑 Тізімді тазалау</button><button class="btn alt" id="resAll" hidden>↺ Бәрін көрсету</button><span class="note" id="resClearMsg"></span></div>
           <div id="resSum"></div>
           <div class="tbl" id="resTable"></div>
         </div>
@@ -1891,6 +1892,14 @@ $('#resSave').onclick = () => {
 let resRows = [];
 $('#resLoad').onclick = loadResults;
 $('#resTopic').onchange = paintResults;
+$('#resClear').onclick = () => {
+  const b = $('#resClear');
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Иә, тазалау'; b.classList.remove('alt'); $('#resClearMsg').textContent = 'Қазіргі нәтижелер сайттан жасырылады, Google кестеде сақталып қалады.'; return; }
+  delete b.dataset.sure; b.textContent = '🗑 Тізімді тазалау'; b.classList.add('alt');
+  const last = resRows.reduce((m, x) => Math.max(m, +x.when || 0), 0);
+  store.set('resFrom', Math.max(last, Date.now())); paintResults();
+};
+$('#resAll').onclick = () => { store.set('resFrom', 0); paintResults(); };
 async function loadResults(){
   const u = store.get('resUrl', ''), c = store.get('resCode', '');
   if (!u) { $('#resMsg').textContent = 'Алдымен оң жақтағы баптауды жасаңыз.'; return; }
@@ -1907,8 +1916,9 @@ async function loadResults(){
 }
 function pctBadge(p){ return `<span class="pct ${p >= 85 ? 'hi' : p >= 60 ? 'mid' : 'lo'}">${p}%</span>`; }
 function paintResults(){
-  const f = $('#resTopic').value, rows = resRows.filter(x => !f || x.topic === f);
-  if (!rows.length) { $('#resSum').innerHTML = '<p class="note">Әзірге нәтиже жоқ.</p>'; $('#resTable').innerHTML = ''; return; }
+  const from = store.get('resFrom', 0), f = $('#resTopic').value, rows = resRows.filter(x => +x.when > from).filter(x => !f || x.topic === f);
+  $('#resAll').hidden = !from; $('#resClearMsg').textContent = from ? `${(d => String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth() + 1).padStart(2,'0') + ', ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'))(new Date(from))} кейінгі нәтижелер көрсетілуде.` : '';
+  if (!rows.length) { $('#resSum').innerHTML = '<p class="note">Әзірге жаңа нәтиже жоқ.</p>'; $('#resTable').innerHTML = ''; return; }
   const P2 = x => x.total ? Math.round(x.score / x.total * 100) : 0;
   const avg = Math.round(rows.reduce((s, x) => s + P2(x), 0) / rows.length);
   const kids = {}; rows.forEach(x => { (kids[x.name] = kids[x.name] || []).push(x); });
