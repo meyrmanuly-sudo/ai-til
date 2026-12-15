@@ -261,6 +261,100 @@ body.kid #kidNote{display:none}
 .foot{padding-block:24px;color:var(--muted);font-size:14px;border-top:2px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:640px){.top{position:static}.brand span{display:none}.nav a{padding:7px 10px;font-size:14px}.stage{min-height:300px}}
 @media print{.top,.rail,.flow,.bar{display:none}}
+
+/* ===== new layout (v3) ===== */
+.pickcard{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:16px 20px;margin-top:18px}
+.pickrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.secinfo{margin-left:auto}
+.sep{height:2px;background:var(--bg);margin:14px 0}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--bg);padding:5px;border-radius:999px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:900;font-size:16.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--c,var(--grape));color:#fff;box-shadow:0 6px 14px -6px var(--c,var(--grape))}
+.tps .chip{border-width:3px;border-radius:16px;padding:9px 16px;font-size:16.5px;background:var(--bg);display:inline-flex;gap:8px;align-items:center}
+.tps .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 8px 18px -8px var(--ink)}
+.field .seg,.panel>.seg{justify-self:start}
+.tps .chip[aria-pressed="true"]::after{content:"✓";background:var(--sun);color:#1F2A44;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.tps.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tps.scroll .chip{flex:none}
+.band{background:#1F2A44;border-radius:26px;padding:16px 18px 18px;margin-top:16px}
+.band-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#fff;padding:0 4px 14px}
+.band-emoji{font-size:36px;line-height:1}
+.band-title{display:grid;margin-right:auto;min-width:0}
+.band-title b{font-size:23px;font-weight:900;color:#fff;line-height:1.2}
+.band-title small{font-size:14px;color:#C9D1E3;font-weight:800}
+.band-title .rule{color:#FFE08A}
+.band-title .rule:empty{display:none}
+.band-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.band .levels{background:rgba(255,255,255,.1);box-shadow:none}
+.band .lv{color:#fff}
+.band .lv[aria-pressed="true"]{background:var(--sun);color:#1F2A44}
+.band .lv[aria-pressed="true"] i{color:#1F2A44}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.band .flow{margin-top:0}
+.band .step-g{box-shadow:none}
+.flow.steps4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow.steps4 .step-g{cursor:default}
+@media (max-width:900px){.flow.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#focusBox:empty{display:none}
+#focusBox{margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--paper);border-radius:26px;padding:14px;box-shadow:var(--shadow)}
+.tile{border:3px solid var(--line);background:var(--bg);border-radius:18px;padding:11px 12px;display:flex;gap:10px;align-items:center;text-align:left;cursor:pointer;color:var(--text)}
+.tile span{font-size:26px;line-height:1}
+.tile b{display:block;font-size:15px;font-weight:900;line-height:1.15;color:var(--ink)}
+.tile small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.tile[aria-selected="true"]{background:#1F2A44;border-color:#1F2A44;box-shadow:0 8px 18px -8px #1F2A44}
+.tile[aria-selected="true"] b,.tile[aria-selected="true"] small{color:#fff}
+.teacher .band{margin-top:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.tpanel{display:grid;gap:18px}
+.tpanel[hidden]{display:none!important}
+.btn.huge{font-size:21px;padding:18px;justify-content:center;border-radius:18px}
+.btn.wide{justify-content:center}
+.center{justify-content:center;text-align:center}
+.panel details summary{cursor:pointer;font-weight:900;color:var(--muted);font-size:14px}
+.panel .seg{margin:2px 0 6px}
+.setup{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px}
+.safeline{background:var(--mint-soft);color:#1F7A4D;border-radius:16px;padding:12px 18px;font-weight:900;font-size:15px}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg);border-radius:var(--r-m);padding:8px 12px}
+.trow b{margin-right:auto}
+.trow.off b{opacity:.45;text-decoration:line-through}
+.grp{font-weight:900;color:var(--muted);font-size:14px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:var(--bg);border-radius:var(--r-m);padding:12px 14px}
+.kpi b{display:block;font-size:28px;color:var(--ink);line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.pct{display:inline-block;min-width:52px;text-align:center;border-radius:999px;padding:2px 8px;font-weight:900;font-size:14px}
+.pct.hi{background:var(--mint-soft);color:#1F7A4D}.pct.mid{background:var(--sun-soft);color:#7A5A00}.pct.lo{background:var(--coral-soft);color:#A23526}
+/* home v3 */
+.home{max-width:980px}
+.home .hello{display:flex;gap:14px;align-items:center;background:var(--sun-soft);border-radius:20px;padding:14px 18px;box-shadow:none}
+.home .hello .hi{font-size:30px}
+.home .hello b{display:block;color:var(--ink);font-size:18px}
+.home .hello small{display:block;color:var(--muted);font-weight:800;font-size:14px}
+.home .hello .stars{margin-left:auto;background:var(--sun);color:#1F2A44}
+.home .pickcard,.home .band{margin-top:0}
+#homeFree{display:grid;gap:16px}
+.hgames{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hg{border-left:0;border-top:6px solid var(--c);display:grid;gap:2px}
+.hg .e{font-size:28px;line-height:1.1}
+@media (max-width:700px){.hgames{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.parents{display:flex;gap:12px;align-items:flex-start;background:var(--sky-soft);color:#1F4E79}
+/* kid task */
+.taskcard{position:relative;overflow:hidden;background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:clamp(16px,4vw,28px);display:grid;gap:14px;border-top:10px solid var(--grape)}
+.taskcard h2{font-size:clamp(22px,5vw,30px)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.names button{border:3px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 10px;font-weight:900;font-size:18px;cursor:pointer}
+.names button[aria-pressed="true"]{background:var(--grape);border-color:var(--grape);color:#fff}
+.prog{height:12px;background:var(--bg);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--grape),var(--sky));border-radius:999px;transition:width .3s}
+.kstage{font-size:clamp(19px,4.6vw,26px);display:grid;gap:14px}
+.big-score{font-size:clamp(44px,12vw,72px);font-weight:900;color:var(--ink);text-align:center;line-height:1}
+.modal{position:fixed;inset:0;background:rgba(20,33,58,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.modal-box{background:var(--paper);border-radius:26px;padding:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto;display:grid;gap:12px;position:relative}
+.modal-x{position:absolute;right:14px;top:12px;border:0;background:var(--bg);border-radius:50%;width:36px;height:36px;font-weight:900;cursor:pointer}
+.linkbox{background:var(--bg);border-radius:var(--r-s);padding:10px 12px;font-size:13px;word-break:break-all;max-height:110px;overflow:auto}
+@media (max-width:640px){.band-head{padding-bottom:10px}.band-title b{font-size:19px}.band-emoji{font-size:30px}.seg button{padding:8px 13px;font-size:15px}.pickcard{padding:12px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.home .hello{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -268,7 +362,7 @@ body.kid #kidNote{display:none}
   <div class="wrap">
     <a class="brand" href="#sabaq" aria-label="AI-TIL басты бет">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#1F2A44"/><g fill="none" stroke="#FFC83D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(20 18) scale(.8)"><g id="h"><path d="M100 150 L100 112 C100 78 78 54 52 56 C30 58 22 80 34 94 C44 106 62 100 62 88 C62 79 52 75 46 81"/><path d="M100 150 C100 168 84 182 66 178 C52 175 50 160 60 154 C68 150 76 156 72 163"/></g><use href="#h" transform="translate(200,0) scale(-1,1)"/><path d="M100 112 L100 62"/><path d="M100 22 L114 40 L100 58 L86 40 Z"/></g></svg>
-      <div><b>AI-TIL</b><span id="brandSub">сабақ алаңы · 3-сынып</span></div>
+      <div><b>AI-TIL</b><span id="brandSub">сабақ алаңы</span></div>
     </a>
     <nav class="nav" aria-label="Бөлімдер">
       <a href="#sabaq" data-mode="sabaq">🏫 Сабақта</a>
@@ -281,15 +375,22 @@ body.kid #kidNote{display:none}
 <main>
   <!-- ===== Сабақта ===== -->
   <section id="play" class="wrap">
-    <div class="bar">
-      <div class="row" id="topics" role="group" aria-label="Тақырып"></div>
+    <div class="pickcard">
+      <div class="pickrow"><div class="seg" id="gradeSeg" role="group" aria-label="Сынып"></div><div class="seg" id="subjSeg" role="group" aria-label="Пән"></div><span class="note secinfo" id="secInfo"></span></div>
+      <div class="sep"></div>
+      <div class="row tps" id="topics" role="group" aria-label="Тақырып"></div>
     </div>
-    <div class="flow-label"><h2>Сабақтың барысы</h2><span class="note" id="topicInfo"></span></div>
-    <div class="flow" id="flow" role="group" aria-label="Сабақ кезеңі және ойын"></div>
-    <div class="bar">
-      <div class="levels" id="levels" role="group" aria-label="Деңгей"></div>
-      <div class="row" id="focusBox"></div>
+    <div class="band">
+      <div class="band-head">
+        <span class="band-emoji" id="tEmoji">⭐</span>
+        <div class="band-title"><b id="tName"></b><small id="topicInfo"></small><small class="rule" id="tRule"></small></div>
+        <div class="band-tools"><div class="levels" id="levels" role="group" aria-label="Деңгей"></div>
+          <button class="btn sun" id="refresh" title="Жаңа тапсырмалар">↻ Жаңарту</button>
+          <button class="btn ghost" id="assign" title="Осы тақырыпты балаларға үйге жіберу">📲 Үйге жіберу</button></div>
+      </div>
+      <div class="flow" id="flow" role="group" aria-label="Сабақ кезеңі және ойын"></div>
     </div>
+    <div class="row" id="focusBox"></div>
     <div class="lesson">
       <div class="stage" id="stage" aria-live="polite"></div>
       <aside class="rail" id="rail">
@@ -314,56 +415,63 @@ body.kid #kidNote{display:none}
   <!-- ===== Үйде ===== -->
   <section id="homeView" class="wrap" hidden>
     <div class="home">
-      <div class="hello"><h2>🏠 Үйде жаттығамыз</h2><span class="stars" id="stars">⭐ 0</span></div>
+      <div class="hello"><span class="hi">👋</span><div><b id="helloT">Сәлем! Бүгін 10 минут жаттығайық.</b><small id="helloS">Сыныбыңды, пәніңді, тақырыбыңды таңда да, ойынды баста.</small></div><span class="stars" id="stars">⭐ 0</span></div>
       <div class="warn" id="kidNote"></div>
-      <div class="row" id="homeTopics"></div>
-      <div class="hgames" id="homeGames"></div>
-      <div class="stage" id="homeStage" aria-live="polite"></div>
-      <div class="parents"><b>Ата-анаға:</b> баламен бірге күніне 10 минут жаттығыңыз. Тапсырманы дауыстап оқып, жауабын толық сөйлеммен айтуын сұраңыз. Бұл тапсырмалар аралық бағалаудағы диктант, мазмұндама және шығармаға дайындайды. Дұрыс жауап сайын жұлдызша қосылады.</div>
+      <div id="homeFree">
+        <div class="pickcard">
+          <div class="pickrow"><div class="seg" id="hGradeSeg" role="group" aria-label="Сынып"></div><div class="seg" id="hSubjSeg" role="group" aria-label="Пән"></div></div>
+          <div class="sep"></div>
+          <div class="row tps scroll" id="homeTopics" role="group" aria-label="Тақырып"></div>
+        </div>
+        <div class="band">
+          <div class="band-head"><span class="band-emoji" id="hEmoji">⭐</span><div class="band-title"><b id="hName"></b><small id="hInfo"></small></div></div>
+          <div class="hgames" id="homeGames"></div>
+        </div>
+        <div class="stage" id="homeStage" aria-live="polite"></div>
+      </div>
+      <div id="homeTask" hidden></div>
+      <div class="parents">👨‍👩‍👧 <span><b>Ата-анаға:</b> баламен күніне 10 минут бірге жаттығыңыз. Тапсырманы дауыстап оқып, жауабын толық сөйлеммен айтуын сұраңыз. Қате болса, ұрыспай, бірге түзетіңіз.</span></div>
     </div>
   </section>
 
   <!-- ===== Мұғалімге ===== -->
   <section id="teacherView" class="wrap teacher" hidden>
-    <div class="panel hero">
-      <h2>AI-TIL әдісі: мұғалім + ЖИ + ойын</h2>
-      <p>ЖИ-мен тек мұғалім жұмыс істейді. Оқушылар тапсырманы интерактивті тақтада ойын ретінде орындайды, оларға телефон да, аккаунт та керек емес.</p>
-      <div class="method">
-        <div><b>1. Промпт</b><span>Мұғалім тақырыпты таңдап, дайын промптты ЖИ-ге береді.</span></div>
-        <div><b>2. ЖИ ұсынады</b><span>ЖИ үш деңгейлі тапсырмаларды дайындайды.</span></div>
-        <div><b>3. Мұғалім тексереді</b><span>Әр сөйлемді оқып, қатесін түзетеді.</span></div>
-        <div><b>4. Тақтада ойын</b><span>Оқушылар топпен, жұппен, ауызша орындайды.</span></div>
-      </div>
+    <div class="tiles" id="tiles" role="tablist" aria-label="Мұғалім құралдары"></div>
+    <div class="band" id="tBand">
+      <div class="band-head"><span class="band-emoji" id="tbEmoji">✨</span><div class="band-title"><b id="tbName"></b><small id="tbSub"></small></div></div>
+      <div class="flow steps4" id="tbSteps"></div>
     </div>
 
-    <div class="panel" id="genPanel">
-      <h2><span class="num">1</span>ЖИ-мен жаңа тақырып жасау</h2>
-      <p>Тақырыпты жазыңыз, промптты көшіріп, кез келген ЖИ-ге қойыңыз (ChatGPT, Gemini, Claude). Жауабын төмендегі терезеге қойсаңыз, ол бірден 5 ойынға айналады.</p>
-      <div class="grid2">
-        <div class="field"><label for="gName">Тақырып атауы</label><input type="text" id="gName" placeholder="Мысалы: Сөйлемнің тұрлаулы мүшелері"></div>
-        <div class="field"><label for="gGrade">Сынып</label><select id="gGrade"><option value="2">2-сынып</option><option value="3" selected>3-сынып</option><option value="4">4-сынып</option></select></div>
+    <div class="tpanel" data-p="gen">
+      <div class="cols">
+        <div class="panel">
+          <div class="field"><label for="gName">Тақырып атауы</label><input type="text" id="gName" placeholder="Мысалы: Сөйлемнің тұрлаулы мүшелері"></div>
+          <div class="field"><label>Сынып және пән</label><div class="seg" id="gGradeSeg"></div><div class="seg" id="gSubjSeg"></div>
+            <select id="gGrade" hidden><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><select id="gSubj" hidden><option value="kt">kt</option><option value="eo">eo</option></select></div>
+          <div class="field"><label for="gRule">Оқулықтағы ереже (міндетті емес)</label><small>Ережені осында көшіріп қойсаңыз, ЖИ дәлірек жазады.</small><textarea id="gRule" style="min-height:70px"></textarea></div>
+          <div class="field"><label>Қай қатеге назар аударамыз?</label><div class="checks" id="gTypes"></div></div>
+        </div>
+        <div class="panel">
+          <button class="btn sun huge" id="gCopy">📋 Промптты көшіру</button>
+          <div class="actions center">
+            <a class="btn alt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
+            <a class="btn alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>
+            <a class="btn alt" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
+            <button class="btn" id="gHere" hidden>Осы жерде жасау</button><button class="btn alt" id="gStop" hidden>Тоқтату</button>
+          </div>
+          <span class="note center" id="gMsg"></span>
+          <details><summary>Промпттың мәтінін көру</summary><div class="out" id="gOut"></div></details>
+          <div class="field"><label for="gAns">ЖИ жауабын осында қойыңыз</label><textarea id="gAns" style="min-height:120px" placeholder="ЖИ берген жауаптың бәрін көшіріп, осында қойыңыз (Ctrl+V)"></textarea></div>
+          <button class="btn wide" id="gCheck">✓ Тексеру</button><span class="note" id="gCheckMsg"></span>
+        </div>
       </div>
-      <div class="field"><label for="gRule">Тақырыптың ережесі немесе мазмұны (міндетті емес)</label><small>Оқулықтағы ережені осында көшіріп қойсаңыз, ЖИ дәлірек жазады.</small><textarea id="gRule" style="min-height:70px"></textarea></div>
-      <div class="field"><label>Қай қателерге назар аударамыз?</label><div class="checks" id="gTypes"></div></div>
-      <div class="stepsrow"><span>① Промптты көшіру</span>→<span>② ЖИ-ге қою</span>→<span>③ Жауапты осында қою</span>→<span>④ Тексеріп, сабаққа қосу</span></div>
-      <div class="out" id="gOut"></div>
-      <div class="actions"><button class="btn sun" id="gCopy">① Промптты көшіру</button>
-        <a class="btn alt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
-        <a class="btn alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
-        <a class="btn alt" href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
-        <button class="btn" id="gHere" hidden>Осы жерде жасау</button><button class="btn alt" id="gStop" hidden>Тоқтату</button>
-        <span class="note" id="gMsg"></span></div>
-      <div class="field"><label for="gAns">③ ЖИ жауабын осында қойыңыз</label><textarea id="gAns" style="min-height:120px" placeholder="ЖИ берген жауаптың бәрін көшіріп, осында қойыңыз"></textarea></div>
-      <div class="actions"><button class="btn" id="gCheck">Тексеру</button><span class="note" id="gCheckMsg"></span></div>
-      <div id="gPrev" class="prev" hidden></div>
+      <div id="gPrev" class="panel prev" hidden></div>
     </div>
 
-    <div class="panel" id="errPanel">
-      <h2><span class="num">2</span>Қате талдау</h2>
-      <p>БЖБ, ТЖБ немесе аралық бағалаудан кейін әр қатені неше оқушы жібергенін жазыңыз. Сайт диаграмма сызып, қай ойынды қай деңгейде беру керегін ұсынады.</p>
+    <div class="tpanel panel" data-p="err" hidden>
       <div class="grid2">
-        <div class="field"><label for="eA">Бірінші жұмыс</label><input type="text" id="eA" placeholder="Мысалы: ТЖБ, 2-сынып, 4-тоқсан"></div>
-        <div class="field"><label for="eB">Екінші жұмыс</label><input type="text" id="eB" placeholder="Мысалы: Аралық бағалау, диктант"></div>
+        <div class="field"><label for="eA">Бірінші жұмыс</label><input type="text" id="eA" placeholder="Мысалы: Аралық бағалау №1, диктант"></div>
+        <div class="field"><label for="eB">Екінші жұмыс</label><input type="text" id="eB" placeholder="Мысалы: Аралық бағалау №2, диктант"></div>
       </div>
       <div class="row"><label class="lbl" for="eN">Сыныптағы оқушы саны:</label><input type="number" id="eN" min="1" max="40" style="width:90px"></div>
       <div class="tbl" id="eTable"></div>
@@ -373,48 +481,80 @@ body.kid #kidNote{display:none}
       <div class="recs" id="eRecs"></div>
     </div>
 
-    <div class="panel" id="printPanel">
-      <h2><span class="num">📄</span>Басып шығаратын материалдар</h2>
-      <p>Интерактивті тақтасы немесе интернеті жоқ сыныпқа арналған карточкалар (9 бет): сөйлем құрастыр, сөйлемді ұзарт, қате іздеуші, сөздік диктант, мазмұндама және шығарма баспалдағы, «Мен өзімді тексеремін» парағы. Әр бетте өз тақырыбыңызға жасауға арналған дайын промпт бар.</p>
-      <div class="actions"><a class="btn sun" href="AI-TIL-kartochkalar.pdf" download>⬇ Карточкаларды жүктеу (PDF)</a><span class="note">Сайт интернетте ашылғанда жұмыс істейді.</span></div>
-    </div>
-
-    <div class="two">
-      <div class="panel">
-        <h2><span class="num">3</span>Менің тақырыптарым</h2>
-        <div class="mine-list" id="mineList"></div>
-        <div class="field"><label for="shareCode">Әріптестің тақырып коды</label><small>Әріптесіңіз «Бөлісу» батырмасымен жіберген кодты осында қойыңыз.</small><textarea id="shareCode" placeholder="AITIL2: деп басталатын код"></textarea></div>
-        <div class="actions"><button class="btn" id="shareCopy">Кодты көшіру</button><button class="btn sun" id="shareImport">Тақырыпты қосу</button><span class="note" id="shareMsg"></span></div>
-      </div>
-      <div class="panel">
-        <h2><span class="num">4</span>Сынып тізімі</h2>
-        <p>«Кімнен сұраймыз?» құралына керек. Есімдер тек осы компьютерде сақталады, ЖИ-ге жіберілмейді.</p>
-        <div class="field"><label for="classList">Оқушылардың есімдері (әр жолға біреу)</label><textarea id="classList" placeholder="Айгүл&#10;Бекзат&#10;Дана"></textarea></div>
-        <div class="row"><span class="note">Немесе тек саны:</span><input type="number" id="classN" min="1" max="40" style="width:90px"><button class="btn alt" id="classNbtn">Нөмірлермен толтыру</button></div>
-        <div class="actions"><button class="btn" id="classSave">Сақтау</button><span class="note" id="classMsg"></span></div>
-      </div>
-    </div>
-
-    <div class="two">
-      <div class="panel">
-        <h2><span class="num">5</span>Әріптестерге тарату</h2>
-        <p>Осы сайттың сілтемесін QR кодқа айналдырып, әдістемелік кеңесте көрсетіңіз. Әріптестер телефонмен сканерлеп ашады, тіркелу керек емес.</p>
-        <div class="field"><label for="qrLink">Сайттың сілтемесі</label><input type="url" id="qrLink" placeholder="https://…"></div>
-        <div class="actions"><button class="btn" id="qrGo">Мұғалімдерге QR</button><button class="btn sun" id="qrKid">Ата-аналарға QR</button><span class="note" id="qrMsg"></span></div>
-        <div class="qr" id="qrBox" hidden></div>
-      </div>
-      <div class="panel">
-        <h2><span class="num">6</span>Қауіпсіздік ережелері</h2>
-        <div class="safe" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-          <div>ЖИ-мен тек мұғалім жұмыс істейді, оқушылардың аккаунты болмайды.</div>
-          <div>Оқушылардың аты-жөні, суреті, жеке деректері ЖИ-ге енгізілмейді.</div>
-          <div>ЖИ жауабын мұғалім сабаққа дейін тексереді.</div>
-          <div>ЖИ мұғалімді алмастырмайды, ол тек көмекші құрал.</div>
+    <div class="tpanel" data-p="res" hidden>
+      <div class="cols">
+        <div class="panel" id="resView">
+          <div class="actions"><button class="btn" id="resLoad">↻ Нәтижелерді жүктеу</button><select id="resTopic" style="width:auto"></select><span class="note" id="resMsg"></span></div>
+          <div id="resSum"></div>
+          <div class="tbl" id="resTable"></div>
+        </div>
+        <div class="panel">
+          <h3>⚙ Баптау (бір рет)</h3>
+          <ol class="setup">
+            <li>Google Drive-та жаңа <b>Google кесте</b> ашыңыз.</li>
+            <li>Мәзірден <b>Кеңейтімдер → Apps Script</b> таңдаңыз.</li>
+            <li>Ішіндегінің бәрін өшіріп, төмендегі кодты қойыңыз. <b>KOD</b> деген жерге өз құпия сөзіңізді жазыңыз.</li>
+            <li><b>Іске асыру → Жаңа іске асыру → Веб-қолданба</b>. «Кімде рұқсат бар» – <b>Барлығы</b>. Рұқсат беріңіз.</li>
+            <li>Берілген сілтемені (…/exec) төменге қойып, «Сақтау» басыңыз.</li>
+          </ol>
+          <div class="actions"><button class="btn alt" id="gsCopy">📋 Кодты көшіру</button><span class="note" id="gsMsg"></span></div>
+          <details><summary>Кодты көру</summary><div class="out" id="gsCode"></div></details>
+          <div class="field"><label for="resUrl">Веб-қолданба сілтемесі</label><input type="url" id="resUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+          <div class="field"><label for="resCode">Құпия сөз (KOD)</label><input type="text" id="resCode" placeholder="Кодта жазған сөз"></div>
+          <div class="actions"><button class="btn" id="resSave">Сақтау</button><span class="note" id="resSaveMsg"></span></div>
+          <p class="note">Кестеге тек баланың есімі, тақырып, ұпай және қате түрі жазылады. Тегі, суреті, телефоны жиналмайды.</p>
         </div>
       </div>
     </div>
+
+    <div class="tpanel panel" data-p="print" hidden>
+      <p>Интерактивті тақтасы немесе интернеті жоқ сыныпқа арналған карточкалар (9 бет): сөйлем құрастыр, сөйлемді ұзарт, қате іздеуші, сөздік диктант, мазмұндама және шығарма баспалдағы, «Мен өзімді тексеремін» парағы. Әр бетте өз тақырыбыңызға жасауға арналған дайын промпт бар.</p>
+      <div class="actions"><a class="btn sun big" href="AI-TIL-kartochkalar.pdf" download>⬇ Карточкаларды жүктеу (PDF)</a><span class="note">Сайт интернетте ашылғанда жұмыс істейді.</span></div>
+    </div>
+
+    <div class="tpanel" data-p="topics" hidden>
+      <div class="cols">
+        <div class="panel">
+          <div class="seg" id="mGradeSeg"></div>
+          <p class="note">Сабақта керек емес тақырыпты жасырыңыз. Жасырылған тақырып «Сабақта» мен «Үйде» бөлімдерінде көрінбейді, қаласаңыз қайтарасыз.</p>
+          <div class="mine-list" id="allList"></div>
+        </div>
+        <div class="panel">
+          <h3>⭐ Менің тақырыптарым</h3>
+          <div class="mine-list" id="mineList"></div>
+          <div class="field"><label for="shareCode">Әріптестің тақырып коды</label><small>Әріптесіңіз «Бөлісу» батырмасымен жіберген кодты осында қойыңыз.</small><textarea id="shareCode" placeholder="AITIL2: деп басталатын код"></textarea></div>
+          <div class="actions"><button class="btn" id="shareCopy">Кодты көшіру</button><button class="btn sun" id="shareImport">Тақырыпты қосу</button><span class="note" id="shareMsg"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpanel panel" data-p="class" hidden>
+      <p>«Кімнен сұраймыз?» құралына және балалардың «Үйге тапсырма» бетіне керек. Есімдер ЖИ-ге жіберілмейді.</p>
+      <div class="field"><label for="classList">Оқушылардың есімдері (әр жолға біреу)</label><textarea id="classList" placeholder="Әр жолға бір есім"></textarea></div>
+      <div class="row"><span class="note">Немесе тек саны:</span><input type="number" id="classN" min="1" max="40" style="width:90px"><button class="btn alt" id="classNbtn">Нөмірлермен толтыру</button></div>
+      <div class="actions"><button class="btn" id="classSave">Сақтау</button><span class="note" id="classMsg"></span></div>
+    </div>
+
+    <div class="tpanel" data-p="share" hidden>
+      <div class="cols">
+        <div class="panel">
+          <h3>📲 Балаларға үйге тапсырма</h3>
+          <p class="note">«Сабақта» бөлімінде тақырыпты ашып, қою көк тақтадағы <b>«📲 Үйге жіберу»</b> батырмасын басыңыз. Сілтеме мен QR шығады, оны ата-аналар чатына жібересіз.</p>
+          <div id="assignBox"></div>
+        </div>
+        <div class="panel">
+          <h3>🧑‍🏫 Әріптестерге</h3>
+          <div class="field"><label for="qrLink">Сайттың сілтемесі</label><input type="url" id="qrLink" placeholder="https://…"></div>
+          <div class="actions"><button class="btn" id="qrGo">Мұғалімдерге QR</button><button class="btn sun" id="qrKid">Ата-аналарға QR</button><span class="note" id="qrMsg"></span></div>
+          <div class="qr" id="qrBox" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="safeline">🛡 ЖИ-мен тек мұғалім жұмыс істейді · Балалардың аты-жөні ЖИ-ге енгізілмейді · ЖИ жауабын мұғалім тексереді · Соңғы сөз – мұғалімде</div>
   </section>
 </main>
+<div class="modal" id="assignModal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="amTitle"><button class="modal-x" id="amClose" aria-label="Жабу">✕</button><h2 id="amTitle">📲 Үйге тапсырма</h2><div id="amBody"></div></div></div>
 <footer class="wrap foot"><span>© Жампоз Нұрсұлтан Мейрманұлы, 2026. «AI-TIL: Жасанды интеллект – тілдің жаңа тынысы».</span><span>«Көгеріс негізгі орта мектебі» КММ, Сырым ауданы, БҚО</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -989,7 +1129,7 @@ function norm(t){
   o.quiz = (t.quiz || []).filter(q => q && q.q && q.right && Array.isArray(q.wrong)).map(q => ({kind:q.kind || 'Сұрақ', q:q.q, right:q.right, wrong:q.wrong.filter(Boolean).slice(0,3), lvl:L(q.lvl)}));
   o.subject = t.subject === 'eo' ? 'eo' : 'kt';
   o.grade = [2,3,4].includes(+t.grade) ? +t.grade : 3;
-  o.section = t.section || SECTION;
+  o.section = t.section || (t.page ? SECTION : '');
   o.emoji = t.emoji || '⭐';
   return o;
 }
@@ -1003,46 +1143,81 @@ function byLvl(arr, L, n){
 let mine = store.get('topics', []).map(norm).map(t => ({...t, mine:true}));
 const builtins = BUILTIN.map(norm);
 const allTopics = () => builtins.concat(mine);
+let hidden = new Set(store.get('hidden', []));
+const visible = () => { const v = allTopics().filter(t => !hidden.has(t.id)); return v.length ? v : allTopics(); };
 let state = { mode:'sabaq', grade: store.get('grade', 2), subject: store.get('subject', 'kt'), topic: store.get('topic', builtins[0].id), game:'qate', level:2, focus:null, g:{} };
-const inGrade = () => allTopics().filter(x => x.grade === state.grade);
-const topic = () => { let g = inGrade(); if (!g.length) { state.grade = allTopics()[0].grade; g = inGrade(); } if (!g.some(x => x.subject === state.subject)) state.subject = g[0].subject; const t = g.find(x => x.id === state.topic && x.subject === state.subject); return t || g.find(x => x.subject === state.subject); };
-const GRADES = () => [...new Set(allTopics().map(t => t.grade))].sort();
-function gradeChips(attr){ return GRADES().map(g => `<button class="chip" ${attr}="${g}" aria-pressed="${g === state.grade}">${g}-сынып</button>`).join(''); }
+const inGrade = () => visible().filter(x => x.grade === state.grade);
+const topic = () => { let g = inGrade(); if (!g.length) { state.grade = visible()[0].grade; g = inGrade(); } if (!g.some(x => x.subject === state.subject)) state.subject = g[0].subject; const t = g.find(x => x.id === state.topic && x.subject === state.subject); return t || g.find(x => x.subject === state.subject); };
+const GRADES = () => [...new Set(visible().map(t => t.grade))].sort();
 const subjName = id => (SUBJECTS.find(s => s.id === id) || SUBJECTS[0]).name;
+const SITE = 'https://meyrmanuly-sudo.github.io/ai-til/';
+const siteBase = () => /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href) ? location.href.split('#')[0] : SITE;
+
+/* ---------- bigger task pools: extra exercises built from correct sentences ---------- */
+const lowerFirst = s => s.charAt(0).toLowerCase() + s.slice(1);
+const endMark = s => (s.match(/[.?!]$/) || [''])[0];
+const WHY_END = { '.':'Хабарлы сөйлемнің соңына нүкте қойылады.', '?':'Сұраулы сөйлемнің соңына сұрау белгісі қойылады.', '!':'Леп сөйлемнің соңына леп белгісі қойылады.' };
+function autoBad(t){
+  const out = [];
+  t.ok.forEach(o => {
+    const s = o.s.trim(), f = s.charAt(0), cap = f !== f.toLowerCase(), m = endMark(s);
+    if (cap) out.push({s:lowerFirst(s), fix:s, why:'Сөйлем бас әріппен басталады.', lvl:1, type:'bas', auto:true});
+    if (m) out.push({s:s.slice(0, -1), fix:s, why:WHY_END[m], lvl:1, type:'belgi', auto:true});
+    if (cap && m) out.push({s:lowerFirst(s).slice(0, -1), fix:s, why:'Мұнда екі қате бар: сөйлем бас әріппен басталады, соңына тыныс белгісі қойылады.', lvl:2, type:'bas', auto:true});
+  });
+  return out;
+}
+function autoQuiz(t){
+  const q = [];
+  t.bad.forEach(b => { const w = [b.s, lowerFirst(b.fix), b.fix.replace(/[.?!]$/, '')].filter((x, i, arr) => x !== b.fix && arr.indexOf(x) === i).slice(0, 2); if (w.length) q.push({kind:'Дұрысын тап', q:'Қай сөйлем дұрыс жазылған?', right:b.fix, wrong:w, lvl:b.lvl, auto:true}); });
+  t.ok.forEach(o => { const w = [lowerFirst(o.s), o.s.replace(/[.?!]$/, '')].filter((x, i, arr) => x !== o.s && arr.indexOf(x) === i); if (w.length) q.push({kind:'Дұрысын тап', q:'Қай сөйлем дұрыс жазылған?', right:o.s, wrong:w, lvl:1, auto:true}); });
+  return q;
+}
+const POOL = new WeakMap();
+function P(t){ if (!POOL.has(t)) POOL.set(t, { bad: t.bad.concat(autoBad(t)), quiz: t.quiz.concat(autoQuiz(t)) }); return POOL.get(t); }
 
 /* ---------- routing ---------- */
 function route(){
-  const h = (location.hash || '#sabaq').slice(1);
+  const raw = (location.hash || '#sabaq').slice(1), h = raw.split('/')[0];
   state.mode = ['mugalim','uyde','bala'].includes(h) ? h : 'sabaq';
   $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.mode === (state.mode === 'bala' ? 'uyde' : state.mode) ? 'page' : 'false'));
   $('#play').hidden = state.mode !== 'sabaq';
   $('#teacherView').hidden = state.mode !== 'mugalim';
   $('#homeView').hidden = !['uyde','bala'].includes(state.mode);
   document.body.classList.toggle('kid', state.mode === 'bala');
+  const payload = raw.includes('/') ? raw.slice(raw.indexOf('/') + 1) : '';
   if (state.mode === 'mugalim') renderTeacher();
+  else if ((state.mode === 'uyde' || state.mode === 'bala') && payload) openTask(payload);
   else if (state.mode === 'uyde' || state.mode === 'bala') renderHome();
   else { renderPickers(); startGame(); }
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 
-/* ---------- lesson pickers ---------- */
+/* ---------- pickers (shared by Сабақта and Үйде) ---------- */
+function segHTML(items, cur, attr){ return items.map(([v, label]) => `<button ${attr}="${esc(v)}" aria-pressed="${String(v) === String(cur)}">${label}</button>`).join(''); }
+function gradeItems(){ return GRADES().map(g => [g, `🎒 ${g}-сынып`]); }
+function subjItems(){ return SUBJECTS.filter(s => inGrade().some(t => t.subject === s.id)).map(s => [s.id, `${s.emoji} ${s.name}`]); }
 function topicChips(subject, cur, attr){
   return inGrade().filter(t => t.subject === subject).map(t =>
-    `<button class="chip${t.mine ? ' mine' : ''}" ${attr}="${esc(t.id)}" aria-pressed="${t.id === cur}">${esc(t.emoji)} ${esc(t.name)}</button>`).join('');
+    `<button class="chip${t.mine ? ' mine' : ''}" ${attr}="${esc(t.id)}" aria-pressed="${t.id === cur}"><span>${esc(t.emoji)}</span>${esc(t.name)}</button>`).join('');
 }
-function subjChips(attr){
-  return SUBJECTS.filter(s => inGrade().some(t => t.subject === s.id)).map(s => `<button class="chip" ${attr}="${s.id}" aria-pressed="${s.id === state.subject}">${s.emoji} ${s.name}</button>`).join('');
-}
+function topicInfo(t){ return t.page ? `${t.grade}-сынып · ${subjName(t.subject)} · «${t.section}» бөлімі${t.lessons ? ` · ${t.lessons}-сабақ` : ''} · оқулықтың ${t.page}-беті` : `${t.grade}-сынып · ${subjName(t.subject)} · өзіңіз қосқан тақырып`; }
+function bindPick(box, attr, fn){ $$(`[${attr}]`, box).forEach(b => b.onclick = () => fn(b.getAttribute(attr))); }
 function renderPickers(){
-  const tp = $('#topics');
-  topic();
-  tp.innerHTML = gradeChips('data-gr') + '<span style="width:12px"></span>' + subjChips('data-s') + '<span style="width:12px"></span>' + topicChips(state.subject, topic().id, 'data-t');
-  tp.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { state.grade = +b.dataset.gr; store.set('grade', state.grade); state.topic = topic().id; state.focus = null; renderPickers(); startGame(); });
-  tp.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { state.subject = b.dataset.s; store.set('subject', state.subject); state.topic = topic().id; state.focus = null; renderPickers(); startGame(); });
-  tp.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { state.topic = b.dataset.t; store.set('topic', state.topic); renderPickers(); startGame(); });
   const t = topic();
-  $('#topicInfo').textContent = t.page ? `${t.grade}-сынып · ${subjName(t.subject)} · «${t.section}» бөлімі${t.lessons ? ` · ${t.lessons}-сабақ` : ''} · оқулықтың ${t.page}-беті` : `${subjName(t.subject)} · өзіңіз қосқан тақырып`;
+  const gs = $('#gradeSeg'), ss = $('#subjSeg'), tp = $('#topics');
+  gs.style.setProperty('--c', 'var(--grape)'); ss.style.setProperty('--c', 'var(--coral)');
+  gs.innerHTML = segHTML(gradeItems(), state.grade, 'data-gr');
+  ss.innerHTML = segHTML(subjItems(), state.subject, 'data-s');
+  tp.innerHTML = topicChips(state.subject, t.id, 'data-t');
+  $('#secInfo').textContent = t.section ? `«${t.section}» бөлімі` : 'өзіңіз қосқан тақырып';
+  bindPick(gs, 'data-gr', v => { state.grade = +v; store.set('grade', state.grade); state.topic = topic().id; state.focus = null; renderPickers(); startGame(); });
+  bindPick(ss, 'data-s', v => { state.subject = v; store.set('subject', v); state.topic = topic().id; state.focus = null; renderPickers(); startGame(); });
+  bindPick(tp, 'data-t', v => { state.topic = v; store.set('topic', v); renderPickers(); startGame(); });
+  $('#tEmoji').textContent = t.emoji; $('#tName').textContent = t.name;
+  $('#topicInfo').textContent = topicInfo(t);
+  $('#tRule').textContent = t.rule ? '📏 ' + t.rule : '';
   $('#flow').innerHTML = GAMES.map((g, i) => `<button class="step-g" style="--c:${g.c};--cs:${g.cs}" data-g="${g.id}" aria-pressed="${g.id === state.game}"><span class="n">${i + 1}</span><span class="st">${g.stage}</span><b>${g.name}</b><small>${g.ab ? g.ab : g.hint}</small></button>`).join('');
   $$('#flow [data-g]').forEach(b => b.onclick = () => { state.game = b.dataset.g; if (state.game !== 'qate') state.focus = null; renderPickers(); startGame(); });
   $('#levels').innerHTML = LEVELS.map(([n, name, st]) => `<button class="lv" data-l="${n}" aria-pressed="${n === state.level}"><i>${st}</i>${name}</button>`).join('');
@@ -1050,6 +1225,8 @@ function renderPickers(){
   $('#focusBox').innerHTML = state.focus && state.game === 'qate' ? `<span class="focus">Назарда: ${esc(ERRNAME[state.focus])}<button aria-label="Алып тастау" id="focusX">✕</button></span>` : '';
   const fx = $('#focusX'); if (fx) fx.onclick = () => { state.focus = null; renderPickers(); startGame(); };
 }
+$('#refresh').onclick = () => { startGame(); const S = $('#stage'); cheer(S, 'Жаңа тапсырмалар!'); };
+$('#assign').onclick = () => openAssign(topic());
 function gameMeta(){ return GAMES.find(g => g.id === state.game); }
 function head(stage, title, extra=''){
   const g = gameMeta(); stage.style.setProperty('--c', g.c);
@@ -1083,9 +1260,11 @@ function drawSoyles(S){
 
 function newQate(S, t, L, focus, home){
   let bad;
-  if (focus) { const f = t.bad.filter(b => b.type === focus); bad = shuffle(f.length ? f : t.bad).slice(0, 2); }
-  else bad = byLvl(t.bad, L, L === 3 ? 3 : 2);
-  const ok = byLvl(t.ok, L, Math.max(0, (L === 3 ? 6 : 5) - bad.length)).map(o => ({s:o.s, bad:false}));
+  const B = P(t).bad;
+  if (focus) { const f = B.filter(b => b.type === focus); bad = shuffle(f.length ? f : B).slice(0, 2); }
+  else bad = byLvl(B, L, L === 3 ? 3 : 2);
+  const fixes = new Set(bad.map(b => b.fix));
+  const ok = byLvl(t.ok.filter(o => !fixes.has(o.s)), L, Math.max(0, (L === 3 ? 6 : 5) - bad.length)).map(o => ({s:o.s, bad:false}));
   const g = { items: shuffle(bad.map(b => ({...b, bad:true})).concat(ok)), found:0, total:bad.length, st:{}, home };
   if (home) state.h = g; else state.g = g;
   drawQate(S, g, t, L, focus);
@@ -1145,7 +1324,7 @@ function drawSyuzhet(S){
 }
 
 function newKviz(S, t, L, home){
-  const qs = byLvl(t.quiz, L, Math.min(home ? 5 : 6, t.quiz.length)).map(q => ({...q, opts: shuffle([q.right].concat(q.wrong))}));
+  const Q = P(t).quiz, qs = byLvl(Q, L, Math.min(home ? 5 : 6, Q.length)).map(q => ({...q, opts: shuffle([q.right].concat(q.wrong))}));
   const g = { qs, i:0, picked:null, teams: home ? [] : null, solo:0, turn:0, done:false, home };
   if (home) state.h = g; else state.g = g;
   drawKviz(S, g, t, L);
@@ -1191,31 +1370,34 @@ function drawKviz(S, g, t, L){
 
 /* ---------- home (kids) ---------- */
 const HOME = [
-  {id:'build', e:'🧩', name:'Сөйлем құрастыр', hint:'сөздерді ретімен бас', c:'#2F8FEA'},
-  {id:'pick', e:'✅', name:'Дұрысын таңда', hint:'диктантқа дайындық', c:'#E2513F'},
-  {id:'plan', e:'📋', name:'Жоспарды ретте', hint:'мазмұндамаға дайындық', c:'#7C5CE6', need: t => t.text.plan.length >= 3},
-  {id:'quiz', e:'⭐', name:'5 сұрақ', hint:'тақырыпты тексер', c:'#1FA866'}
+  {id:'build', e:'🧩', name:'Сөйлем құрастыр', hint:'сөйлем құрау', c:'#2F8FEA', cs:'#E2F0FF'},
+  {id:'pick', e:'✅', name:'Дұрысын таңда', hint:'диктантқа', c:'#E2513F', cs:'#FFE3DE'},
+  {id:'plan', e:'📋', name:'Жоспарды ретте', hint:'мазмұндамаға', c:'#7C5CE6', cs:'#ECE6FF', need: t => t.text.plan.length >= 3},
+  {id:'quiz', e:'⭐', name:'5 сұрақ', hint:'өзіңді тексер', c:'#1FA866', cs:'#DCF5E8'}
 ];
 let homeGame = 'build';
-function addStar(){ const n = store.get('stars', 0) + 1; store.set('stars', n); $('#stars').textContent = '⭐ ' + n; }
-function kidLink(){ return /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href) ? location.href.split('#')[0] + '#bala' : ''; }
+function paintStars(){ $('#stars').textContent = '⭐ ' + store.get('stars', 0); }
+function addStar(){ store.set('stars', store.get('stars', 0) + 1); paintStars(); }
 function renderHome(){
-  document.body.classList.toggle('kid', state.mode === 'bala');
-  $('#stars').textContent = '⭐ ' + store.get('stars', 0);
-  const kl = kidLink();
-  $('#kidNote').innerHTML = kl ? `Бұл бет балаларға арналған. Ата-аналарға мына сілтемені жіберіңіз (онда «Мұғалімге» бөлімі көрінбейді): <b>${esc(kl)}</b> <button class="btn alt" id="kidCopy">Көшіру</button> <span class="note" id="kidMsg"></span>`
-    : 'Бұл бет балаларға арналған. Сайт интернетке қойылғанда, ата-аналарға арналған бөлек сілтеме (#bala) осында шығады.';
-  const kc = $('#kidCopy'); if (kc) kc.onclick = () => copy(kl, $('#kidMsg'));
-  const box = $('#homeTopics');
-  topic();
-  box.innerHTML = gradeChips('data-hg2') + subjChips('data-hs') + topicChips(state.subject, topic().id, 'data-ht');
-  box.querySelectorAll('[data-hg2]').forEach(b => b.onclick = () => { state.grade = +b.dataset.hg2; store.set('grade', state.grade); state.topic = topic().id; renderHome(); });
-  box.querySelectorAll('[data-hs]').forEach(b => b.onclick = () => { state.subject = b.dataset.hs; store.set('subject', state.subject); state.topic = topic().id; renderHome(); });
-  box.querySelectorAll('[data-ht]').forEach(b => b.onclick = () => { state.topic = b.dataset.ht; store.set('topic', state.topic); renderHome(); });
+  $('#homeFree').hidden = false; $('#homeTask').hidden = true;
+  $('#helloT').textContent = 'Сәлем! Бүгін 10 минут жаттығайық.';
+  $('#helloS').textContent = 'Сыныбыңды, пәніңді, тақырыбыңды таңда да, ойынды баста.';
+  paintStars();
+  $('#kidNote').hidden = state.mode === 'bala';
+  $('#kidNote').innerHTML = 'Бұл – балаларға арналған бет. Балаларға нақты тақырыпты үйге беру үшін «Сабақта» бөлімінде тақырыпты ашып, <b>«📲 Үйге жіберу»</b> батырмасын басыңыз.';
   const t = topic();
+  const gs = $('#hGradeSeg'), ss = $('#hSubjSeg'), tp = $('#homeTopics');
+  gs.style.setProperty('--c', 'var(--grape)'); ss.style.setProperty('--c', 'var(--coral)');
+  gs.innerHTML = segHTML(gradeItems(), state.grade, 'data-hg2');
+  ss.innerHTML = segHTML(subjItems(), state.subject, 'data-hs');
+  tp.innerHTML = topicChips(state.subject, t.id, 'data-ht');
+  bindPick(gs, 'data-hg2', v => { state.grade = +v; store.set('grade', state.grade); state.topic = topic().id; renderHome(); });
+  bindPick(ss, 'data-hs', v => { state.subject = v; store.set('subject', v); state.topic = topic().id; renderHome(); });
+  bindPick(tp, 'data-ht', v => { state.topic = v; store.set('topic', v); renderHome(); });
+  $('#hEmoji').textContent = t.emoji; $('#hName').textContent = t.name; $('#hInfo').textContent = `${t.grade}-сынып · ${subjName(t.subject)}`;
   const list = HOME.filter(h => !h.need || h.need(t));
   if (!list.find(h => h.id === homeGame)) homeGame = 'build';
-  $('#homeGames').innerHTML = list.map(h => `<button class="hg" style="--c:${h.c}" data-hg="${h.id}" aria-pressed="${h.id === homeGame}"><b>${h.e} ${h.name}</b><small>${h.hint}</small></button>`).join('');
+  $('#homeGames').innerHTML = list.map(h => `<button class="step-g hg" style="--c:${h.c};--cs:${h.cs}" data-hg="${h.id}" aria-pressed="${h.id === homeGame}"><span class="e">${h.e}</span><b>${h.name}</b><small>${h.hint}</small></button>`).join('');
   $$('#homeGames [data-hg]').forEach(b => b.onclick = () => { homeGame = b.dataset.hg; renderHome(); });
   const S = $('#homeStage'); S.style.setProperty('--c', HOME.find(h => h.id === homeGame).c);
   if (homeGame === 'build') newBuild(S, t);
@@ -1223,6 +1405,156 @@ function renderHome(){
   if (homeGame === 'plan') newPlan(S, t);
   if (homeGame === 'quiz') newKviz(S, t, 1, true);
 }
+
+/* ---------- homework link (teacher → kids) ---------- */
+const b64u = {
+  enc(bytes){ let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+  dec(str){ const s = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); }
+};
+async function packTask(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  if (typeof CompressionStream !== 'undefined') {
+    try { const z = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); return 'z' + b64u.enc(z); } catch(e){}
+  }
+  return 'j' + b64u.enc(bytes);
+}
+async function unpackTask(p){
+  const bytes = b64u.dec(p.slice(1));
+  let out = bytes;
+  if (p[0] === 'z') out = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(out));
+}
+async function makeTaskLink(t){
+  const { mine:_m, ...rest } = t;
+  const topicRef = t.mine ? rest : t.id;
+  const obj = { v:1, t:topicRef, c:classList(), r:store.get('resUrl', '') };
+  return siteBase() + '#bala/' + await packTask(obj);
+}
+async function openAssign(t){
+  const m = $('#assignModal'), body = $('#amBody'); m.hidden = false;
+  body.innerHTML = '<p class="note">Сілтеме дайындалып жатыр…</p>';
+  const link = await makeTaskLink(t);
+  const names = classList().length, res = !!store.get('resUrl', '');
+  store.set('lastAssign', { name: t.name, link });
+  const wa = 'https://wa.me/?text=' + encodeURIComponent(`Үйге тапсырма: ${t.emoji} ${t.name}\n${link}`);
+  body.innerHTML = `<p><b>${esc(t.emoji)} ${esc(t.name)}</b><br><span class="note">${esc(topicInfo(t))}</span></p>
+    <div class="linkbox" id="amLink">${esc(link)}</div>
+    <div class="actions"><button class="btn" id="amCopy">📋 Сілтемені көшіру</button><a class="btn sun" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp-қа жіберу</a><span class="note" id="amMsg"></span></div>
+    <div class="qr" id="amQr" hidden></div>
+    <div class="${names ? 'okmsg' : 'warn'}">${names ? `Сілтемеде ${names} оқушының есімі бар: бала өз атын тізімнен таңдайды. Сілтемені тек сынып чатына жіберіңіз.` : 'Сынып тізімі жоқ: бала атын өзі жазады. Тізімді «Мұғалімге → Сынып тізімі» бөлімінде енгізуге болады.'}</div>
+    <div class="${res ? 'okmsg' : 'warn'}">${res ? 'Нәтижелер сіздің Google кестеңізге келеді. Оларды «Мұғалімге → Нәтижелер» бөлімінен көресіз.' : 'Нәтижелер кестесі әлі бапталмаған: бала нәтижесін WhatsApp арқылы жібереді. Баптау: «Мұғалімге → Нәтижелер».'}</div>`;
+  $('#amCopy').onclick = () => copy(link, $('#amMsg'), $('#amLink'));
+  if (typeof QRCode !== 'undefined' && link.length < 1800) { const q = $('#amQr'); q.hidden = false; try { new QRCode(q, { text: link, width: 220, height: 220, colorDark: '#1F2A44', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.L }); } catch(e){ q.hidden = true; } }
+  renderAssignBox();
+}
+$('#amClose').onclick = () => { $('#assignModal').hidden = true; };
+$('#assignModal').addEventListener('click', e => { if (e.target.id === 'assignModal') $('#assignModal').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#assignModal').hidden = true; });
+function renderAssignBox(){
+  const a = store.get('lastAssign', null), box = $('#assignBox'); if (!box) return;
+  box.innerHTML = a ? `<p class="note">Соңғы жіберілген тапсырма: <b>${esc(a.name)}</b></p><div class="linkbox" id="abLink">${esc(a.link)}</div><div class="actions"><button class="btn alt" id="abCopy">📋 Көшіру</button><span class="note" id="abMsg"></span></div>` : '';
+  const c = $('#abCopy'); if (c) c.onclick = () => copy(a.link, $('#abMsg'), $('#abLink'));
+}
+
+/* ---------- kid homework flow: one question per screen ---------- */
+let K = null;
+async function openTask(payload){
+  $('#homeFree').hidden = true; $('#kidNote').hidden = true; const box = $('#homeTask'); box.hidden = false; paintStars();
+  let o;
+  try { o = await unpackTask(payload); } catch(e){ box.innerHTML = '<div class="taskcard"><h2>Сілтеме ашылмады</h2><p>Мұғаліміңізден сілтемені қайта жіберуін сұраңыз.</p><a class="btn sun" href="#bala">Өзім жаттығамын →</a></div>'; return; }
+  const t = typeof o.t === 'string' ? allTopics().find(x => x.id === o.t) : norm(o.t);
+  if (!t) { box.innerHTML = '<div class="taskcard"><h2>Тақырып табылмады</h2><p>Сайттың жаңа нұсқасын ашыңыз немесе мұғалімнен сілтемені қайта сұраңыз.</p></div>'; return; }
+  K = { t, names: Array.isArray(o.c) ? o.c.filter(Boolean).slice(0, 40) : [], r: typeof o.r === 'string' && /^https:\/\/script\.google(usercontent)?\.com\//.test(o.r) ? o.r : '', name: store.get('kidName', ''), steps: [], i: -1, score: 0, errors: [] };
+  $('#helloT').textContent = 'Үйге тапсырма'; $('#helloS').textContent = `${t.emoji} ${t.name} · ${t.grade}-сынып · ${subjName(t.subject)}`;
+  drawTaskStart();
+}
+function drawTaskStart(){
+  const box = $('#homeTask'), t = K.t;
+  const pick = K.names.length ? `<div class="names">${K.names.map(n => `<button data-nm="${esc(n)}" aria-pressed="${n === K.name}">${esc(n)}</button>`).join('')}</div>`
+    : `<input type="text" id="kName" maxlength="30" placeholder="Есімің" value="${esc(K.name)}" style="font-size:20px;padding:12px 14px">`;
+  box.innerHTML = `<div class="taskcard"><h2>${esc(t.emoji)} ${esc(t.name)}</h2>
+    <p class="note" style="font-size:16px">10 шақты қысқа тапсырма. Әр сұраққа мұқият жауап бер. Соңында нәтижеңді мұғаліміңе жібересің.</p>
+    <b>Сен кімсің?</b>${pick}
+    <button class="btn sun big" id="kGo" ${K.name ? '' : 'disabled'}>Бастау →</button></div>`;
+  $$('[data-nm]', box).forEach(b => b.onclick = () => { K.name = b.dataset.nm; store.set('kidName', K.name); drawTaskStart(); });
+  const inp = $('#kName', box); if (inp) inp.oninput = () => { K.name = inp.value.trim(); store.set('kidName', K.name); $('#kGo').disabled = !K.name; };
+  $('#kGo').onclick = () => { buildSteps(); K.i = 0; drawStep(); };
+}
+function buildSteps(){
+  const t = K.t, steps = [];
+  const sents = []; const seen = new Set();
+  t.ok.map(o => o.s).concat(t.bad.map(b => b.fix)).forEach(s => { const n = s.split(' ').length; if (n >= 3 && n <= 8 && !seen.has(s)) { seen.add(s); sents.push(s); } });
+  shuffle(sents).slice(0, 3).forEach(s => steps.push({k:'build', s}));
+  const authored = shuffle(t.bad).slice(0, 2), autos = shuffle(P(t).bad.filter(b => b.auto)).slice(0, 1);
+  authored.concat(autos).forEach(b => steps.push({k:'pick', b, opts: shuffle([b.fix, b.s])}));
+  if (t.text.plan.length >= 3) steps.push({k:'plan'});
+  shuffle(P(t).quiz).slice(0, steps.length >= 7 ? 3 : 4).forEach(q => steps.push({k:'quiz', q, opts: shuffle([q.right].concat(q.wrong))}));
+  K.steps = steps; K.score = 0; K.errors = []; K.sent = false;
+}
+function stepShell(inner){
+  const n = K.steps.length, i = K.i;
+  return `<div class="taskcard"><div class="stage-head"><span class="count">${i + 1} / ${n}</span><span class="stars" style="margin-left:auto;font-size:16px">✓ ${K.score}</span></div>
+    <div class="prog"><i style="width:${Math.round(i / n * 100)}%"></i></div><div class="kstage">${inner}</div></div>`;
+}
+function nextBtn(){ return `<div class="actions"><button class="btn big" id="kNext">${K.i === K.steps.length - 1 ? 'Нәтижені көру' : 'Келесі →'}</button></div>`; }
+function bindNext(){ const b = $('#kNext'); if (b) b.onclick = () => { K.i++; if (K.i >= K.steps.length) drawTaskEnd(); else drawStep(); }; }
+function drawStep(){
+  const st = K.steps[K.i], box = $('#homeTask'), t = K.t;
+  if (st.k === 'build') {
+    if (!st.toks) { st.toks = st.s.split(' '); let o = shuffle(st.toks.map((w, i) => i)), n = 0; while (o.every((v, i) => v === i) && n++ < 10) o = shuffle(o); st.order = o; st.picked = []; st.miss = false; st.ok = false; }
+    const full = st.picked.length === st.toks.length, wrong = full && !st.ok;
+    box.innerHTML = stepShell(`<h3>🧩 Сөздерден сөйлем құра</h3><div class="task">Сөздерді дұрыс ретімен бас. Қате бассаң, сөзді қайта басып алып таста.</div>
+      <div class="slots ${st.ok ? 'ok' : wrong ? 'no' : ''}">${st.picked.map((k, j) => `<button class="wb in" data-rm="${j}" ${st.ok ? 'disabled' : ''}>${esc(st.toks[k])}</button>`).join('') || '<span class="note">Мұнда сөйлем құралады</span>'}</div>
+      <div class="pool">${st.order.map(k => `<button class="wb" data-k="${k}" ${st.picked.includes(k) || st.ok ? 'disabled' : ''}>${esc(st.toks[k])}</button>`).join('')}</div>
+      ${wrong ? '<div class="bub sun" style="font-size:.75em">Сөздердің орны дұрыс емес. Тағы ойланып көр!</div>' : ''}${st.miss && !st.ok ? '<div class="actions"><button class="btn alt" id="kHelp">💡 Дұрыс жауабын көру</button></div>' : ''}${st.ok ? nextBtn() : ''}`);
+    $$('[data-k]', box).forEach(b => b.onclick = () => { st.picked.push(+b.dataset.k); if (st.picked.length === st.toks.length) { if (st.picked.map(k => st.toks[k]).join(' ') === st.s) { st.ok = true; if (!st.miss) { K.score++; addStar(); } else K.errors.push('tartip'); } else st.miss = true; } drawStep(); if (st.ok) cheer($('.taskcard'), 'Дұрыс!'); });
+    $$('[data-rm]', box).forEach(b => b.onclick = () => { st.picked.splice(+b.dataset.rm, 1); drawStep(); });
+    const hp = $('#kHelp', box); if (hp) hp.onclick = () => { st.picked = st.toks.map((w, i) => i); st.ok = true; K.errors.push('tartip'); drawStep(); };
+  }
+  if (st.k === 'pick' || st.k === 'quiz') {
+    const right = st.k === 'pick' ? st.b.fix : st.q.right;
+    const title = st.k === 'pick' ? '✅ Қай сөйлем дұрыс жазылған?' : '⭐ ' + esc(st.q.q);
+    box.innerHTML = stepShell(`<h3>${title}</h3>${st.k === 'quiz' ? `<div class="kind">${esc(st.q.kind)}</div>` : ''}
+      <div class="opts">${st.opts.map((o, i) => { let c = ''; if (st.picked !== undefined) { if (o === right) c = ' right'; else if (i === st.picked) c = ' wrong'; } return `<button class="opt${c}" data-o="${i}" ${st.picked !== undefined ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>
+      ${st.picked !== undefined ? (st.k === 'pick' && st.b.why ? `<div class="bub ai" style="font-size:.72em">${esc(st.b.why)}</div>` : '') + nextBtn() : ''}`);
+    $$('[data-o]', box).forEach(b => b.onclick = () => { st.picked = +b.dataset.o; const ok = st.opts[st.picked] === right; if (ok) { K.score++; addStar(); } else K.errors.push(st.k === 'pick' ? st.b.type : (st.q.auto ? 'belgi' : 'matin')); drawStep(); if (ok) cheer($('.taskcard'), 'Дұрыс!'); });
+  }
+  if (st.k === 'plan') {
+    const tx = t.text; if (!st.order) { st.order = shuffle(tx.plan.map((p, i) => i)); st.got = []; st.miss = false; }
+    const done = st.got.length === tx.plan.length;
+    box.innerHTML = stepShell(`<h3>📋 Жоспарды ретте</h3><div class="story" style="font-size:.85em"><h3>${esc(tx.title)}</h3>${esc(tx.body)}</div>
+      <div class="task">${done ? 'Жарайсың! Енді жоспарға қарап, мәтінді ата-анаңа өз сөзіңмен айтып бер.' : 'Мәтінді оқы. Жоспардың бөліктерін ретімен бас.'}</div>
+      <div class="ordered">${st.got.map((k, j) => `<div>${j + 1}. ${esc(tx.plan[k])}</div>`).join('')}</div>
+      ${done ? nextBtn() : `<div class="opts">${st.order.filter(k => !st.got.includes(k)).map(k => `<button class="opt${st.wrong === k ? ' wrong' : ''}" data-p="${k}">${esc(tx.plan[k])}</button>`).join('')}</div>`}`);
+    $$('[data-p]', box).forEach(b => b.onclick = () => { const k = +b.dataset.p; if (k === st.got.length) { st.got.push(k); st.wrong = null; if (st.got.length === tx.plan.length) { if (!st.miss) { K.score++; addStar(); } else K.errors.push('matin'); drawStep(); cheer($('.taskcard'), 'Дұрыс!'); return; } } else { st.wrong = k; st.miss = true; } drawStep(); });
+  }
+  bindNext();
+  window.scrollTo(0, $('#homeTask').offsetTop - 70);
+}
+function drawTaskEnd(){
+  const box = $('#homeTask'), n = K.steps.length, pct = Math.round(K.score / n * 100);
+  const msg = pct >= 85 ? 'Керемет! Сен бәрін білесің!' : pct >= 60 ? 'Жарайсың! Тағы аздап жаттықсаң, тамаша болады.' : 'Жақсы бастама! Қателеріңмен тағы бір жаттығып көр.';
+  box.innerHTML = `<div class="taskcard"><div class="prog"><i style="width:100%"></i></div>
+    <div class="big-score">${K.score} / ${n}</div><p style="text-align:center;font-size:20px;font-weight:900">${esc(msg)}</p>
+    <div class="actions center"><button class="btn sun big" id="kSend">📤 Мұғалімге жіберу</button></div>
+    <p class="note center" id="kSendMsg"></p>
+    <div class="actions center"><button class="btn alt" id="kAgain">↻ Қайта орындау</button><a class="btn alt" href="#bala">Өзім жаттығамын →</a></div></div>`;
+  cheer($('.taskcard'), 'Жарайсың!');
+  const errs = [...new Set(K.errors)].map(e => SHORT[e] || (e === 'matin' ? 'мәтін' : e)).join(', ');
+  const data = { name: K.name, grade: K.t.grade, subject: subjName(K.t.subject), topic: K.t.name, score: K.score, total: n, errors: errs };
+  $('#kSend').onclick = () => {
+    if (K.sent) { $('#kSendMsg').textContent = 'Нәтиже бұрын жіберілген ✓'; return; }
+    if (K.r) {
+      $('#kSend').disabled = true; $('#kSendMsg').textContent = 'Жіберіліп жатыр…';
+      fetch(K.r, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        .then(() => { K.sent = true; $('#kSendMsg').textContent = 'Жіберілді ✓ Мұғалімің нәтижеңді көреді.'; })
+        .catch(() => { $('#kSend').disabled = false; $('#kSendMsg').innerHTML = 'Интернет жоқ сияқты. Қайта басып көр немесе <a href="' + esc(waLink(data)) + '" target="_blank" rel="noopener">WhatsApp арқылы жібер</a>.'; });
+    } else { window.open(waLink(data), '_blank', 'noopener'); K.sent = true; $('#kSendMsg').textContent = 'WhatsApp ашылды: хабарламаны мұғаліміңе жібер.'; }
+  };
+  $('#kAgain').onclick = () => { buildSteps(); K.i = 0; drawStep(); };
+}
+function waLink(d){ return 'https://wa.me/?text=' + encodeURIComponent(`AI-TIL · ${d.name}\n${d.topic} (${d.grade}-сынып, ${d.subject})\nНәтиже: ${d.score}/${d.total}` + (d.errors ? `\nҚате: ${d.errors}` : '')); }
+
 function hhead(title, extra=''){ return `<div class="stage-head"><h2>${title}</h2>${extra}</div>`; }
 function endScreen(S, title, msg, again){
   S.innerHTML = hhead(title) + `<div class="bub ai">${esc(msg)}</div><div class="actions"><button class="btn sun big" id="hAgain">↻ Тағы ойнау</button></div>`;
@@ -1248,7 +1580,7 @@ function drawBuild(S, t, g){
     `<div class="task">Сөздерді дұрыс ретімен бас. Қате бассаң, сөзді қайта басып алып таста.</div>
      <div class="slots ${g.state === 'ok' ? 'ok' : g.state === 'no' ? 'no' : ''}">${g.picked.map((k, j) => `<button class="wb in" data-rm="${j}" ${g.state === 'ok' ? 'disabled' : ''}>${esc(g.toks[k])}</button>`).join('') || '<span class="note">Мұнда сөйлем құралады</span>'}</div>
      <div class="pool">${g.order.map(k => `<button class="wb" data-k="${k}" ${g.picked.includes(k) || g.state === 'ok' ? 'disabled' : ''}>${esc(g.toks[k])}</button>`).join('')}</div>
-     ${g.state === 'no' ? '<div class="bub sun" style="font-size:.7em">Сөздердің орны дұрыс емес. Тағы ойланып көр!</div>' : ''}
+     ${g.state === 'no' ? '<div class="bub sun" style="font-size:.7em">Сөздердің орны дұрыс емес. Тағы ойланып көр!</div>' : ''}${g.miss && g.state !== 'ok' ? '<div class="actions"><button class="btn alt" id="bHelp">💡 Дұрыс жауабын көру</button></div>' : ''}
      ${g.state === 'ok' ? `<div class="actions"><button class="btn big" id="bNext">${g.i === g.list.length - 1 ? 'Нәтиже' : 'Келесі →'}</button></div>` : ''}`;
   $$('[data-k]', S).forEach(b => b.onclick = () => {
     g.picked.push(+b.dataset.k); g.state = null;
@@ -1260,11 +1592,12 @@ function drawBuild(S, t, g){
     drawBuild(S, t, g);
   });
   $$('[data-rm]', S).forEach(b => b.onclick = () => { g.picked.splice(+b.dataset.rm, 1); g.state = null; drawBuild(S, t, g); });
+  const bh = $('#bHelp', S); if (bh) bh.onclick = () => { g.picked = g.toks.map((w, i) => i); g.state = 'ok'; drawBuild(S, t, g); };
   const nx = $('#bNext', S); if (nx) nx.onclick = () => { if (g.i === g.list.length - 1) endScreen(S, '🧩 Сөйлем құрастыр', `${g.list.length} сөйлемнің ${g.right}-ін бірінші рет-ақ дұрыс құрастырдың!`, () => newBuild(S, t)); else { g.i++; nextBuild(S, t, g); } };
 }
 /* 2. pick the correctly written sentence */
 function newPick(S, t){
-  const g = { list: shuffle(t.bad).slice(0, 5).map(b => ({...b, opts: shuffle([b.fix, b.s])})), i:0, right:0, picked:null };
+  const g = { list: shuffle(t.bad).slice(0, 3).concat(shuffle(P(t).bad.filter(b => b.auto)).slice(0, 2)).map(b => ({...b, opts: shuffle([b.fix, b.s])})), i:0, right:0, picked:null };
   if (!g.list.length) { S.innerHTML = hhead('Дұрысын таңда') + '<p>Бұл тақырыпта тапсырма жоқ.</p>'; return; }
   drawPick(S, t, g);
 }
@@ -1328,30 +1661,35 @@ function copy(text, msgEl, srcEl){
   try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
 }
 $('#gTypes').innerHTML = ERR.slice(0, 5).map(e => `<label><input type="checkbox" value="${e.id}" ${['zhalgau','tartip','belgi'].includes(e.id) ? 'checked' : ''}> ${esc(e.name)}</label>`).join('');
-if (!$('#gSubj')) {
-  const f = document.createElement('div'); f.className = 'field';
-  f.innerHTML = `<label for="gSubj">Пән</label><select id="gSubj">${SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>`;
-  $('#gGrade').closest('.grid2').appendChild(f);
-  $('#gGrade').closest('.grid2').style.gridTemplateColumns = '2fr 1fr 1fr';
+function paintGenSegs(){
+  const gs = $('#gGradeSeg'), ss = $('#gSubjSeg');
+  gs.style.setProperty('--c', 'var(--grape)'); ss.style.setProperty('--c', 'var(--coral)');
+  gs.innerHTML = segHTML([2,3,4].map(g => [g, `${g}-сынып`]), $('#gGrade').value, 'data-gg');
+  ss.innerHTML = segHTML(SUBJECTS.map(s => [s.id, `${s.emoji} ${s.name}`]), $('#gSubj').value, 'data-gsb');
+  bindPick(gs, 'data-gg', v => { $('#gGrade').value = v; paintGenSegs(); paintPrompt(); });
+  bindPick(ss, 'data-gsb', v => { $('#gSubj').value = v; paintGenSegs(); paintPrompt(); });
 }
-const SCHEMA = '{"name":"тақырып","emoji":"бір эмодзи","talk":[{"q":"сұрақ","lvl":1}],"ok":[{"s":"дұрыс сөйлем","lvl":1}],"bad":[{"s":"қате сөйлем","fix":"дұрыс нұсқасы","why":"қысқа түсіндірме","lvl":1,"type":"bas"}],"text":{"title":"мәтін атауы","body":"5–6 сөйлемнен тұратын мәтін","plan":["жоспардың 1-тармағы","2-тармағы","3-тармағы"],"keys":["тірек сөз"],"qs":[{"q":"сұрақ","a":"қысқа жауап","lvl":1}],"feel":{"q":"кейіпкер қандай күйде болды?","a":"joy"}},"words":[{"w":"сөз","e":"эмодзи"}],"quiz":[{"kind":"тапсырма түрі","q":"сұрақ","right":"дұрыс жауап","wrong":["қате жауап","қате жауап"],"lvl":1}]}';
+const TEXTLEN = { 2:'5–6 сөйлем (35–45 сөз)', 3:'6–7 сөйлем (45–60 сөз)', 4:'8–9 сөйлем (60–80 сөз)' };
+const SCHEMA = '{"name":"тақырып","emoji":"бір эмодзи","rule":"тақырыптың ережесі, 1–2 сөйлем","talk":[{"q":"сұрақ","lvl":1}],"ok":[{"s":"дұрыс сөйлем","lvl":1}],"bad":[{"s":"қате сөйлем","fix":"дұрыс нұсқасы","why":"қысқа түсіндірме","lvl":1,"type":"bas"}],"text":{"title":"мәтін атауы","body":"мәтін","plan":["жоспардың 1-тармағы","2-тармағы","3-тармағы"],"keys":["тірек сөз"],"qs":[{"q":"сұрақ","a":"қысқа жауап","lvl":1}],"feel":{"q":"кейіпкер қандай күйде болды?","a":"joy"}},"words":[{"w":"сөз","e":"эмодзи"}],"quiz":[{"kind":"тапсырма түрі","q":"сұрақ","right":"дұрыс жауап","wrong":["қате жауап","қате жауап"],"lvl":1}]}';
 function genPrompt(){
   const name = $('#gName').value.trim() || '[тақырып атауы]', gr = $('#gGrade').value, sub = subjName($('#gSubj').value), rule = $('#gRule').value.trim();
   const types = $$('#gTypes input:checked').map(i => `${ERRNAME[i.value]} (${i.value})`);
-  return `Сен ${gr}-сынып «${sub}» пәні мұғаліміне сабақ материалын дайындайсың. Тақырып: «${name}».` + (rule ? `\nТақырыптың ережесі немесе мазмұны: ${rule}` : '') + `
+  return `Сен ${gr}-сынып «${sub}» пәні мұғаліміне сабақ материалын дайындайсың. Тақырып: «${name}».` + (rule ? `\nОқулықтағы ереже: ${rule}` : '') + `
 Талаптар:
 - Барлық мәтін қазақ тілінде, емлесі дұрыс, ${gr}-сынып оқушысына түсінікті болсын.
+- "rule" – тақырыптың ережесі, оқулықтағыдай қысқа (1–2 сөйлем).${rule ? ' Жоғарыдағы ережеге сүйен.' : ''}
 - Әр тапсырмаға деңгей жаз: "lvl": 1 – жеңіл, 2 – орташа, 3 – күрделі. Деңгейлерге шамамен тең бөл.
-- Қате сөйлемдерде мына қателер болсын: ${types.length ? types.join(', ') : 'сөздердің байланысы (zhalgau)'}. Әр қате сөйлемге "type" жаз: bas, belgi, zhalgau, tartip немесе emle.
-- Мәтін бойынша мазмұндама жоспарын (3 тармақ) және 5 тірек сөз жаз.
+- "ok" – қатесіз сөйлемдер: бас әріппен басталып, соңында тыныс белгісі тұрсын.
+- "bad" – әр сөйлемде бір ғана қате болсын: ${types.length ? types.join(', ') : 'сөздердің байланысы (zhalgau)'}. "fix" – сол сөйлемнің дұрыс нұсқасы, "type" – bas, belgi, zhalgau, tartip немесе emle.
+- "text.body" – ${TEXTLEN[gr] || TEXTLEN[3]} тұратын өз мәтінің (оқулықтан көшірме емес). Оған мазмұндама жоспарын (3–4 тармақ) және 5–6 тірек сөз жаз.
 - Мақалдар тек халыққа белгілі қазақ мақалдары болсын. Сенімді болмасаң, мақалдың орнына «Қай сөйлем дұрыс?» сұрағын жаз.
 - Нақты адамдардың жеке деректерін жазба.
 Тек бір JSON нысанын қайтар, басқа ештеңе жазба. Құрылымы:
 ${SCHEMA}
-Сандар: talk – 6, ok – 6, bad – 6, text.qs – 6, words – 9, quiz – 6. "feel.a" мәні: joy, sad, angry немесе wow.`;
+Сандар: talk – 9, ok – 9, bad – 9, text.qs – 6, words – 9, quiz – 9. "feel.a" мәні: joy, sad, angry немесе wow.`;
 }
 function paintPrompt(){ $('#gOut').textContent = genPrompt(); }
-['gName','gGrade','gRule','gSubj'].forEach(id => $('#' + id).addEventListener('input', paintPrompt));
+['gName','gRule'].forEach(id => $('#' + id).addEventListener('input', paintPrompt));
 $('#gTypes').addEventListener('change', paintPrompt);
 $('#gCopy').onclick = () => { if (!$('#gName').value.trim()) { $('#gMsg').textContent = 'Алдымен тақырып атауын жазыңыз.'; $('#gName').focus(); return; } copy(genPrompt(), $('#gMsg'), $('#gOut')); };
 
@@ -1378,11 +1716,11 @@ function preview(t, source){
    <p class="note">Қате тапсаңыз, жоғарыдағы жауаптың ішінде түзетіп, «Тексеру» батырмасын қайта басыңыз.</p>
    <div class="actions"><button class="btn sun" id="gSave">④ Тексердім, сабаққа қосу</button><span class="note" id="gSaveMsg"></span></div>`;
   $('#gSave').onclick = () => {
-    const id = 'my-' + Date.now(); const tt = {...t, id, mine:true, grade: +$('#gGrade').value};
+    const id = 'my-' + Date.now(); const tt = {...t, id, mine:true, grade: +$('#gGrade').value}; POOL.delete(tt);
     mine.push(tt); saveMine();
     state.subject = tt.subject; state.grade = tt.grade; store.set('grade', tt.grade); state.topic = id; store.set('subject', tt.subject); store.set('topic', id);
     $('#gSaveMsg').innerHTML = `«${esc(tt.name)}» сабаққа қосылды. <a href="#sabaq">Сабақта ашу →</a>`;
-    renderMine();
+    renderMine(); renderAllList();
   };
 }
 $('#gCheck').onclick = () => {
@@ -1443,20 +1781,36 @@ function paintErr(){
 }
 ['eA','eB','eN'].forEach(id => $('#' + id).addEventListener('input', () => { const d = errData(); d[{eA:'a', eB:'b', eN:'n'}[id]] = $('#' + id).value; store.set('err', d); renderErr(); $('#' + id).focus(); }));
 
-/* ---------- teacher: my topics & share ---------- */
+/* ---------- teacher: topics (show/hide, mine, share) ---------- */
 function saveMine(){ store.set('topics', mine.map(({mine:_m, ...r}) => r)); }
+let mGrade = null;
+function renderAllList(){
+  const grades = [...new Set(allTopics().map(t => t.grade))].sort();
+  if (!grades.includes(mGrade)) mGrade = grades.includes(state.grade) ? state.grade : grades[0];
+  const gs = $('#mGradeSeg'); gs.style.setProperty('--c', 'var(--grape)');
+  gs.innerHTML = segHTML(grades.map(g => [g, `${g}-сынып`]), mGrade, 'data-mg');
+  bindPick(gs, 'data-mg', v => { mGrade = +v; renderAllList(); });
+  const box = $('#allList');
+  box.innerHTML = SUBJECTS.map(s => {
+    const ts = allTopics().filter(t => t.grade === mGrade && t.subject === s.id);
+    if (!ts.length) return '';
+    return `<div class="grp">${s.emoji} ${s.name}</div>` + ts.map(t => { const off = hidden.has(t.id); return `<div class="trow${off ? ' off' : ''}"><b>${esc(t.emoji)} ${esc(t.name)}${t.mine ? ' <span class="note">· менікі</span>' : ''}</b><button class="btn alt" data-vis="${esc(t.id)}">${off ? '👁 Көрсету' : '🙈 Жасыру'}</button></div>`; }).join('');
+  }).join('');
+  $$('[data-vis]', box).forEach(b => b.onclick = () => { const id = b.dataset.vis; if (hidden.has(id)) hidden.delete(id); else hidden.add(id); store.set('hidden', [...hidden]); renderAllList(); });
+}
 function renderMine(){
   const box = $('#mineList');
-  if (!mine.length) { box.innerHTML = '<p class="note">ЖИ-мен жасаған тақырыптарыңыз осында шығады. Олар осы браузерде сақталады.</p>'; return; }
-  box.innerHTML = mine.map(t => `<div class="mine-row"><b>${esc(t.emoji)} ${esc(t.name)} <span class="note">· ${esc(subjName(t.subject))}</span></b><button class="btn alt" data-op="${esc(t.id)}">Ашу</button><button class="btn alt" data-sh="${esc(t.id)}">Бөлісу</button><button class="btn alt" data-del="${esc(t.id)}">Өшіру</button></div>`).join('');
-  $$('[data-op]', box).forEach(b => b.onclick = () => { const t = mine.find(x => x.id === b.dataset.op); state.subject = t.subject; state.topic = t.id; location.hash = '#sabaq'; });
+  if (!mine.length) { box.innerHTML = '<p class="note">ЖИ-мен жасаған тақырыптарыңыз осында шығады. Олар «Сабақта» мен «Үйде» бөлімдерінде де көрінеді.</p>'; return; }
+  box.innerHTML = mine.map(t => `<div class="mine-row"><b>${esc(t.emoji)} ${esc(t.name)} <span class="note">· ${t.grade}-сынып · ${esc(subjName(t.subject))}</span></b><button class="btn alt" data-op="${esc(t.id)}">Ашу</button><button class="btn alt" data-as="${esc(t.id)}">📲 Үйге</button><button class="btn alt" data-sh="${esc(t.id)}">Бөлісу</button><button class="btn alt" data-del="${esc(t.id)}">🗑 Өшіру</button></div>`).join('');
+  $$('[data-op]', box).forEach(b => b.onclick = () => { const t = mine.find(x => x.id === b.dataset.op); hidden.delete(t.id); store.set('hidden', [...hidden]); state.grade = t.grade; state.subject = t.subject; state.topic = t.id; location.hash = '#sabaq'; });
+  $$('[data-as]', box).forEach(b => b.onclick = () => openAssign(mine.find(x => x.id === b.dataset.as)));
   $$('[data-sh]', box).forEach(b => b.onclick = () => {
     const t = mine.find(x => x.id === b.dataset.sh); const { id, mine:_m, ...rest } = t;
     $('#shareCode').value = 'AITIL2:' + JSON.stringify(rest);
     $('#shareMsg').textContent = `«${t.name}» коды дайын. «Кодты көшіру» батырмасын басып, әріптесіңізге WhatsApp не Telegram арқылы жіберіңіз.`;
   });
   $$('[data-del]', box).forEach(b => b.onclick = () => {
-    if (b.dataset.sure) { mine = mine.filter(t => t.id !== b.dataset.del); saveMine(); renderMine(); }
+    if (b.dataset.sure) { mine = mine.filter(t => t.id !== b.dataset.del); saveMine(); renderMine(); renderAllList(); }
     else { b.dataset.sure = '1'; b.textContent = 'Иә, өшіру'; b.classList.remove('alt'); }
   });
 }
@@ -1465,33 +1819,126 @@ $('#shareImport').onclick = () => {
   const v = $('#shareCode').value; const m = v.match(/AITIL[12]:/);
   let tp = null; if (m) { try { tp = JSON.parse(v.slice(m.index + m[0].length).trim()); } catch(e){} }
   if (!tp || !tp.name) { $('#shareMsg').textContent = 'Код толық емес. Әріптесіңізден кодты басынан аяғына дейін қайта көшіріп алыңыз.'; return; }
-  const t = {...norm(tp), id:'my-' + Date.now(), mine:true}; mine.push(t); saveMine(); renderMine();
+  const t = {...norm(tp), id:'my-' + Date.now(), mine:true}; mine.push(t); saveMine(); renderMine(); renderAllList();
   $('#shareMsg').textContent = `«${t.name}» тақырыбы қосылды. Сабақта ашпас бұрын оқып шығыңыз.`;
 };
 
 /* ---------- class list & QR ---------- */
 function lines(v){ return v.split('\n').map(s => s.trim()).filter(Boolean); }
 $('#classNbtn').onclick = () => { const n = Math.max(1, Math.min(40, +$('#classN').value || 0)); if (!+$('#classN').value) { $('#classMsg').textContent = 'Оқушы санын жазыңыз.'; return; } $('#classList').value = Array.from({length:n}, (_, i) => (i + 1) + '-оқушы').join('\n'); };
-$('#classSave').onclick = () => { const l = lines($('#classList').value); const ok = store.set('class', l); pool = []; $('#classMsg').textContent = ok ? `${l.length} оқушы сақталды.` : 'Бұл браузер сақтауға рұқсат бермеді.'; paintPickNote(); };
+$('#classSave').onclick = () => { const l = lines($('#classList').value).slice(0, 40); const ok = store.set('class', l); pool = []; $('#classMsg').textContent = ok ? `${l.length} оқушы сақталды.` : 'Бұл браузер сақтауға рұқсат бермеді.'; paintPickNote(); renderTiles(); };
 function makeQR(kid){
   let v = $('#qrLink').value.trim(); const box = $('#qrBox');
   if (!/^https?:\/\//.test(v)) { $('#qrMsg').textContent = 'Сілтеме https:// деп басталуы керек.'; return; }
   v = v.split('#')[0] + (kid ? '#bala' : '');
   if (typeof QRCode === 'undefined') { $('#qrMsg').textContent = 'QR кітапханасы жүктелмеді. Интернетті тексеріңіз.'; return; }
   box.innerHTML = ''; box.hidden = false; new QRCode(box, { text: v, width: 240, height: 240, colorDark: '#1F2A44', colorLight: '#FFFFFF' });
-  $('#qrMsg').textContent = kid ? 'Бұл QR балаларға арналған бетті ашады («Мұғалімге» бөлімі көрінбейді). Оны ата-аналар чатына жіберіңіз.' : 'QR кодты экранға шығарып, әріптестеріңізге көрсетіңіз.';
+  $('#qrMsg').textContent = kid ? 'Бұл QR балалар бетін ашады («Мұғалімге» бөлімі көрінбейді).' : 'QR кодты экранға шығарып, әріптестеріңізге көрсетіңіз.';
 }
 $('#qrGo').onclick = () => makeQR(false);
 $('#qrKid').onclick = () => makeQR(true);
 
+/* ---------- teacher: results (Google Sheets) ---------- */
+const GS_CODE = `// AI-TIL: балалардың үй тапсырмасының нәтижелері
+const KOD = 'osy-jerge-oz-kodynyzdy-jazynyz';
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName('Нәтижелер');
+  if (!sh) { sh = ss.insertSheet('Нәтижелер'); sh.appendRow(['Күні', 'Есімі', 'Сынып', 'Пән', 'Тақырып', 'Ұпай', 'Барлығы', 'Қате түрлері']); }
+  return sh;
+}
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  sheet_().appendRow([new Date(), String(d.name).slice(0, 40), d.grade, String(d.subject).slice(0, 40), String(d.topic).slice(0, 80), Number(d.score) || 0, Number(d.total) || 0, String(d.errors || '').slice(0, 120)]);
+  return ContentService.createTextOutput('ok');
+}
+function doGet(e) {
+  const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  if (!e.parameter.code || e.parameter.code !== KOD) return out({ error: 'code' });
+  const v = sheet_().getDataRange().getValues(); v.shift();
+  return out({ rows: v });
+}`;
+$('#gsCode').textContent = GS_CODE;
+$('#gsCopy').onclick = () => copy(GS_CODE, $('#gsMsg'), $('#gsCode'));
+$('#resSave').onclick = () => {
+  const u = $('#resUrl').value.trim(), c = $('#resCode').value.trim();
+  if (u && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)) { $('#resSaveMsg').textContent = 'Сілтеме https://script.google.com/macros/s/…/exec түрінде болуы керек.'; return; }
+  store.set('resUrl', u); store.set('resCode', c); $('#resSaveMsg').textContent = u ? 'Сақталды ✓ Енді «Үйге жіберу» сілтемелері нәтижені кестеңізге жібереді.' : 'Өшірілді.';
+  renderTiles();
+};
+let resRows = [];
+$('#resLoad').onclick = loadResults;
+$('#resTopic').onchange = paintResults;
+async function loadResults(){
+  const u = store.get('resUrl', ''), c = store.get('resCode', '');
+  if (!u) { $('#resMsg').textContent = 'Алдымен оң жақтағы баптауды жасаңыз.'; return; }
+  $('#resMsg').textContent = 'Жүктеліп жатыр…';
+  try {
+    const r = await fetch(u + '?code=' + encodeURIComponent(c)); const d = await r.json();
+    if (d.error) { $('#resMsg').textContent = 'Құпия сөз дұрыс емес.'; return; }
+    resRows = (d.rows || []).map(x => ({ when: new Date(x[0]), name: String(x[1]), grade: x[2], subject: String(x[3]), topic: String(x[4]), score: +x[5] || 0, total: +x[6] || 0, errors: String(x[7] || '') })).filter(x => x.name);
+    $('#resMsg').textContent = `${resRows.length} жұмыс жүктелді.`;
+    const topics = [...new Set(resRows.map(x => x.topic))];
+    $('#resTopic').innerHTML = '<option value="">Барлық тақырып</option>' + topics.map(t => `<option>${esc(t)}</option>`).join('');
+    paintResults();
+  } catch(e){ $('#resMsg').textContent = 'Кесте ашылмады. Интернетті және сілтемені тексеріңіз.'; }
+}
+function pctBadge(p){ return `<span class="pct ${p >= 85 ? 'hi' : p >= 60 ? 'mid' : 'lo'}">${p}%</span>`; }
+function paintResults(){
+  const f = $('#resTopic').value, rows = resRows.filter(x => !f || x.topic === f);
+  if (!rows.length) { $('#resSum').innerHTML = '<p class="note">Әзірге нәтиже жоқ.</p>'; $('#resTable').innerHTML = ''; return; }
+  const P2 = x => x.total ? Math.round(x.score / x.total * 100) : 0;
+  const avg = Math.round(rows.reduce((s, x) => s + P2(x), 0) / rows.length);
+  const kids = {}; rows.forEach(x => { (kids[x.name] = kids[x.name] || []).push(x); });
+  const errs = {}; rows.forEach(x => x.errors.split(',').map(s => s.trim()).filter(Boolean).forEach(e => errs[e] = (errs[e] || 0) + 1));
+  const emax = Math.max(1, ...Object.values(errs));
+  $('#resSum').innerHTML = `<div class="kpis"><div class="kpi"><b>${rows.length}</b><span>орындалған жұмыс</span></div><div class="kpi"><b>${Object.keys(kids).length}</b><span>оқушы</span></div><div class="kpi"><b>${avg}%</b><span>орташа нәтиже</span></div></div>
+    ${Object.keys(errs).length ? `<h3 style="margin-top:12px">Жиі кездескен қате</h3><div class="chart">${Object.entries(errs).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="crow"><span>${esc(k)}</span><div class="cbars"><div class="cbar b" style="width:${Math.max(6, v / emax * 100)}%">${v}</div></div></div>`).join('')}</div>` : ''}`;
+  $('#resTable').innerHTML = `<table><thead><tr><th>Оқушы</th><th>Жұмыс</th><th>Орташа</th><th>Соңғы тақырып</th><th>Соңғы нәтиже</th></tr></thead><tbody>${Object.entries(kids).sort((a, b) => a[0].localeCompare(b[0], 'kk')).map(([n, xs]) => { xs.sort((a, b) => b.when - a.when); const a = Math.round(xs.reduce((s, x) => s + P2(x), 0) / xs.length); return `<tr><td>${esc(n)}</td><td>${xs.length}</td><td>${pctBadge(a)}</td><td>${esc(xs[0].topic)}</td><td>${xs[0].score}/${xs[0].total}</td></tr>`; }).join('')}</tbody></table>`;
+}
+
+/* ---------- teacher: tiles ---------- */
+const TOOLS = [
+  {id:'gen', e:'✨', name:'Жаңа тақырып', sub:'ЖИ-мен', title:'ЖИ-мен жаңа тақырып жасау', desc:'Тақырыпты жазыңыз — ЖИ тапсырма ұсынады — сіз тексересіз — ол 5 ойынға айналады',
+   steps:[['Тақырыпты жаз','атауы, сыныбы, пәні'],['Промптты көшір','бір батырма'],['ЖИ-ге қой','ChatGPT, Gemini, Claude'],['Жауапты осында қой','тексеріп, сабаққа қос']]},
+  {id:'err', e:'📊', name:'Қате талдау', sub:'БЖБ, АБ', title:'Жазба жұмыстағы қателерді талдау', desc:'Екі жұмысты салыстырып, қай қатеге қай ойынды беру керегін көріңіз',
+   steps:[['Жұмыстың атын жаз','мысалы: АБ №1'],['Қате санын енгіз','әр қате түріне'],['Диаграмма шығады','екі жұмыс қатар'],['Ұсынысты аш','ойын бірден ашылады']]},
+  {id:'res', e:'📈', name:'Нәтижелер', sub: () => store.get('resUrl', '') ? 'кесте қосулы' : 'бапталмаған', title:'Балалардың үй тапсырмасының нәтижелері', desc:'Балалар тіркелмейді: атын таңдап, «Жіберу» басады — нәтиже сіздің Google кестеңізге түседі',
+   steps:[['Бір рет баптау','Google кесте + код'],['Тапсырма жібер','«📲 Үйге жіберу»'],['Балалар орындайды','атын таңдап, «Жіберу»'],['Осында көр','кім, неше ұпай, қай қате']]},
+  {id:'print', e:'📄', name:'Карточкалар', sub:'басып шығару', title:'Басып шығаратын карточкалар', desc:'Интерактивті тақтасы немесе интернеті жоқ сыныпқа',
+   steps:[['PDF жүкте','9 бет, A4'],['Басып шығар','бір жағына'],['Қиып ал','✂ сызығы бойымен'],['Өз тақырыбыңа жаса','әр беттегі промптпен']]},
+  {id:'topics', e:'📚', name:'Тақырыптар', sub:'жасыру, менікі', title:'Тақырыптарды реттеу', desc:'Керек емес тақырыпты жасырыңыз, өз тақырыптарыңызды бөлісіңіз',
+   steps:[['Сыныпты таңда','2, 3, 4-сынып'],['Керек емесін жасыр','қайтаруға болады'],['Өз тақырыбыңды бөліс','код арқылы'],['Әріптестің кодын қос','бір батырма']]},
+  {id:'class', e:'👥', name:'Сынып тізімі', sub: () => classList().length ? classList().length + ' оқушы' : 'бос', title:'Сынып тізімі', desc:'«Кімнен сұраймыз?» құралына және балалардың үй тапсырмасына',
+   steps:[['Есімдерді жаз','әр жолға біреу'],['Сақта','осы компьютерде'],['Сабақта','«Кімнен сұраймыз?»'],['Үй тапсырмасында','бала атын таңдайды']]},
+  {id:'share', e:'📲', name:'Тарату', sub:'QR, сілтеме', title:'Тарату: балаларға және әріптестерге', desc:'Үй тапсырмасының сілтемесі мен сайттың QR коды',
+   steps:[['Тақырыпты аш','«Сабақта» бөлімінде'],['«Үйге жіберу»','сілтеме мен QR'],['Чатқа жібер','ата-аналарға'],['Әріптестерге QR','әдістемелік кеңесте']]}
+];
+let tool = store.get('tool', 'gen');
+function renderTiles(){
+  if (!TOOLS.find(x => x.id === tool)) tool = 'gen';
+  $('#tiles').innerHTML = TOOLS.map(x => `<button class="tile" role="tab" data-tool="${x.id}" aria-selected="${x.id === tool}"><span>${x.e}</span><div><b>${x.name}</b><small>${typeof x.sub === 'function' ? x.sub() : x.sub}</small></div></button>`).join('');
+  $$('#tiles [data-tool]').forEach(b => b.onclick = () => { tool = b.dataset.tool; store.set('tool', tool); renderTiles(); });
+  const T = TOOLS.find(x => x.id === tool), C = [['#2F8FEA','#E2F0FF'],['#7C5CE6','#ECE6FF'],['#C98A00','#FFF1C7'],['#1FA866','#DCF5E8']];
+  $('#tbEmoji').textContent = T.e; $('#tbName').textContent = T.title; $('#tbSub').textContent = T.desc;
+  $('#tbSteps').innerHTML = T.steps.map(([a, s], i) => `<div class="step-g" style="--c:${C[i][0]};--cs:${C[i][1]}" aria-pressed="${i === 0}"><span class="n">${i + 1}</span><span class="st">${i + 1}-қадам</span><b>${a}</b><small>${s}</small></div>`).join('');
+  $$('.tpanel').forEach(p => p.hidden = p.dataset.p !== tool);
+  if (tool === 'res') { $('#resUrl').value = store.get('resUrl', ''); $('#resCode').value = store.get('resCode', ''); if (store.get('resUrl', '') && !resRows.length) loadResults(); }
+  if (tool === 'topics') { renderAllList(); renderMine(); }
+  if (tool === 'err') renderErr();
+  if (tool === 'share') renderAssignBox();
+}
 function renderTeacher(){
-  renderMine(); renderErr(); paintPrompt();
+  if (!$('#gName').value) { $('#gGrade').value = String(state.grade); $('#gSubj').value = state.subject; }
+  paintGenSegs(); paintPrompt();
   $('#classList').value = classList().join('\n');
-  if (!$('#qrLink').value && /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href)) $('#qrLink').value = location.href.split('#')[0];
+  if (!$('#qrLink').value) $('#qrLink').value = siteBase();
+  renderTiles();
 }
 
 /* ---------- boot ---------- */
-$('#brandSub').textContent = `сабақ алаңы · ${GRADES()[0]}–${GRADES().slice(-1)[0]}-сынып`;
+{ const G = [...new Set(allTopics().map(t => t.grade))].sort(); $('#brandSub').textContent = `сабақ алаңы · ${G[0]}–${G[G.length - 1]}-сынып`; }
 setTimer(120); paintPickNote(); route(); initAI();
 })();
 
