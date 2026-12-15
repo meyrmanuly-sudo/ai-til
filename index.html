@@ -468,19 +468,6 @@ body.kid #kidNote{display:none}
       <div id="gPrev" class="panel prev" hidden></div>
     </div>
 
-    <div class="tpanel panel" data-p="err" hidden>
-      <div class="grid2">
-        <div class="field"><label for="eA">Бірінші жұмыс</label><input type="text" id="eA" placeholder="Мысалы: Аралық бағалау №1, диктант"></div>
-        <div class="field"><label for="eB">Екінші жұмыс</label><input type="text" id="eB" placeholder="Мысалы: Аралық бағалау №2, диктант"></div>
-      </div>
-      <div class="row"><label class="lbl" for="eN">Сыныптағы оқушы саны:</label><input type="number" id="eN" min="1" max="40" style="width:90px"></div>
-      <div class="tbl" id="eTable"></div>
-      <div class="legend" id="eLegend"></div>
-      <div class="chart" id="eChart"></div>
-      <h3>Ұсыныс: келесі сабақтарда</h3>
-      <div class="recs" id="eRecs"></div>
-    </div>
-
     <div class="tpanel" data-p="res" hidden>
       <div class="cols">
         <div class="panel" id="resView">
@@ -1770,40 +1757,6 @@ $('#gHere').onclick = async () => {
 };
 $('#gStop').onclick = () => aiCtl && aiCtl.abort();
 
-/* ---------- teacher: error analysis ---------- */
-function errData(){ return store.get('err', {a:'', b:'', n:'', A:{}, B:{}}); }
-function renderErr(){
-  const e = errData();
-  $('#eA').value = e.a; $('#eB').value = e.b; $('#eN').value = e.n;
-  const la = e.a || 'Бірінші жұмыс', lb = e.b || 'Екінші жұмыс';
-  $('#eTable').innerHTML = `<table><thead><tr><th>Қате түрі</th><th>${esc(la)}</th><th>${esc(lb)}</th></tr></thead><tbody>${ERR.map(x => `<tr><td>${esc(x.name)}</td><td><input type="number" min="0" max="40" data-k="A" data-t="${x.id}" value="${e.A[x.id] ?? ''}" aria-label="${esc(la)}: ${esc(x.name)}"></td><td><input type="number" min="0" max="40" data-k="B" data-t="${x.id}" value="${e.B[x.id] ?? ''}" aria-label="${esc(lb)}: ${esc(x.name)}"></td></tr>`).join('')}</tbody></table><p class="note">Әр ұяшыққа осы қатені жіберген оқушы санын жазыңыз.</p>`;
-  $$('#eTable input').forEach(inp => inp.oninput = () => { const d = errData(); const v = inp.value === '' ? undefined : Math.max(0, +inp.value); if (v === undefined) delete d[inp.dataset.k][inp.dataset.t]; else d[inp.dataset.k][inp.dataset.t] = v; store.set('err', d); paintErr(); });
-  paintErr();
-}
-function paintErr(){
-  const e = errData(); const la = e.a || 'Бірінші жұмыс', lb = e.b || 'Екінші жұмыс';
-  const n = +e.n || Math.max(1, ...ERR.map(x => Math.max(+e.A[x.id] || 0, +e.B[x.id] || 0)));
-  $('#eLegend').innerHTML = `<span><i style="background:#AEB7CC"></i>${esc(la)}</span><span><i style="background:var(--sky)"></i>${esc(lb)}</span>`;
-  const rows = ERR.filter(x => e.A[x.id] !== undefined || e.B[x.id] !== undefined);
-  $('#eChart').innerHTML = rows.length ? rows.map(x => {
-    const a = +e.A[x.id] || 0, b = +e.B[x.id] || 0;
-    const bar = (v, c) => `<div class="cbar ${c}" style="width:${Math.max(4, Math.min(100, v / n * 100))}%">${v}</div>`;
-    return `<div class="crow"><span>${esc(x.name)}</span><div class="cbars">${e.A[x.id] !== undefined ? bar(a, 'a') : ''}${e.B[x.id] !== undefined ? bar(b, 'b') : ''}</div></div>`;
-  }).join('') : '<p class="note">Кестеге сан жазсаңыз, диаграмма осында шығады.</p>';
-  const recs = ERR.map(x => ({x, v: e.B[x.id] !== undefined ? +e.B[x.id] : +e.A[x.id] || 0})).filter(r => r.v > 0).sort((p, q) => q.v - p.v);
-  $('#eRecs').innerHTML = recs.length ? recs.map(({x, v}) => {
-    const g = GAMES.find(gg => gg.id === x.rec.game);
-    return `<div class="rec"><b>${esc(x.name)}: ${v} оқушы</b><span>${g.name}, ${x.rec.lvl}-деңгей${x.rec.subject ? ' · ' + esc(subjName(x.rec.subject)) : ''}</span><button class="btn alt" data-rec="${x.id}">Ойынды ашу →</button></div>`;
-  }).join('') : '<p class="note">Сан енгізілгеннен кейін ұсыныс шығады.</p>';
-  $$('[data-rec]').forEach(b => b.onclick = () => {
-    const x = ERR.find(r => r.id === b.dataset.rec);
-    if (x.rec.subject) { state.subject = x.rec.subject; state.topic = topic().id; }
-    state.game = x.rec.game; state.level = x.rec.lvl; state.focus = x.rec.game === 'qate' ? x.id : null;
-    location.hash = '#sabaq';
-  });
-}
-['eA','eB','eN'].forEach(id => $('#' + id).addEventListener('input', () => { const d = errData(); d[{eA:'a', eB:'b', eN:'n'}[id]] = $('#' + id).value; store.set('err', d); renderErr(); $('#' + id).focus(); }));
-
 /* ---------- teacher: topics (show/hide, mine, share) ---------- */
 function saveMine(){ store.set('topics', mine.map(({mine:_m, ...r}) => r)); }
 let mGrade = null;
@@ -1932,10 +1885,8 @@ function paintResults(){
 const TOOLS = [
   {id:'gen', e:'✨', name:'Жаңа тақырып', sub:'ЖИ-мен', title:'ЖИ-мен жаңа тақырып жасау', desc:'Тақырыпты жазыңыз — ЖИ тапсырма ұсынады — сіз тексересіз — ол 5 ойынға айналады',
    steps:[['Тақырыпты жаз','атауы, сыныбы, пәні'],['Промптты көшір','бір батырма'],['ЖИ-ге қой','ChatGPT, Gemini, Claude'],['Жауапты осында қой','тексеріп, сабаққа қос']]},
-  {id:'err', e:'📊', name:'Қате талдау', sub:'БЖБ, АБ', title:'Жазба жұмыстағы қателерді талдау', desc:'Екі жұмысты салыстырып, қай қатеге қай ойынды беру керегін көріңіз',
-   steps:[['Жұмыстың атын жаз','мысалы: АБ №1'],['Қате санын енгіз','әр қате түріне'],['Диаграмма шығады','екі жұмыс қатар'],['Ұсынысты аш','ойын бірден ашылады']]},
-  {id:'res', e:'📈', name:'Нәтижелер', sub: () => store.get('resUrl', '') ? 'кесте қосулы' : 'бапталмаған', title:'Балалардың үй тапсырмасының нәтижелері', desc:'Балалар тіркелмейді: атын таңдап, «Жіберу» басады — нәтиже сіздің Google кестеңізге түседі',
-   steps:[['Бір рет баптау','Google кесте + код'],['Тапсырма жібер','«📲 Үйге жіберу»'],['Балалар орындайды','атын таңдап, «Жіберу»'],['Осында көр','кім, неше ұпай, қай қате']]},
+  {id:'res', e:'📈', name:'Нәтижелер', sub: () => store.get('resUrl', '') ? 'кесте қосулы' : 'бапталмаған', title:'Нәтижелер және қате талдау', desc:'Балалар үй тапсырмасын орындап, «Жіберу» басады — сайт кім, неше ұпай алғанын және қай қате жиі кездесетінін өзі талдайды',
+   steps:[['Бір рет баптау','Google кесте + код'],['Тапсырма жібер','«📲 Үйге жіберу»'],['Балалар орындайды','атын таңдап, «Жіберу»'],['Талдауды көр','ұпай және жиі қате']]},
   {id:'print', e:'📄', name:'Карточкалар', sub:'басып шығару', title:'Басып шығаратын карточкалар', desc:'Интерактивті тақтасы немесе интернеті жоқ сыныпқа',
    steps:[['PDF жүкте','9 бет, A4'],['Басып шығар','бір жағына'],['Қиып ал','✂ сызығы бойымен'],['Өз тақырыбыңа жаса','әр беттегі промптпен']]},
   {id:'topics', e:'📚', name:'Тақырыптар', sub:'жасыру, менікі', title:'Тақырыптарды реттеу', desc:'Керек емес тақырыпты жасырыңыз, өз тақырыптарыңызды бөлісіңіз',
@@ -1956,7 +1907,6 @@ function renderTiles(){
   $$('.tpanel').forEach(p => p.hidden = p.dataset.p !== tool);
   if (tool === 'res') { $('#resUrl').value = store.get('resUrl', ''); $('#resCode').value = store.get('resCode', ''); if (store.get('resUrl', '') && !resRows.length) loadResults(); }
   if (tool === 'topics') { renderAllList(); renderMine(); }
-  if (tool === 'err') renderErr();
   if (tool === 'share') { renderShareTopics(); renderAssignBox(); }
 }
 function renderTeacher(){
