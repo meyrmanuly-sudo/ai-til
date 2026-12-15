@@ -538,14 +538,17 @@ body.kid #kidNote{display:none}
     <div class="tpanel" data-p="share" hidden>
       <div class="cols">
         <div class="panel">
-          <h3>📲 Балаларға үйге тапсырма</h3>
-          <p class="note">«Сабақта» бөлімінде тақырыпты ашып, қою көк тақтадағы <b>«📲 Үйге жіберу»</b> батырмасын басыңыз. Сілтеме мен QR шығады, оны ата-аналар чатына жібересіз.</p>
+          <h3>📲 Ата-аналарға: үйге тапсырма</h3>
+          <p class="note">Тақырыпты таңдап, «Сілтеме мен QR жасау» батырмасын басыңыз. Бала сілтемені ашып, атын таңдайды, тапсырманы орындап, нәтижесін сізге жібереді.</p>
+          <div class="seg" id="sGradeSeg"></div><div class="seg" id="sSubjSeg"></div>
+          <div class="row tps" id="sTopics"></div>
+          <button class="btn sun big" id="sMake">📲 Сілтеме мен QR жасау</button>
           <div id="assignBox"></div>
         </div>
         <div class="panel">
           <h3>🧑‍🏫 Әріптестерге</h3>
           <div class="field"><label for="qrLink">Сайттың сілтемесі</label><input type="url" id="qrLink" placeholder="https://…"></div>
-          <div class="actions"><button class="btn" id="qrGo">Мұғалімдерге QR</button><button class="btn sun" id="qrKid">Ата-аналарға QR</button><span class="note" id="qrMsg"></span></div>
+          <div class="actions"><button class="btn" id="qrGo">Мұғалімдерге QR</button><span class="note" id="qrMsg"></span></div>
           <div class="qr" id="qrBox" hidden></div>
         </div>
       </div>
@@ -1430,8 +1433,8 @@ async function makeTaskLink(t){
   const obj = { v:1, t:topicRef, c:classList(), r:store.get('resUrl', '') };
   return siteBase() + '#bala/' + await packTask(obj);
 }
-async function openAssign(t){
-  const m = $('#assignModal'), body = $('#amBody'); m.hidden = false;
+async function openAssign(t, inline){
+  const m = $('#assignModal'), body = inline ? $('#assignBox') : $('#amBody'); if (!inline) m.hidden = false;
   body.innerHTML = '<p class="note">Сілтеме дайындалып жатыр…</p>';
   const link = await makeTaskLink(t);
   const names = classList().length, res = !!store.get('resUrl', '');
@@ -1443,13 +1446,32 @@ async function openAssign(t){
     <div class="qr" id="amQr" hidden></div>
     <div class="${names ? 'okmsg' : 'warn'}">${names ? `Сілтемеде ${names} оқушының есімі бар: бала өз атын тізімнен таңдайды. Сілтемені тек сынып чатына жіберіңіз.` : 'Сынып тізімі жоқ: бала атын өзі жазады. Тізімді «Мұғалімге → Сынып тізімі» бөлімінде енгізуге болады.'}</div>
     <div class="${res ? 'okmsg' : 'warn'}">${res ? 'Нәтижелер сіздің Google кестеңізге келеді. Оларды «Мұғалімге → Нәтижелер» бөлімінен көресіз.' : 'Нәтижелер кестесі әлі бапталмаған: бала нәтижесін WhatsApp арқылы жібереді. Баптау: «Мұғалімге → Нәтижелер».'}</div>`;
-  $('#amCopy').onclick = () => copy(link, $('#amMsg'), $('#amLink'));
-  if (typeof QRCode !== 'undefined' && link.length < 1800) { const q = $('#amQr'); q.hidden = false; try { new QRCode(q, { text: link, width: 220, height: 220, colorDark: '#1F2A44', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.L }); } catch(e){ q.hidden = true; } }
-  renderAssignBox();
+  $('#amCopy', body).onclick = () => copy(link, $('#amMsg', body), $('#amLink', body));
+  if (typeof QRCode !== 'undefined' && link.length < 1800) { const q = $('#amQr', body); q.hidden = false; try { new QRCode(q, { text: link, width: 220, height: 220, colorDark: '#1F2A44', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.L }); } catch(e){ q.hidden = true; } }
+  if (!inline) renderAssignBox();
 }
-$('#amClose').onclick = () => { $('#assignModal').hidden = true; };
+$('#amClose').onclick = () => { $('#assignModal').hidden = true; $('#amBody').innerHTML = ''; };
 $('#assignModal').addEventListener('click', e => { if (e.target.id === 'assignModal') $('#assignModal').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#assignModal').hidden = true; });
+let sPick = null;
+function renderShareTopics(){
+  if (!sPick) sPick = { grade: state.grade, subject: state.subject, topic: state.topic };
+  const vis = visible(), grades = [...new Set(vis.map(t => t.grade))].sort();
+  if (!grades.includes(sPick.grade)) sPick.grade = grades[0];
+  const inG = vis.filter(t => t.grade === sPick.grade);
+  if (!inG.some(t => t.subject === sPick.subject)) sPick.subject = inG[0].subject;
+  const list = inG.filter(t => t.subject === sPick.subject);
+  if (!list.some(t => t.id === sPick.topic)) sPick.topic = list[0].id;
+  const gs = $('#sGradeSeg'), ss = $('#sSubjSeg'), tp = $('#sTopics');
+  gs.style.setProperty('--c', 'var(--grape)'); ss.style.setProperty('--c', 'var(--coral)');
+  gs.innerHTML = segHTML(grades.map(g => [g, `${g}-сынып`]), sPick.grade, 'data-sg');
+  ss.innerHTML = segHTML(SUBJECTS.filter(s => inG.some(t => t.subject === s.id)).map(s => [s.id, `${s.emoji} ${s.name}`]), sPick.subject, 'data-ssb');
+  tp.innerHTML = list.map(t => `<button class="chip" data-st="${esc(t.id)}" aria-pressed="${t.id === sPick.topic}"><span>${esc(t.emoji)}</span>${esc(t.name)}</button>`).join('');
+  bindPick(gs, 'data-sg', v => { sPick.grade = +v; renderShareTopics(); });
+  bindPick(ss, 'data-ssb', v => { sPick.subject = v; renderShareTopics(); });
+  bindPick(tp, 'data-st', v => { sPick.topic = v; renderShareTopics(); });
+}
+$('#sMake').onclick = () => { const t = allTopics().find(x => x.id === sPick.topic); if (t) openAssign(t, true); };
 function renderAssignBox(){
   const a = store.get('lastAssign', null), box = $('#assignBox'); if (!box) return;
   box.innerHTML = a ? `<p class="note">Соңғы жіберілген тапсырма: <b>${esc(a.name)}</b></p><div class="linkbox" id="abLink">${esc(a.link)}</div><div class="actions"><button class="btn alt" id="abCopy">📋 Көшіру</button><span class="note" id="abMsg"></span></div>` : '';
@@ -1836,7 +1858,6 @@ function makeQR(kid){
   $('#qrMsg').textContent = kid ? 'Бұл QR балалар бетін ашады («Мұғалімге» бөлімі көрінбейді).' : 'QR кодты экранға шығарып, әріптестеріңізге көрсетіңіз.';
 }
 $('#qrGo').onclick = () => makeQR(false);
-$('#qrKid').onclick = () => makeQR(true);
 
 /* ---------- teacher: results (Google Sheets) ---------- */
 const GS_CODE = `// AI-TIL: балалардың үй тапсырмасының нәтижелері
@@ -1912,8 +1933,8 @@ const TOOLS = [
    steps:[['Сыныпты таңда','2, 3, 4-сынып'],['Керек емесін жасыр','қайтаруға болады'],['Өз тақырыбыңды бөліс','код арқылы'],['Әріптестің кодын қос','бір батырма']]},
   {id:'class', e:'👥', name:'Сынып тізімі', sub: () => classList().length ? classList().length + ' оқушы' : 'бос', title:'Сынып тізімі', desc:'«Кімнен сұраймыз?» құралына және балалардың үй тапсырмасына',
    steps:[['Есімдерді жаз','әр жолға біреу'],['Сақта','осы компьютерде'],['Сабақта','«Кімнен сұраймыз?»'],['Үй тапсырмасында','бала атын таңдайды']]},
-  {id:'share', e:'📲', name:'Тарату', sub:'QR, сілтеме', title:'Тарату: балаларға және әріптестерге', desc:'Үй тапсырмасының сілтемесі мен сайттың QR коды',
-   steps:[['Тақырыпты аш','«Сабақта» бөлімінде'],['«Үйге жіберу»','сілтеме мен QR'],['Чатқа жібер','ата-аналарға'],['Әріптестерге QR','әдістемелік кеңесте']]}
+  {id:'share', e:'📲', name:'Тарату', sub:'QR, сілтеме', title:'Тарату: ата-аналарға және әріптестерге', desc:'Үй тапсырмасының сілтемесі мен QR коды, сайттың QR коды',
+   steps:[['Тақырыпты таңда','сынып, пән, тақырып'],['Сілтеме мен QR жаса','бір батырма'],['Чатқа жібер','ата-аналарға'],['Әріптестерге QR','әдістемелік кеңесте']]}
 ];
 let tool = store.get('tool', 'gen');
 function renderTiles(){
@@ -1927,7 +1948,7 @@ function renderTiles(){
   if (tool === 'res') { $('#resUrl').value = store.get('resUrl', ''); $('#resCode').value = store.get('resCode', ''); if (store.get('resUrl', '') && !resRows.length) loadResults(); }
   if (tool === 'topics') { renderAllList(); renderMine(); }
   if (tool === 'err') renderErr();
-  if (tool === 'share') renderAssignBox();
+  if (tool === 'share') { renderShareTopics(); renderAssignBox(); }
 }
 function renderTeacher(){
   if (!$('#gName').value) { $('#gGrade').value = String(state.grade); $('#gSubj').value = state.subject; }
