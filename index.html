@@ -355,6 +355,31 @@ body.kid #kidNote{display:none}
 .modal-x{position:absolute;right:14px;top:12px;border:0;background:var(--bg);border-radius:50%;width:36px;height:36px;font-weight:900;cursor:pointer}
 .linkbox{background:var(--bg);border-radius:var(--r-s);padding:10px 12px;font-size:13px;word-break:break-all;max-height:110px;overflow:auto}
 @media (max-width:640px){.band-head{padding-bottom:10px}.band-title b{font-size:19px}.band-emoji{font-size:30px}.seg button{padding:8px 13px;font-size:15px}.pickcard{padding:12px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.home .hello{flex-wrap:wrap}}
+
+/* phone fit */
+.home>*,#homeFree>*,.pickcard,.band,.tpanel>*,.cols>*{min-width:0}
+.home{width:100%}
+@media (max-width:640px){
+  .home{padding-top:12px;gap:12px}
+  .home .hello{padding:12px 14px;gap:10px;flex-wrap:nowrap!important;align-items:center}
+  .home .hello>div{min-width:0;flex:1}
+  .home .hello small{font-size:13px}
+  .home .hello .stars{font-size:16px;padding:6px 10px;flex:none}
+  .home .hello .hi{font-size:24px}
+  .home .hello b{font-size:16px}
+  .home .pickcard{padding:10px}
+  .home .seg{width:100%;justify-content:space-between}
+  .home .seg button{flex:1;padding:8px 6px;font-size:14px}
+  .home .band{padding:12px;border-radius:20px}
+  .home .hg{padding:10px 12px}
+  .home .hg b{font-size:15px}
+  .home .stage{padding:16px;border-radius:20px;min-height:0}
+  .opt{font-size:.8em}
+  .taskcard{padding:16px;border-radius:20px}
+  .parents{font-size:14px;padding:12px 14px}
+  .top .nav{display:none}
+  body:not(.kid) .top .nav{display:flex}
+}
 </style>
 </head>
 <body>
